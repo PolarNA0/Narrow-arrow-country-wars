@@ -40,7 +40,7 @@ npm test         # 15 scoring checks
 }
 ```
 
-`motw` is the map number inside the week (1-3, used in results posts and column headers); `slot` is `mon` / `sun` / `tue` / `fri` for the schedule. `type` is `standard` or `hard` (hard = the hard map of the week, which drops Monday 6pm UK).
+`motw` is the map number inside the week (1-3, used in results posts and column headers); `slot` is `mon` / `sun` / `tue` / `fri` for the schedule. A map can override the event-wide window rule with `"windowRule": "release-to-close"` — useful when a hard map is an old community level and you only want runs set during its own week. `type` is `standard` or `hard` (hard = the hard map of the week, which drops Monday 6pm UK).
 Every map in a week shares the same `closesAt`: the next Sunday at 18:00 UK.
 
 2. **Rebuild.** `npm run data` — fetches each level's board and geometry, scores it, writes `data/site.json` and `data/levels/<id>.json`.

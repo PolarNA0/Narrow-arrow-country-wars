@@ -337,6 +337,19 @@ test("country codes turn into flags", () => {
   assert.equal(flagEmoji(""), "");
 });
 
+test("a map can narrow the window to its own release", () => {
+  const runs = [
+    { run_id: 1, username: "old", completion_time: 10, created_at: "2026-04-18T12:00:00Z" },
+    { run_id: 2, username: "inside", completion_time: 11, created_at: "2026-11-24T12:00:00Z" },
+  ];
+  const base = { id: "hard", name: "Circles", type: "hard", releasedAt: "2026-11-23T18:00:00Z", closesAt: "2026-11-29T18:00:00Z" };
+  const wide = scoreMap({ runs, map: base, event });
+  assert.equal(wide.length, 2, "before-close counts the April run");
+  const narrow = scoreMap({ runs, map: { ...base, windowRule: "release-to-close" }, event });
+  assert.deepEqual(narrow.map((row) => row.username), ["inside"]);
+  assert.equal(narrow[0].points, 10);
+});
+
 let failed = 0;
 for (const { name, fn } of tests) {
   try {
