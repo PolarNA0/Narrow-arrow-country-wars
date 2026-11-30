@@ -40,7 +40,8 @@ function summarise(map, result, fetched, event, now) {
     id: map.id,
     name: map.name ?? fetched?.level?.name ?? map.id,
     type: map.type ?? "standard",
-    week: map.week ?? null,
+    week: map.track === "hmotw" ? `hmotw-${map.week}` : map.week ?? null,
+    track: map.track ?? "motw",
     slot: map.slot ?? null,
     motw: map.motw ?? null,
     releasedAt: map.releasedAt,
@@ -92,7 +93,7 @@ async function main() {
     summarise(maps[index], result, fetched.get(maps[index].id), event, now)
   );
 
-  const weeks = unique(maps.map((map) => map.week)).map((week) => {
+  const weeks = unique(summaries.map((map) => map.week)).map((week) => {
     const weekMaps = summaries.filter((map) => map.week === week);
     return {
       id: week,

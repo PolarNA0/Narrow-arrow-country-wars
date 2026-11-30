@@ -54,7 +54,9 @@ const countdown = (target) => {
 };
 
 const SLOT_LABEL = { mon: "Mon", sun: "Sun", tue: "Tue", fri: "Fri" };
-const weekLabel = (id) => String(id ?? "").replace(/^\d{4}-W?/, "");
+const weekLabel = (id) => String(id ?? "").replace(/^(hmotw-|\d{4}-W?)/, "");
+const isHardWeek = (id) => String(id ?? "").startsWith("hmotw-");
+const weekTitle = (id) => `${isHardWeek(id) ? "HMOTW" : "Week"} ${weekLabel(id)}`;
 const mapLabel = (map) => (map.type === "hard" ? "HMOTW" : map.motw ? `MOTW ${map.motw}` : (SLOT_LABEL[map.slot] ?? "Map"));
 
 const state = {
@@ -304,7 +306,7 @@ function weekStrip(weeks) {
     .map(
       (week) => `
       <a class="week-card" href="#/week/${esc(String(week.id))}">
-        <span class="wk-id">Week ${esc(weekLabel(week.id))}</span>
+        <span class="wk-id">${esc(weekTitle(week.id))}</span>
         <span class="wk-meta">${week.maps.length} map${week.maps.length === 1 ? "" : "s"} · ${week.pointsTotal} pts</span>
         <span class="pill ${week.locked ? "is-locked" : week.status === "open" ? "is-open" : "is-closed"}">${
           week.locked ? "Locked" : week.status
@@ -395,10 +397,10 @@ function viewWeek(id) {
   state.tab = tab;
 
   const head = pageHead({
-    eyebrow: ["Week", `week ${weekLabel(week.id)}`, `${fmtShort(week.releasedAt)} – ${fmtShort(week.closesAt)}`]
+    eyebrow: [isHardWeek(week.id) ? "Hard map" : "Week", weekTitle(week.id).toLowerCase(), `${fmtShort(week.releasedAt)} – ${fmtShort(week.closesAt)}`]
       .filter(Boolean)
       .join(" · "),
-    title: `Week ${weekLabel(week.id)}`,
+    title: weekTitle(week.id),
     lede: `Map-by-map points for this week. Every map pays the top 15, best run counts, and the hard map pays a flat bonus.`,
     meta: [
       week.locked ? `<span class="pill is-locked">Locked</span>` : `<span class="pill is-${week.status === "open" ? "open" : "closed"}">${week.status}</span>`,
@@ -614,7 +616,7 @@ function viewMaps() {
       const weekMeta = state.site.weeks.find((entry) => entry.id === week);
       return `
         <div class="week-head">
-          <h2>Week ${esc(weekLabel(week))}</h2>
+          <h2>${esc(weekTitle(week))}</h2>
           <span class="mono faint" style="font-size:11px">
             ${weekMeta?.status === "closed" ? "closed" : weekMeta?.status ?? ""} · ${weekMaps.length} maps ·
             ${weekMaps.reduce((total, map) => total + map.pointsTotal, 0)} pts
@@ -664,7 +666,7 @@ function viewMap(id) {
   }
 
   const head = pageHead({
-    eyebrow: `${mapLabel(map)} · ${map.week ? `week ${weekLabel(map.week)}` : "no week"}`,
+    eyebrow: `${mapLabel(map)} · ${map.week ? weekTitle(map.week).toLowerCase() : "no week"}`,
     title: esc(map.name),
     lede: map.locked
       ? `Frozen on ${esc(fmtDate(map.lockedAt))}. Runs after the close can no longer change this table — play the map anyway, it just will not count.`
@@ -1291,7 +1293,7 @@ function render() {
   nav();
   renderLive();
   decorate();
-  const titles = { standings: "Season standings", weeks: "Weeks", week: `Week ${weekLabel(route.param)}` };
+  const titles = { standings: "Season standings", weeks: "Weeks", week: weekTitle(route.param) };
   document.title = `${titles[route.name] ?? route.name[0].toUpperCase() + route.name.slice(1)} · NACW`;
 }
 
