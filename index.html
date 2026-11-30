@@ -3,44 +3,45 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Narrow Arrow Ladder</title>
+    <title>NACW — Narrow Arrow Country Wars</title>
     <meta
       name="description"
-      content="Weekly Narrow Arrow map ladder: per-map points, country standings and locked weeks."
+      content="Narrow Arrow Country Wars: weekly map points, country standings and locked results."
     />
+    <meta name="theme-color" content="#05040c" />
+    <link rel="icon" href="./assets/nacw-logo.png" />
+    <link rel="apple-touch-icon" href="./assets/nacw-logo.png" />
+    <meta property="og:title" content="NACW — Narrow Arrow Country Wars" />
+    <meta property="og:description" content="Weekly map points, country standings and locked results." />
+    <meta property="og:image" content="./assets/nacw-logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=JetBrains+Mono:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=nacw1" />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to standings</a>
-    <div class="grain" aria-hidden="true"></div>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="sky" aria-hidden="true"></div>
 
-    <div class="shell">
-      <aside class="rail">
-        <a class="brand" href="#/">
-          <span class="brand-arrow" aria-hidden="true">↗</span>
-          <span class="brand-text">
-            <span class="brand-a">Narrow Arrow</span>
-            <span class="brand-b">Ladder</span>
-          </span>
-        </a>
-        <nav class="nav" id="nav" aria-label="Sections"></nav>
-        <div class="rail-foot">
-          <div class="live" id="live"></div>
-          <p class="rail-note">Times are set on narrowarrow.xyz boards. Points lock when a week closes.</p>
-        </div>
-      </aside>
+    <header class="topbar">
+      <a class="brand" href="#/">
+        <img class="brand-mark" src="./assets/nacw-logo.png" alt="" width="40" height="40" />
+        <span class="brand-text">
+          <span class="brand-a">NACW</span>
+          <span class="brand-b">Narrow Arrow Country Wars</span>
+        </span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Sections"></nav>
+      <div class="live" id="live"></div>
+    </header>
 
-      <main class="main" id="main">
-        <div class="view" id="view" aria-live="polite"></div>
-      </main>
-    </div>
+    <main class="main" id="main">
+      <div class="view" id="view" aria-live="polite"></div>
+    </main>
 
-    <script type="module" src="./app.js"></script>
+    <script type="module" src="./app.js?v=nacw1"></script>
   </body>
 </html>

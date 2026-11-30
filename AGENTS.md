@@ -1,6 +1,8 @@
 # AGENTS.md
 
-Weekly points ladder for the game Narrow Arrow. Static site + Node scripts, no dependencies.
+NACW — Narrow Arrow Country Wars. Weekly points site for the game Narrow Arrow: static site + Node scripts, no dependencies.
+
+Design lives in `styles.css` (single file, CSS custom properties at the top: `--void`, `--violet`, `--grad`, `--r`). Brand mark: `assets/nacw-logo.png`. Display type is Archivo with `font-stretch`; numbers are always `--mono`.
 
 ## Commands
 
@@ -8,7 +10,7 @@ Weekly points ladder for the game Narrow Arrow. Static site + Node scripts, no d
 npm run data                      # fetch boards -> data/site.json + data/levels/*.json
 npm run lock -- --week 2026-W48   # freeze a closed week into config/locks/
 npm run lock -- <mapId> --force   # freeze a map that is still open
-npm test                          # 15 scoring checks (no network)
+npm test                          # 21 scoring checks (no network)
 npm run serve                     # preview, PORT=12000
 ```
 

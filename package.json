@@ -1,8 +1,8 @@
 {
-  "name": "narrow-arrow-ladder",
+  "name": "nacw",
   "version": "1.0.0",
   "private": true,
-  "description": "Weekly Narrow Arrow map ladder: per-map points, country standings, locked weeks.",
+  "description": "NACW \u2014 Narrow Arrow Country Wars: weekly map points, country standings, locked weeks.",
   "type": "module",
   "scripts": {
     "data": "node scripts/fetch-data.mjs",

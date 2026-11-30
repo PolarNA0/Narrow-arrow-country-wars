@@ -163,18 +163,18 @@ function statsStrip(items) {
 /* ---------- geometry ---------- */
 
 const WALL_COLORS = {
-  normal: "#cfc9b8",
-  boost: "#d8fb5d",
-  bouncy: "#ffa347",
-  death: "#ff6250",
-  finish: "#d8fb5d",
+  normal: "#b9b2d8",
+  boost: "#c6f24e",
+  bouncy: "#ffb057",
+  death: "#fb7185",
+  finish: "#c6f24e",
 };
 
 const ZONE_COLORS = {
-  ice: "#7fb3ff",
-  boost: "#d8fb5d",
-  nosteer: "#ff6250",
-  rail: "#b79bff",
+  ice: "#59c2ff",
+  boost: "#c6f24e",
+  nosteer: "#fb7185",
+  rail: "#a855f7",
 };
 
 function geometrySvg(level, { padding = 24, grid = true, fit = "meet" } = {}) {
@@ -270,8 +270,8 @@ function viewStandings() {
     ]
       .filter(Boolean)
       .join(" · "),
-    title: "The Ladder",
-    lede: `Three maps a week, points on every map, best run counts. Top 15 score — first place takes <strong>15</strong>, fifteenth takes <strong>1</strong>. Your points are also your country's points.`,
+    title: "Country Wars",
+    lede: `Narrow Arrow Country Wars runs three maps a week. Every map pays the top 15, best run counts, and your points are also your country's points.`,
     meta: [
       allLocked ? `<span class="pill is-locked">Week locked</span>` : "",
       openMap ? `<span class="pill is-open">Map open</span>` : "",
@@ -562,12 +562,12 @@ function viewMap(id) {
       <div>
         <div class="geometry" data-geometry="${esc(map.id)}"></div>
         <div class="legend">
-          <span><i style="background:#cfc9b8"></i>wall</span>
-          <span><i style="background:#d8fb5d"></i>boost / finish</span>
-          <span><i style="background:#ffa347"></i>bouncy</span>
-          <span><i style="background:#ff6250"></i>death</span>
-          <span><i style="background:#7fb3ff"></i>ice</span>
-          <span><i style="background:#b79bff"></i>portal</span>
+          <span><i style="background:#b9b2d8"></i>wall</span>
+          <span><i style="background:#c6f24e"></i>boost / finish</span>
+          <span><i style="background:#ffb057"></i>bouncy</span>
+          <span><i style="background:#fb7185"></i>death</span>
+          <span><i style="background:#59c2ff"></i>ice</span>
+          <span><i style="background:#a855f7"></i>portal</span>
         </div>
         ${scoringNote}
       </div>
@@ -729,7 +729,7 @@ function viewRoster() {
             ${group.players
               .map(
                 (player) => `
-              <div class="player-row">
+              <div class="player-row is-roster">
                 <span class="pr-rank">${player.rank}</span>
                 <span>${esc(player.name)}</span>
                 <span class="pr-points">${player.points}</span>
@@ -1021,7 +1021,7 @@ function renderLive() {
 
 function foot() {
   return `<footer class="foot">
-    <span>Data from narrowarrow.xyz · built ${esc(fmtDate(state.site.generatedAt))}</span>
+    <span>NACW · data from narrowarrow.xyz · built ${esc(fmtDate(state.site.generatedAt))}</span>
     <span><a href="#/rules">Rules</a> · <a href="#/admin">Admin</a></span>
   </footer>`;
 }
@@ -1142,7 +1142,7 @@ function render() {
   nav();
   renderLive();
   decorate();
-  document.title = `${route.name === "standings" ? "Standings" : route.name[0].toUpperCase() + route.name.slice(1)} · Narrow Arrow Ladder`;
+  document.title = `${route.name === "standings" ? "Standings" : route.name[0].toUpperCase() + route.name.slice(1)} · NACW`;
 }
 
 async function decorate() {
@@ -1153,7 +1153,7 @@ async function decorate() {
   }
   for (const node of document.querySelectorAll("[data-thumb]")) {
     const level = await loadLevel(node.dataset.thumb);
-    if (level) node.innerHTML = geometrySvg(level, { padding: 18, grid: false, fit: "slice" });
+    if (level) node.innerHTML = geometrySvg(level, { padding: 14, grid: false, fit: "meet" });
   }
 }
 

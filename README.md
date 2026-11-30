@@ -1,13 +1,15 @@
-# Narrow Arrow Ladder
+# NACW — Narrow Arrow Country Wars
 
-Weekly ladder for [narrowarrow.xyz](https://narrowarrow.xyz): three maps a week, points on every map, country standings, and a locked record of every finished week.
+The site for [Narrow Arrow](https://narrowarrow.xyz) Country Wars: three maps a week, points on every map, country standings, and a locked record of every finished week.
+
+Brand: the server icon lives in `assets/nacw-logo.png` (favicon and header mark). The palette and the starfield come from it — black base, blue → violet → magenta gradient, Archivo for display, JetBrains Mono for every number.
 
 Static site, no dependencies, no build framework. Node 18+ for the scripts.
 
 ```bash
 npm run data     # fetch the boards and score the configured maps -> data/site.json
 npm run serve    # preview on http://localhost:12000
-npm test         # 15 scoring checks
+npm test         # 21 scoring checks
 ```
 
 ## The rules it enforces
