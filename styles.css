@@ -1232,3 +1232,45 @@ select option { background: var(--deep); color: var(--text); }
 }
 
 .map-chip .pill { margin-left: auto; }
+
+/* ---------- player profile ---------- */
+
+.fact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: linear-gradient(170deg, var(--raise), rgba(10, 8, 23, 0.6));
+}
+
+.fact-label {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.fact-value {
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 110%;
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+.fact-sub {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--paper-dim);
+}

@@ -115,13 +115,21 @@ function rosterEvent() {
 const weekMaps = (weekId = null) =>
   weekId === null ? state.site.maps : state.site.maps.filter((map) => String(map.week) === String(weekId));
 
-function standings(weekId = null) {
-  const weekResults = weekMaps(weekId).map((map) => ({
+function standingsFor(maps) {
+  const weekResults = maps.map((map) => ({
     map: { id: map.id, type: map.type, releasedAt: map.releasedAt, closesAt: map.closesAt },
     rows: map.rows,
   }));
   return aggregate({ weekResults, event: rosterEvent() });
 }
+
+const standings = (weekId = null) => standingsFor(weekMaps(weekId));
+
+const seasonMaps = () => {
+  const start = state.site.event.seasonStartWeek;
+  if (!start) return state.site.maps;
+  return state.site.maps.filter((map) => Number(weekLabel(map.week)) >= Number(start));
+};
 
 /* ---------- small render helpers ---------- */
 
@@ -129,6 +137,9 @@ const countryOf = (code) => {
   if (!code) return null;
   return activeRoster().countries.find((country) => country.code === code) ?? null;
 };
+
+const playerLink = (name) =>
+  `<a class="player" href="#/player/${encodeURIComponent(name)}"><span>${esc(name)}</span></a>`;
 
 const countryChip = (code) => {
   const country = countryOf(code);
@@ -339,10 +350,10 @@ function seasonPlayersBoard(table) {
         <tr class="${player.rank <= 3 ? "is-top" : ""}">
           <td class="rank">${player.rank}</td>
           <td>
-            <span class="player">
+            <a class="player" href="#/player/${encodeURIComponent(player.name)}">
               <span class="country-bar" style="background:${esc(country?.color ?? "#6f7368")}"></span>
               <span>${esc(player.name)}</span>
-            </span>
+            </a>
           </td>
           <td class="hide-sm">${country ? countryChip(player.country) : `<span class="faint mono" style="font-size:11px">—</span>`}</td>
           <td class="num mono hide-sm" style="font-size:12px">${scored}</td>
@@ -354,7 +365,7 @@ function seasonPlayersBoard(table) {
 
   return `
     ${podium(table.players, {
-      name: (player) => player.name,
+      name: (player) => playerLink(player.name),
       sub: (player) => countryChip(player.country),
       points: (player) => `${player.points} pts`,
     })}
@@ -563,10 +574,10 @@ function playersBoard(table, maps) {
         <tr class="${player.rank <= 3 ? "is-top" : ""}">
           <td class="rank">${player.rank}</td>
           <td>
-            <span class="player">
+            <a class="player" href="#/player/${encodeURIComponent(player.name)}">
               <span class="country-bar" style="background:${esc(country?.color ?? "#6f7368")}"></span>
               <span>${esc(player.name)}</span>
-            </span>
+            </a>
           </td>
           <td class="hide-sm">${country ? countryChip(player.country) : `<span class="faint mono" style="font-size:11px">—</span>`}</td>
           ${cells}
@@ -579,7 +590,7 @@ function playersBoard(table, maps) {
     ${podium(
       table.players,
       {
-        name: (player) => player.name,
+        name: (player) => playerLink(player.name),
         sub: (player) => countryChip(player.country),
         points: (player) => `${player.points} pts`,
       }
@@ -599,6 +610,102 @@ function playersBoard(table, maps) {
         <tbody>${rows}</tbody>
       </table>
     </div>`;
+}
+
+function viewPlayer(rawName) {
+  const name = rawName;
+  const all = standings();
+  const season = standingsFor(seasonMaps());
+  const player = all.players.find((entry) => entry.name === name);
+
+  if (!player) {
+    return `${pageHead({
+      eyebrow: "Player",
+      title: "Not found",
+      lede: "Nobody by that name is on the boards yet.",
+    })}<div class="empty"><h3>No such player</h3><p>Names come straight from the game's leaderboards.</p><div><a class="btn primary" href="#/">Season table</a></div></div>${foot()}`;
+  }
+
+  const seasonPlayer = season.players.find((entry) => entry.name === name) ?? player;
+  const country = countryOf(player.country);
+  const entries = Object.entries(player.maps)
+    .map(([id, entry]) => ({ ...entry, map: state.site.maps.find((map) => map.id === id) }))
+    .filter((entry) => entry.map)
+    .sort((a, b) => String(b.map.week).localeCompare(String(a.map.week)) || a.rank - b.rank);
+
+  const best = entries.reduce((top, entry) => (!top || entry.rank < top.rank ? entry : top), null);
+  const wins = entries.filter((entry) => entry.rank === 1).length;
+  const podiums = entries.filter((entry) => entry.rank <= 3).length;
+  const oneSeason = all.players.length === season.players.length && seasonPlayer.points === player.points;
+
+  const head = pageHead({
+    eyebrow: ["Player", country ? country.name : "Unassigned", `${entries.length} map${entries.length === 1 ? "" : "s"} played`]
+      .filter(Boolean)
+      .join(" · "),
+    title: esc(player.name),
+    lede: `Season rank ${ordinal(seasonPlayer.rank)} of ${season.players.length} on ${
+      seasonPlayer.points
+    } points. All-time rank ${ordinal(player.rank)} of ${all.players.length} on ${player.points} points.`,
+    meta: [
+      `<span class="pill">${seasonPlayer.points} pts this season</span>`,
+      country ? `<span class="pill" style="border-color:${esc(country.color)}">${esc(country.name)}</span>` : "",
+    ],
+    right: `<a class="btn" href="#/">Season table</a>`,
+  });
+
+  const stats = statsStrip([
+    { value: `#${seasonPlayer.rank}`, label: "season position" },
+    { value: `#${player.rank}`, label: oneSeason ? "all-time (one season)" : "all-time position" },
+    { value: String(player.points), label: "points ever" },
+    { value: String(player.wins), label: player.wins === 1 ? "win" : "wins" },
+  ]);
+
+  const bestCard = best
+    ? `<div class="fact"><span class="fact-label">Best placement</span><span class="fact-value">${ordinal(
+        best.rank
+      )}</span><span class="fact-sub">${esc(best.map.name)} · ${fmtTime(best.time)} · ${best.points} pts</span></div>`
+    : "";
+
+  const facts = `
+    <div class="fact-grid">
+      ${bestCard}
+      <div class="fact"><span class="fact-label">Podiums</span><span class="fact-value">${podiums}</span><span class="fact-sub">top 3 finishes</span></div>
+      <div class="fact"><span class="fact-label">Maps played</span><span class="fact-value">${entries.length}</span><span class="fact-sub">${player.finishes} finishes counted</span></div>
+      <div class="fact"><span class="fact-label">Best time</span><span class="fact-value">${fmtTime(player.bestTime)}</span><span class="fact-sub">across every map</span></div>
+    </div>`;
+
+  const rows = entries
+    .map(
+      (entry) => `
+      <tr class="${entry.rank <= 3 ? "is-top" : ""}">
+        <td class="mono faint" style="font-size:11px">${esc(weekTitle(entry.map.week))}</td>
+        <td><a class="player" href="#/map/${esc(entry.map.id)}"><span>${esc(entry.map.name)}</span></a></td>
+        <td>${typePill(entry.map)}</td>
+        <td class="rank">${entry.rank}</td>
+        <td class="num mono">${fmtTime(entry.time)}</td>
+        <td class="num total">${fmtPoints(entry.points)}</td>
+      </tr>`
+    )
+    .join("");
+
+  return `${head}${stats}${facts}
+    <div class="board-wrap">
+      <table class="board">
+        <caption>${esc(player.name)} · every map, best run only</caption>
+        <thead>
+          <tr>
+            <th>Week</th>
+            <th>Map</th>
+            <th>Type</th>
+            <th class="num">Place</th>
+            <th class="num">Time</th>
+            <th class="num">Points</th>
+          </tr>
+        </thead>
+        <tbody>${rows || `<tr class="empty-row"><td colspan="6">No scored runs yet.</td></tr>`}</tbody>
+      </table>
+    </div>
+    ${foot()}`;
 }
 
 function viewMaps() {
@@ -791,7 +898,7 @@ function viewCountry(code) {
       (player) => `
       <tr class="${player.rank <= 3 ? "is-top" : ""}">
         <td class="rank">${player.rank}</td>
-        <td><span class="player">${esc(player.name)}</span></td>
+        <td><a class="player" href="#/player/${encodeURIComponent(player.name)}"><span>${esc(player.name)}</span></a></td>
         ${maps
           .map((map) => {
             const entry = player.maps[map.id];
@@ -1275,6 +1382,7 @@ const views = {
   standings: viewStandings,
   weeks: viewWeeks,
   week: viewWeek,
+  player: viewPlayer,
   maps: viewMaps,
   map: viewMap,
   country: viewCountry,
@@ -1298,7 +1406,7 @@ function render() {
   nav();
   renderLive();
   decorate();
-  const titles = { standings: "Season standings", weeks: "Weeks", week: weekTitle(route.param) };
+  const titles = { standings: "Season standings", weeks: "Weeks", week: weekTitle(route.param), player: route.param };
   document.title = `${titles[route.name] ?? route.name[0].toUpperCase() + route.name.slice(1)} · NACW`;
 }
 
