@@ -1,0 +1,247 @@
+import assert from "node:assert/strict";
+import { aggregate, pointsForRank, scoreMap, scoreWeek } from "./lib/scoring.mjs";
+
+const event = {
+  placementPoints: [15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
+  hardMapBonus: 10,
+  hardMapGrantsPlacement: false,
+  windowRule: "before-close",
+  countryScoreMode: "sum",
+  countryBestN: 3,
+  countries: [
+    { code: "US", name: "United States", color: "#4c8bf5" },
+    { code: "SK", name: "Slovakia", color: "#f55c4c" },
+  ],
+  players: { Polar: "US", che: "US", SK: "SK" },
+};
+
+const map = {
+  id: "TESTMAP",
+  name: "Test Map",
+  type: "standard",
+  releasedAt: "2026-11-22T18:00:00Z",
+  closesAt: "2026-11-29T18:00:00Z",
+};
+
+const run = (username, time, createdAt, extra = {}) => ({
+  username,
+  completion_time: time,
+  created_at: createdAt,
+  run_id: extra.run_id ?? Math.round(time * 1000),
+  ...extra,
+});
+
+const tests = [];
+const test = (name, fn) => tests.push({ name, fn });
+
+test("placement table pays 15 down to 1", () => {
+  assert.equal(pointsForRank(1, event.placementPoints), 15);
+  assert.equal(pointsForRank(8, event.placementPoints), 8);
+  assert.equal(pointsForRank(15, event.placementPoints), 1);
+});
+
+test("16th and below score nothing", () => {
+  assert.equal(pointsForRank(16, event.placementPoints), 0);
+  const runs = Array.from({ length: 20 }, (_, index) =>
+    run(`p${index + 1}`, 10 + index, "2026-11-25T12:00:00Z")
+  );
+  const rows = scoreMap({ runs, map, event });
+  assert.equal(rows.length, 20);
+  assert.equal(rows.filter((row) => row.points > 0).length, 15);
+  assert.equal(rows.find((row) => row.username === "p16").points, 0);
+});
+
+test("only a player's best run counts", () => {
+  const rows = scoreMap({
+    runs: [
+      run("Polar", 12.5, "2026-11-25T12:00:00Z", { run_id: 1 }),
+      run("Polar", 11.1, "2026-11-26T12:00:00Z", { run_id: 2 }),
+      run("Polar", 13.9, "2026-11-27T12:00:00Z", { run_id: 3 }),
+      run("che", 11.8, "2026-11-25T12:00:00Z", { run_id: 4 }),
+    ],
+    map,
+    event,
+  });
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].username, "Polar");
+  assert.equal(rows[0].time, 11.1);
+  assert.equal(rows[0].points, 15);
+  assert.equal(rows[1].points, 14);
+});
+
+test("a run set after the close is ignored", () => {
+  const rows = scoreMap({
+    runs: [
+      run("Polar", 12.0, "2026-11-29T17:59:59Z"),
+      run("che", 9.0, "2026-11-29T18:00:00Z"),
+      run("Buhaca", 8.0, "2026-11-30T09:00:00Z"),
+    ],
+    map,
+    event,
+  });
+  assert.deepEqual(rows.map((row) => row.username), ["Polar"]);
+});
+
+test("a run set before the map existed still counts", () => {
+  const rows = scoreMap({
+    runs: [run("RedLeaf", 12.87, "2026-09-13T10:00:00Z")],
+    map,
+    event,
+  });
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].points, 15);
+});
+
+test("release-to-close mode drops pre-release runs", () => {
+  const rows = scoreMap({
+    runs: [run("RedLeaf", 12.87, "2026-09-13T10:00:00Z"), run("Polar", 13.0, "2026-11-23T10:00:00Z")],
+    map,
+    event: { ...event, windowRule: "release-to-close" },
+  });
+  assert.deepEqual(rows.map((row) => row.username), ["Polar"]);
+});
+
+test("tied times share the place and the points", () => {
+  const rows = scoreMap({
+    runs: [
+      run("Polar", 11.0, "2026-11-25T12:00:00Z"),
+      run("Paul", 11.0, "2026-11-26T12:00:00Z"),
+    ],
+    map,
+    event,
+  });
+  assert.equal(rows[0].rank, 1);
+  assert.equal(rows[1].rank, 1);
+  assert.equal(rows[0].points, 15);
+  assert.equal(rows[1].points, 15);
+});
+
+test("the place after a tie skips ahead", () => {
+  const rows = scoreMap({
+    runs: [
+      run("a", 1.0, "2026-11-25T12:00:00Z"),
+      run("b", 1.0, "2026-11-25T12:00:00Z"),
+      run("c", 2.0, "2026-11-25T12:00:00Z"),
+    ],
+    map,
+    event,
+  });
+  assert.equal(rows[2].rank, 3);
+  assert.equal(rows[2].points, 13);
+});
+
+test("the hard map pays the flat bonus and nothing else by default", () => {
+  const rows = scoreMap({
+    runs: [run("Polar", 30.0, "2026-11-25T12:00:00Z"), run("che", 40.0, "2026-11-25T12:00:00Z")],
+    map: { ...map, type: "hard" },
+    event,
+  });
+  assert.equal(rows[0].points, 10);
+  assert.equal(rows[1].points, 10);
+  assert.equal(rows[0].placement, 15);
+});
+
+test("the hard map can also rank when the flag is on", () => {
+  const rows = scoreMap({
+    runs: [run("Polar", 30.0, "2026-11-25T12:00:00Z"), run("che", 40.0, "2026-11-25T12:00:00Z")],
+    map: { ...map, type: "hard" },
+    event: { ...event, hardMapGrantsPlacement: true },
+  });
+  assert.equal(rows[0].points, 25);
+  assert.equal(rows[1].points, 24);
+});
+
+const weekResults = scoreWeek({
+  maps: [map, { ...map, id: "MAP2", name: "Map 2" }],
+  runsByMap: {
+    TESTMAP: [run("Polar", 11.0, "2026-11-25T12:00:00Z"), run("che", 12.0, "2026-11-25T12:00:00Z")],
+    MAP2: [run("che", 9.0, "2026-11-25T12:00:00Z"), run("SK", 10.0, "2026-11-25T12:00:00Z")],
+  },
+  event,
+});
+
+test("country score sums every player", () => {
+  const standings = aggregate({ weekResults, event });
+  const us = standings.countries.find((country) => country.code === "US");
+  assert.equal(us.points, 15 + 14 + 15);
+  assert.equal(standings.countries[0].code, "US");
+});
+
+test("country score can be limited to the best N players", () => {
+  const standings = aggregate({ weekResults, event: { ...event, countryScoreMode: "bestN", countryBestN: 1 } });
+  const us = standings.countries.find((country) => country.code === "US");
+  assert.equal(us.countedPoints, 29);
+  assert.equal(us.points, 44);
+});
+
+test("players without a country fall into the unassigned pool", () => {
+  const standings = aggregate({
+    weekResults: scoreWeek({
+      maps: [map],
+      runsByMap: { TESTMAP: [run("stranger", 5.0, "2026-11-25T12:00:00Z")] },
+      event,
+    }),
+    event,
+  });
+  assert.equal(standings.unassigned.players.length, 1);
+  assert.equal(standings.players[0].country, null);
+  assert.equal(standings.countries.length, 2);
+});
+
+test("a lock freezes the map against later runs", () => {
+  const lock = {
+    mapId: "TESTMAP",
+    lockedAt: "2026-11-29T18:05:00Z",
+    rows: [{ rank: 1, username: "che", time: 12.0, points: 15, runId: 1, createdAt: "2026-11-25T12:00:00Z" }],
+  };
+  const [result] = scoreWeek({
+    maps: [map],
+    runsByMap: {
+      TESTMAP: [
+        run("Polar", 1.0, "2026-11-25T12:00:00Z"),
+        run("che", 12.0, "2026-11-25T12:00:00Z"),
+      ],
+    },
+    locks: { TESTMAP: lock },
+    event,
+  });
+  assert.equal(result.locked, true);
+  assert.equal(result.source, "lock");
+  assert.equal(result.rows.length, 1);
+  assert.equal(result.rows[0].username, "che");
+  assert.equal(result.rows[0].points, 15);
+});
+
+test("country points follow the roster, not the lock", () => {
+  const locked = scoreWeek({
+    maps: [map],
+    locks: {
+      TESTMAP: {
+        mapId: "TESTMAP",
+        lockedAt: "2026-11-29T18:05:00Z",
+        rows: [{ rank: 1, username: "che", time: 12.0, points: 15 }],
+      },
+    },
+    event,
+  });
+  const before = aggregate({ weekResults: locked, event });
+  assert.equal(before.countries.find((country) => country.code === "US").points, 15);
+  const after = aggregate({
+    weekResults: locked,
+    event: { ...event, players: { che: "SK" } },
+  });
+  assert.equal(after.countries.find((country) => country.code === "SK").points, 15);
+});
+
+let failed = 0;
+for (const { name, fn } of tests) {
+  try {
+    fn();
+    console.log(`  ok   ${name}`);
+  } catch (error) {
+    failed += 1;
+    console.log(`  FAIL ${name}\n       ${error.message.split("\n")[0]}`);
+  }
+}
+console.log(`\n${tests.length - failed}/${tests.length} scoring checks pass`);
+process.exit(failed === 0 ? 0 : 1);

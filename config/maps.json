@@ -1,0 +1,29 @@
+[
+  {
+    "id": "AF8E28F4",
+    "name": "Squarefall",
+    "type": "standard",
+    "week": "2026-W48",
+    "slot": "sun",
+    "releasedAt": "2026-11-22T18:00:00Z",
+    "closesAt": "2026-11-29T18:00:00Z"
+  },
+  {
+    "id": "1777237182649",
+    "name": "Hexasquare",
+    "type": "standard",
+    "week": "2026-W48",
+    "slot": "tue",
+    "releasedAt": "2026-11-24T18:00:00Z",
+    "closesAt": "2026-11-29T18:00:00Z"
+  },
+  {
+    "id": "8F9E1698",
+    "name": "Tessellation",
+    "type": "standard",
+    "week": "2026-W48",
+    "slot": "fri",
+    "releasedAt": "2026-11-27T18:00:00Z",
+    "closesAt": "2026-11-29T18:00:00Z"
+  }
+]

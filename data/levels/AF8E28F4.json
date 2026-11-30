@@ -1,0 +1,2042 @@
+{
+  "bounds": {
+    "minX": -1230,
+    "minY": -480,
+    "maxX": 180,
+    "maxY": 1680
+  },
+  "obstacles": [
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -120,
+          -30
+        ],
+        [
+          -120,
+          30
+        ],
+        [
+          -180,
+          30
+        ],
+        [
+          -180,
+          -30
+        ],
+        [
+          -120,
+          -30
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -150,
+          30
+        ],
+        [
+          -150,
+          90
+        ],
+        [
+          -90,
+          150
+        ],
+        [
+          -30,
+          150
+        ],
+        [
+          -30,
+          120
+        ],
+        [
+          30,
+          120
+        ],
+        [
+          30,
+          180
+        ],
+        [
+          -30,
+          180
+        ],
+        [
+          -30,
+          150
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          30,
+          150
+        ],
+        [
+          90,
+          150
+        ],
+        [
+          150,
+          90
+        ],
+        [
+          150,
+          30
+        ],
+        [
+          120,
+          30
+        ],
+        [
+          120,
+          0
+        ],
+        [
+          120,
+          -30
+        ],
+        [
+          180,
+          -30
+        ],
+        [
+          180,
+          30
+        ],
+        [
+          150,
+          30
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          150,
+          -30
+        ],
+        [
+          150,
+          -90
+        ],
+        [
+          90,
+          -150
+        ],
+        [
+          30,
+          -150
+        ],
+        [
+          30,
+          -180
+        ],
+        [
+          -30,
+          -180
+        ],
+        [
+          -30,
+          -120
+        ],
+        [
+          30,
+          -120
+        ],
+        [
+          30,
+          -150
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          0,
+          -180
+        ],
+        [
+          0,
+          -240
+        ],
+        [
+          -60,
+          -300
+        ],
+        [
+          -120,
+          -300
+        ],
+        [
+          -120,
+          -330
+        ],
+        [
+          -180,
+          -330
+        ],
+        [
+          -180,
+          -270
+        ],
+        [
+          -120,
+          -270
+        ],
+        [
+          -120,
+          -300
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -150,
+          -330
+        ],
+        [
+          -150,
+          -390
+        ],
+        [
+          -210,
+          -450
+        ],
+        [
+          -270,
+          -450
+        ],
+        [
+          -270,
+          -480
+        ],
+        [
+          -330,
+          -480
+        ],
+        [
+          -330,
+          -420
+        ],
+        [
+          -270,
+          -420
+        ],
+        [
+          -270,
+          -450
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -300,
+          -270
+        ],
+        [
+          -270,
+          -300
+        ],
+        [
+          -300,
+          -330
+        ],
+        [
+          -330,
+          -300
+        ],
+        [
+          -300,
+          -270
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -150,
+          -120
+        ],
+        [
+          -120,
+          -150
+        ],
+        [
+          -150,
+          -180
+        ],
+        [
+          -180,
+          -150
+        ],
+        [
+          -150,
+          -120
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -180,
+          0
+        ],
+        [
+          -240,
+          0
+        ],
+        [
+          -300,
+          -60
+        ],
+        [
+          -300,
+          -120
+        ],
+        [
+          -270,
+          -120
+        ],
+        [
+          -270,
+          -180
+        ],
+        [
+          -330,
+          -180
+        ],
+        [
+          -330,
+          -150
+        ],
+        [
+          -330,
+          -120
+        ],
+        [
+          -300,
+          -120
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -300,
+          -60
+        ],
+        [
+          -360,
+          0
+        ],
+        [
+          -420,
+          0
+        ],
+        [
+          -420,
+          -30
+        ],
+        [
+          -480,
+          -30
+        ],
+        [
+          -480,
+          30
+        ],
+        [
+          -420,
+          30
+        ],
+        [
+          -420,
+          0
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -480,
+          30
+        ],
+        [
+          -570,
+          120
+        ],
+        [
+          -630,
+          120
+        ],
+        [
+          -630,
+          180
+        ],
+        [
+          -570,
+          180
+        ],
+        [
+          -570,
+          120
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -600,
+          30
+        ],
+        [
+          -570,
+          0
+        ],
+        [
+          -600,
+          -30
+        ],
+        [
+          -630,
+          0
+        ],
+        [
+          -600,
+          30
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -720,
+          30
+        ],
+        [
+          -720,
+          -30
+        ],
+        [
+          -780,
+          -30
+        ],
+        [
+          -780,
+          30
+        ],
+        [
+          -720,
+          30
+        ],
+        [
+          -720,
+          -30
+        ],
+        [
+          -660,
+          -90
+        ],
+        [
+          -630,
+          -120
+        ],
+        [
+          -570,
+          -120
+        ],
+        [
+          -570,
+          -180
+        ],
+        [
+          -630,
+          -180
+        ],
+        [
+          -630,
+          -120
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -600,
+          -180
+        ],
+        [
+          -600,
+          -240
+        ],
+        [
+          -540,
+          -300
+        ],
+        [
+          -480,
+          -300
+        ],
+        [
+          -480,
+          -270
+        ],
+        [
+          -420,
+          -270
+        ],
+        [
+          -420,
+          -330
+        ],
+        [
+          -480,
+          -330
+        ],
+        [
+          -480,
+          -300
+        ],
+        [
+          -480,
+          -330
+        ],
+        [
+          -450,
+          -330
+        ],
+        [
+          -450,
+          -390
+        ],
+        [
+          -390,
+          -450
+        ],
+        [
+          -330,
+          -450
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -450,
+          -120
+        ],
+        [
+          -420,
+          -150
+        ],
+        [
+          -450,
+          -180
+        ],
+        [
+          -480,
+          -150
+        ],
+        [
+          -450,
+          -120
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -630,
+          180
+        ],
+        [
+          -720,
+          270
+        ],
+        [
+          -720,
+          330
+        ],
+        [
+          -780,
+          330
+        ],
+        [
+          -780,
+          270
+        ],
+        [
+          -720,
+          270
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -780,
+          30
+        ],
+        [
+          -870,
+          120
+        ],
+        [
+          -930,
+          120
+        ],
+        [
+          -930,
+          180
+        ],
+        [
+          -870,
+          180
+        ],
+        [
+          -870,
+          120
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -780,
+          330
+        ],
+        [
+          -870,
+          420
+        ],
+        [
+          -930,
+          420
+        ],
+        [
+          -930,
+          480
+        ],
+        [
+          -870,
+          480
+        ],
+        [
+          -870,
+          420
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -1050,
+          480
+        ],
+        [
+          -1020,
+          450
+        ],
+        [
+          -1050,
+          420
+        ],
+        [
+          -1080,
+          450
+        ],
+        [
+          -1050,
+          480
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -1170,
+          420
+        ],
+        [
+          -1230,
+          420
+        ],
+        [
+          -1230,
+          480
+        ],
+        [
+          -1170,
+          480
+        ],
+        [
+          -1170,
+          420
+        ],
+        [
+          -1080,
+          330
+        ],
+        [
+          -1020,
+          330
+        ],
+        [
+          -1020,
+          270
+        ],
+        [
+          -1080,
+          270
+        ],
+        [
+          -1080,
+          330
+        ],
+        [
+          -1020,
+          330
+        ],
+        [
+          -1020,
+          270
+        ],
+        [
+          -930,
+          180
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -720,
+          180
+        ],
+        [
+          -720,
+          120
+        ],
+        [
+          -780,
+          120
+        ],
+        [
+          -780,
+          180
+        ],
+        [
+          -720,
+          180
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -870,
+          270
+        ],
+        [
+          -930,
+          270
+        ],
+        [
+          -930,
+          330
+        ],
+        [
+          -870,
+          330
+        ],
+        [
+          -870,
+          270
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -1170,
+          480
+        ],
+        [
+          -1080,
+          570
+        ],
+        [
+          -1020,
+          570
+        ],
+        [
+          -1020,
+          630
+        ],
+        [
+          -1080,
+          630
+        ],
+        [
+          -1080,
+          570
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -1020,
+          630
+        ],
+        [
+          -930,
+          720
+        ],
+        [
+          -870,
+          720
+        ],
+        [
+          -870,
+          780
+        ],
+        [
+          -930,
+          780
+        ],
+        [
+          -930,
+          720
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -870,
+          630
+        ],
+        [
+          -870,
+          570
+        ],
+        [
+          -930,
+          570
+        ],
+        [
+          -930,
+          630
+        ],
+        [
+          -870,
+          630
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -870,
+          480
+        ],
+        [
+          -780,
+          570
+        ],
+        [
+          -720,
+          570
+        ],
+        [
+          -720,
+          630
+        ],
+        [
+          -780,
+          630
+        ],
+        [
+          -780,
+          570
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -720,
+          630
+        ],
+        [
+          -630,
+          720
+        ],
+        [
+          -570,
+          720
+        ],
+        [
+          -570,
+          780
+        ],
+        [
+          -630,
+          780
+        ],
+        [
+          -630,
+          720
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -870,
+          780
+        ],
+        [
+          -780,
+          870
+        ],
+        [
+          -720,
+          870
+        ],
+        [
+          -720,
+          930
+        ],
+        [
+          -780,
+          930
+        ],
+        [
+          -780,
+          870
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -720,
+          780
+        ],
+        [
+          -720,
+          750
+        ],
+        [
+          -720,
+          720
+        ],
+        [
+          -780,
+          720
+        ],
+        [
+          -780,
+          780
+        ],
+        [
+          -720,
+          780
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -600,
+          930
+        ],
+        [
+          -570,
+          900
+        ],
+        [
+          -600,
+          870
+        ],
+        [
+          -630,
+          900
+        ],
+        [
+          -600,
+          930
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -480,
+          930
+        ],
+        [
+          -480,
+          870
+        ],
+        [
+          -420,
+          870
+        ],
+        [
+          -420,
+          930
+        ],
+        [
+          -480,
+          930
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -450,
+          870
+        ],
+        [
+          -450,
+          810
+        ],
+        [
+          -510,
+          750
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -510,
+          750
+        ],
+        [
+          -570,
+          750
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -450,
+          930
+        ],
+        [
+          -450,
+          990
+        ],
+        [
+          -510,
+          1050
+        ],
+        [
+          -570,
+          1050
+        ],
+        [
+          -570,
+          1020
+        ],
+        [
+          -630,
+          1020
+        ],
+        [
+          -630,
+          1080
+        ],
+        [
+          -570,
+          1080
+        ],
+        [
+          -570,
+          1050
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -630,
+          1080
+        ],
+        [
+          -720,
+          1170
+        ],
+        [
+          -780,
+          1170
+        ],
+        [
+          -780,
+          1230
+        ],
+        [
+          -720,
+          1230
+        ],
+        [
+          -720,
+          1170
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -720,
+          1080
+        ],
+        [
+          -720,
+          1020
+        ],
+        [
+          -780,
+          1020
+        ],
+        [
+          -780,
+          1080
+        ],
+        [
+          -720,
+          1080
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -780,
+          930
+        ],
+        [
+          -870,
+          1020
+        ],
+        [
+          -930,
+          1020
+        ],
+        [
+          -930,
+          1080
+        ],
+        [
+          -870,
+          1080
+        ],
+        [
+          -870,
+          1020
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -720,
+          1230
+        ],
+        [
+          -630,
+          1320
+        ],
+        [
+          -570,
+          1320
+        ],
+        [
+          -570,
+          1380
+        ],
+        [
+          -630,
+          1380
+        ],
+        [
+          -630,
+          1320
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -570,
+          1320
+        ],
+        [
+          -480,
+          1230
+        ],
+        [
+          -480,
+          1170
+        ],
+        [
+          -420,
+          1170
+        ],
+        [
+          -420,
+          1230
+        ],
+        [
+          -480,
+          1230
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -450,
+          1170
+        ],
+        [
+          -450,
+          1110
+        ],
+        [
+          -390,
+          1050
+        ],
+        [
+          -330,
+          1050
+        ],
+        [
+          -330,
+          1020
+        ],
+        [
+          -270,
+          1020
+        ],
+        [
+          -270,
+          1080
+        ],
+        [
+          -330,
+          1080
+        ],
+        [
+          -330,
+          1050
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -270,
+          1050
+        ],
+        [
+          -210,
+          1050
+        ],
+        [
+          -150,
+          1110
+        ],
+        [
+          -150,
+          1170
+        ],
+        [
+          -180,
+          1170
+        ],
+        [
+          -120,
+          1170
+        ],
+        [
+          -120,
+          1230
+        ],
+        [
+          -180,
+          1230
+        ],
+        [
+          -180,
+          1170
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -300,
+          1230
+        ],
+        [
+          -270,
+          1200
+        ],
+        [
+          -300,
+          1170
+        ],
+        [
+          -330,
+          1200
+        ],
+        [
+          -300,
+          1230
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -600,
+          1530
+        ],
+        [
+          -570,
+          1500
+        ],
+        [
+          -600,
+          1470
+        ],
+        [
+          -630,
+          1500
+        ],
+        [
+          -600,
+          1530
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -720,
+          1530
+        ],
+        [
+          -720,
+          1470
+        ],
+        [
+          -780,
+          1470
+        ],
+        [
+          -780,
+          1530
+        ],
+        [
+          -720,
+          1530
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -780,
+          1470
+        ],
+        [
+          -870,
+          1380
+        ],
+        [
+          -870,
+          1320
+        ],
+        [
+          -930,
+          1320
+        ],
+        [
+          -930,
+          1380
+        ],
+        [
+          -870,
+          1380
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -930,
+          1320
+        ],
+        [
+          -1020,
+          1230
+        ],
+        [
+          -1020,
+          1170
+        ],
+        [
+          -1080,
+          1170
+        ],
+        [
+          -1080,
+          1230
+        ],
+        [
+          -1020,
+          1230
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -1020,
+          1170
+        ],
+        [
+          -930,
+          1080
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -900,
+          1230
+        ],
+        [
+          -870,
+          1200
+        ],
+        [
+          -900,
+          1170
+        ],
+        [
+          -930,
+          1200
+        ],
+        [
+          -900,
+          1230
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -780,
+          1380
+        ],
+        [
+          -720,
+          1380
+        ],
+        [
+          -720,
+          1320
+        ],
+        [
+          -780,
+          1320
+        ],
+        [
+          -780,
+          1380
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -750,
+          1530
+        ],
+        [
+          -750,
+          1590
+        ],
+        [
+          -690,
+          1650
+        ],
+        [
+          -630,
+          1650
+        ],
+        [
+          -630,
+          1620
+        ],
+        [
+          -570,
+          1620
+        ],
+        [
+          -570,
+          1680
+        ],
+        [
+          -630,
+          1680
+        ],
+        [
+          -630,
+          1650
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -570,
+          1650
+        ],
+        [
+          -510,
+          1650
+        ],
+        [
+          -450,
+          1590
+        ],
+        [
+          -450,
+          1530
+        ],
+        [
+          -480,
+          1530
+        ],
+        [
+          -480,
+          1470
+        ],
+        [
+          -420,
+          1470
+        ],
+        [
+          -420,
+          1530
+        ],
+        [
+          -450,
+          1530
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -270,
+          1380
+        ],
+        [
+          -270,
+          1320
+        ],
+        [
+          -330,
+          1320
+        ],
+        [
+          -330,
+          1380
+        ],
+        [
+          -270,
+          1380
+        ],
+        [
+          -330,
+          1380
+        ],
+        [
+          -420,
+          1470
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "finish",
+      "zoneType": null,
+      "thickness": 32,
+      "points": [
+        [
+          -270,
+          1350
+        ],
+        [
+          -210,
+          1350
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "finish",
+      "zoneType": null,
+      "thickness": 32,
+      "points": [
+        [
+          -210,
+          1350
+        ],
+        [
+          -150,
+          1290
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "finish",
+      "zoneType": null,
+      "thickness": 32,
+      "points": [
+        [
+          -150,
+          1290
+        ],
+        [
+          -150,
+          1230
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    },
+    {
+      "type": "wall",
+      "wallType": "normal",
+      "zoneType": null,
+      "thickness": 8,
+      "points": [
+        [
+          -420,
+          1380
+        ],
+        [
+          -420,
+          1320
+        ],
+        [
+          -480,
+          1320
+        ],
+        [
+          -480,
+          1380
+        ],
+        [
+          -420,
+          1380
+        ]
+      ],
+      "side": null,
+      "portalId": null,
+      "order": 0
+    }
+  ]
+}

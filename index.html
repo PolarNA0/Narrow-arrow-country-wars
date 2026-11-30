@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Narrow Arrow Ladder</title>
+    <meta
+      name="description"
+      content="Weekly Narrow Arrow map ladder: per-map points, country standings and locked weeks."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to standings</a>
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="shell">
+      <aside class="rail">
+        <a class="brand" href="#/">
+          <span class="brand-arrow" aria-hidden="true">↗</span>
+          <span class="brand-text">
+            <span class="brand-a">Narrow Arrow</span>
+            <span class="brand-b">Ladder</span>
+          </span>
+        </a>
+        <nav class="nav" id="nav" aria-label="Sections"></nav>
+        <div class="rail-foot">
+          <div class="live" id="live"></div>
+          <p class="rail-note">Times are set on narrowarrow.xyz boards. Points lock when a week closes.</p>
+        </div>
+      </aside>
+
+      <main class="main" id="main">
+        <div class="view" id="view" aria-live="polite"></div>
+      </main>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1012 @@
+{
+  "mapId": "1777237182649",
+  "name": "Hexasquare",
+  "type": "standard",
+  "week": "2026-W48",
+  "releasedAt": "2026-11-24T18:00:00Z",
+  "closesAt": "2026-11-29T18:00:00Z",
+  "lockedAt": "2026-11-30T12:55:51.826Z",
+  "windowRule": "before-close",
+  "rows": [
+    {
+      "rank": 1,
+      "username": "che",
+      "time": 20.296,
+      "points": 15,
+      "counted": true,
+      "runId": 1554709,
+      "createdAt": "2026-11-25T13:31:20.829Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 2,
+      "username": "Buhaca",
+      "time": 20.346,
+      "points": 14,
+      "counted": true,
+      "runId": 1568608,
+      "createdAt": "2026-11-26T20:16:47.400Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 3,
+      "username": "Bluetooth107",
+      "time": 20.517,
+      "points": 13,
+      "counted": true,
+      "runId": 1593133,
+      "createdAt": "2026-11-28T16:50:58.185Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 4,
+      "username": "Polar",
+      "time": 20.525,
+      "points": 12,
+      "counted": true,
+      "runId": 1605741,
+      "createdAt": "2026-11-29T13:57:17.964Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 5,
+      "username": "Paul",
+      "time": 20.571,
+      "points": 11,
+      "counted": true,
+      "runId": 1571882,
+      "createdAt": "2026-11-27T13:04:25.729Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 6,
+      "username": "AppIe",
+      "time": 20.754,
+      "points": 10,
+      "counted": true,
+      "runId": 1549402,
+      "createdAt": "2026-11-24T20:44:24.641Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 7,
+      "username": "SYR",
+      "time": 20.804,
+      "points": 9,
+      "counted": true,
+      "runId": 1595776,
+      "createdAt": "2026-11-28T18:48:32.327Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 8,
+      "username": "Ch4mpY",
+      "time": 20.825,
+      "points": 8,
+      "counted": true,
+      "runId": 1595874,
+      "createdAt": "2026-11-28T18:51:36.987Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 9,
+      "username": "Kiwi",
+      "time": 20.842,
+      "points": 7,
+      "counted": true,
+      "runId": 1589490,
+      "createdAt": "2026-11-28T14:18:43.593Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 10,
+      "username": "SK",
+      "time": 20.958,
+      "points": 6,
+      "counted": true,
+      "runId": 1548786,
+      "createdAt": "2026-11-24T20:25:39.405Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 11,
+      "username": "Pl4yingth3lim1ts",
+      "time": 21.004,
+      "points": 5,
+      "counted": true,
+      "runId": 1546760,
+      "createdAt": "2026-11-24T19:28:56.880Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 12,
+      "username": "polyp15",
+      "time": 21.013,
+      "points": 4,
+      "counted": true,
+      "runId": 1555094,
+      "createdAt": "2026-11-25T14:03:50.497Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 13,
+      "username": "goatedb14",
+      "time": 21.113,
+      "points": 3,
+      "counted": true,
+      "runId": 1553692,
+      "createdAt": "2026-11-25T11:35:45.770Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 14,
+      "username": "Thnkz",
+      "time": 21.15,
+      "points": 2,
+      "counted": true,
+      "runId": 1565043,
+      "createdAt": "2026-11-26T15:04:59.383Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 15,
+      "username": "KXE",
+      "time": 21.196,
+      "points": 1,
+      "counted": true,
+      "runId": 1606968,
+      "createdAt": "2026-11-29T15:18:59.104Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 16,
+      "username": "pepperonijail77",
+      "time": 21.283,
+      "points": 0,
+      "counted": false,
+      "runId": 1550335,
+      "createdAt": "2026-11-24T21:13:12.263Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 17,
+      "username": "jouska.",
+      "time": 22.296,
+      "points": 0,
+      "counted": false,
+      "runId": 1550099,
+      "createdAt": "2026-11-24T21:04:05.840Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 18,
+      "username": "cosmetic",
+      "time": 22.35,
+      "points": 0,
+      "counted": false,
+      "runId": 28109,
+      "createdAt": "2026-04-27T11:48:01.000Z",
+      "arrow": "Speedy Arrow"
+    },
+    {
+      "rank": 19,
+      "username": "toianmy",
+      "time": 22.367,
+      "points": 0,
+      "counted": false,
+      "runId": 1563433,
+      "createdAt": "2026-11-26T11:48:58.393Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 20,
+      "username": "Guest43353887",
+      "time": 22.392,
+      "points": 0,
+      "counted": false,
+      "runId": 259580,
+      "createdAt": "2026-06-29T21:41:02.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 21,
+      "username": "sqm",
+      "time": 22.508,
+      "points": 0,
+      "counted": false,
+      "runId": 258001,
+      "createdAt": "2026-06-29T07:18:03.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 22,
+      "username": "Qwerti",
+      "time": 22.683,
+      "points": 0,
+      "counted": false,
+      "runId": 1556562,
+      "createdAt": "2026-11-25T16:12:03.178Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 23,
+      "username": "turtle",
+      "time": 22.938,
+      "points": 0,
+      "counted": false,
+      "runId": 27248,
+      "createdAt": "2026-04-26T21:35:22.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 24,
+      "username": "postro",
+      "time": 23.071,
+      "points": 0,
+      "counted": false,
+      "runId": 1548537,
+      "createdAt": "2026-11-24T20:19:41.927Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 25,
+      "username": "Csong00",
+      "time": 23.096,
+      "points": 0,
+      "counted": false,
+      "runId": 1560001,
+      "createdAt": "2026-11-25T20:55:06.930Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 26,
+      "username": "Trule",
+      "time": 23.108,
+      "points": 0,
+      "counted": false,
+      "runId": 27452,
+      "createdAt": "2026-04-27T00:25:00.000Z",
+      "arrow": "Speedy Arrow"
+    },
+    {
+      "rank": 27,
+      "username": "Gurtram",
+      "time": 23.125,
+      "points": 0,
+      "counted": false,
+      "runId": 1558767,
+      "createdAt": "2026-11-25T19:43:05.698Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 28,
+      "username": "_sdredstone_",
+      "time": 23.375,
+      "points": 0,
+      "counted": false,
+      "runId": 1571131,
+      "createdAt": "2026-11-27T10:57:11.045Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 29,
+      "username": "Natedeboss16",
+      "time": 23.521,
+      "points": 0,
+      "counted": false,
+      "runId": 1548628,
+      "createdAt": "2026-11-24T20:21:32.304Z",
+      "arrow": "speedy arrow"
+    },
+    {
+      "rank": 30,
+      "username": "zepsilon",
+      "time": 23.533,
+      "points": 0,
+      "counted": false,
+      "runId": 258057,
+      "createdAt": "2026-06-29T08:45:26.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 31,
+      "username": "Guest73055948",
+      "time": 23.554,
+      "points": 0,
+      "counted": false,
+      "runId": 259616,
+      "createdAt": "2026-06-29T21:50:16.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 32,
+      "username": "TheRealJaporge",
+      "time": 23.558,
+      "points": 0,
+      "counted": false,
+      "runId": 262765,
+      "createdAt": "2026-07-01T10:37:53.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 33,
+      "username": "TallDrumbs1475",
+      "time": 23.667,
+      "points": 0,
+      "counted": false,
+      "runId": 258769,
+      "createdAt": "2026-06-29T14:48:40.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 34,
+      "username": "Bleh.",
+      "time": 23.792,
+      "points": 0,
+      "counted": false,
+      "runId": 259958,
+      "createdAt": "2026-06-30T03:51:22.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 35,
+      "username": "tomde24",
+      "time": 23.958,
+      "points": 0,
+      "counted": false,
+      "runId": 1555593,
+      "createdAt": "2026-11-25T15:20:33.947Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 36,
+      "username": "Guest24996713",
+      "time": 24.304,
+      "points": 0,
+      "counted": false,
+      "runId": 258947,
+      "createdAt": "2026-06-29T16:37:35.000Z",
+      "arrow": "Speedy Arrow"
+    },
+    {
+      "rank": 37,
+      "username": "Guest10424021",
+      "time": 24.4,
+      "points": 0,
+      "counted": false,
+      "runId": 259533,
+      "createdAt": "2026-06-29T21:04:24.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 38,
+      "username": "Cloudtrooper",
+      "time": 24.404,
+      "points": 0,
+      "counted": false,
+      "runId": 265281,
+      "createdAt": "2026-07-02T15:17:32.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 39,
+      "username": "TCPvZ",
+      "time": 24.413,
+      "points": 0,
+      "counted": false,
+      "runId": 1556202,
+      "createdAt": "2026-11-25T15:48:10.178Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 40,
+      "username": "Penguin1",
+      "time": 24.496,
+      "points": 0,
+      "counted": false,
+      "runId": 258750,
+      "createdAt": "2026-06-29T14:45:22.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 41,
+      "username": "Ripted",
+      "time": 24.5,
+      "points": 0,
+      "counted": false,
+      "runId": 27527,
+      "createdAt": "2026-04-27T04:26:14.000Z",
+      "arrow": "Speedy Arrow"
+    },
+    {
+      "rank": 42,
+      "username": "ales",
+      "time": 24.508,
+      "points": 0,
+      "counted": false,
+      "runId": 1555296,
+      "createdAt": "2026-11-25T14:45:41.985Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 43,
+      "username": "Guest76997196",
+      "time": 24.75,
+      "points": 0,
+      "counted": false,
+      "runId": 259265,
+      "createdAt": "2026-06-29T18:52:58.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 44,
+      "username": "9",
+      "time": 24.804,
+      "points": 0,
+      "counted": false,
+      "runId": 259074,
+      "createdAt": "2026-06-29T17:37:22.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 45,
+      "username": "ali",
+      "time": 24.888,
+      "points": 0,
+      "counted": false,
+      "runId": 259305,
+      "createdAt": "2026-06-29T19:04:36.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 46,
+      "username": "DGC-Marein",
+      "time": 24.892,
+      "points": 0,
+      "counted": false,
+      "runId": 259263,
+      "createdAt": "2026-06-29T18:52:16.000Z",
+      "arrow": "Speedy Arrow"
+    },
+    {
+      "rank": 47,
+      "username": "meksompl",
+      "time": 24.933,
+      "points": 0,
+      "counted": false,
+      "runId": 259182,
+      "createdAt": "2026-06-29T18:17:14.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 48,
+      "username": "blueyclassicrust",
+      "time": 24.95,
+      "points": 0,
+      "counted": false,
+      "runId": 258296,
+      "createdAt": "2026-06-29T11:35:14.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 49,
+      "username": "neqroz",
+      "time": 25.025,
+      "points": 0,
+      "counted": false,
+      "runId": 258168,
+      "createdAt": "2026-06-29T10:16:33.000Z",
+      "arrow": "Speedy Arrow"
+    },
+    {
+      "rank": 50,
+      "username": "Arkinsas",
+      "time": 25.096,
+      "points": 0,
+      "counted": false,
+      "runId": 259753,
+      "createdAt": "2026-06-29T22:57:44.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 51,
+      "username": "ruza",
+      "time": 25.121,
+      "points": 0,
+      "counted": false,
+      "runId": 257708,
+      "createdAt": "2026-06-29T01:02:04.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 52,
+      "username": "Remiinit",
+      "time": 25.133,
+      "points": 0,
+      "counted": false,
+      "runId": 259382,
+      "createdAt": "2026-06-29T19:24:33.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 53,
+      "username": "Chokata",
+      "time": 25.138,
+      "points": 0,
+      "counted": false,
+      "runId": 257893,
+      "createdAt": "2026-06-29T05:02:23.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 54,
+      "username": "floppy247",
+      "time": 25.154,
+      "points": 0,
+      "counted": false,
+      "runId": 1551393,
+      "createdAt": "2026-11-25T00:37:30.396Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 55,
+      "username": "BUNIX",
+      "time": 25.163,
+      "points": 0,
+      "counted": false,
+      "runId": 27425,
+      "createdAt": "2026-04-26T23:54:43.000Z",
+      "arrow": "Speedy Arrow"
+    },
+    {
+      "rank": 56,
+      "username": "c.",
+      "time": 25.3,
+      "points": 0,
+      "counted": false,
+      "runId": 259575,
+      "createdAt": "2026-06-29T21:38:51.000Z",
+      "arrow": "Speedy Arrow"
+    },
+    {
+      "rank": 57,
+      "username": "elkie",
+      "time": 25.342,
+      "points": 0,
+      "counted": false,
+      "runId": 1569075,
+      "createdAt": "2026-11-26T21:17:48.855Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 58,
+      "username": "idk193",
+      "time": 25.446,
+      "points": 0,
+      "counted": false,
+      "runId": 257927,
+      "createdAt": "2026-06-29T05:48:52.000Z",
+      "arrow": "Speedy Arrow"
+    },
+    {
+      "rank": 59,
+      "username": "GitGud",
+      "time": 25.492,
+      "points": 0,
+      "counted": false,
+      "runId": 258028,
+      "createdAt": "2026-06-29T07:57:14.000Z",
+      "arrow": "Speedy Arrow"
+    },
+    {
+      "rank": 60,
+      "username": "iamhere",
+      "time": 25.9,
+      "points": 0,
+      "counted": false,
+      "runId": 258033,
+      "createdAt": "2026-06-29T08:09:13.000Z",
+      "arrow": "Speedy Arrow"
+    },
+    {
+      "rank": 61,
+      "username": "Guest61276885",
+      "time": 25.917,
+      "points": 0,
+      "counted": false,
+      "runId": 27366,
+      "createdAt": "2026-04-26T23:07:11.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 62,
+      "username": "vorsie",
+      "time": 25.992,
+      "points": 0,
+      "counted": false,
+      "runId": 242418,
+      "createdAt": "2026-06-14T08:17:40.000Z",
+      "arrow": "Speedy Arrow"
+    },
+    {
+      "rank": 63,
+      "username": "Isawyourvideo",
+      "time": 26.004,
+      "points": 0,
+      "counted": false,
+      "runId": 261754,
+      "createdAt": "2026-06-30T20:25:43.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 64,
+      "username": "Bred",
+      "time": 26.275,
+      "points": 0,
+      "counted": false,
+      "runId": 1552759,
+      "createdAt": "2026-11-25T09:30:16.330Z",
+      "arrow": "speedy arrow"
+    },
+    {
+      "rank": 65,
+      "username": "Chewzbrgior",
+      "time": 26.288,
+      "points": 0,
+      "counted": false,
+      "runId": 1568263,
+      "createdAt": "2026-11-26T19:50:49.641Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 66,
+      "username": "vLado619",
+      "time": 26.35,
+      "points": 0,
+      "counted": false,
+      "runId": 258200,
+      "createdAt": "2026-06-29T11:00:52.000Z",
+      "arrow": "Speedy Arrow"
+    },
+    {
+      "rank": 67,
+      "username": "fillowww",
+      "time": 26.429,
+      "points": 0,
+      "counted": false,
+      "runId": 1550844,
+      "createdAt": "2026-11-24T22:22:33.782Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 68,
+      "username": "OriM",
+      "time": 26.45,
+      "points": 0,
+      "counted": false,
+      "runId": 258098,
+      "createdAt": "2026-06-29T09:11:53.000Z",
+      "arrow": "Speedy Arrow"
+    },
+    {
+      "rank": 69,
+      "username": "Guest94212409",
+      "time": 26.467,
+      "points": 0,
+      "counted": false,
+      "runId": 259749,
+      "createdAt": "2026-06-29T22:53:59.000Z",
+      "arrow": "Speedy Arrow"
+    },
+    {
+      "rank": 70,
+      "username": "Watcher",
+      "time": 26.483,
+      "points": 0,
+      "counted": false,
+      "runId": 1575023,
+      "createdAt": "2026-11-27T17:25:18.691Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 71,
+      "username": "Milk",
+      "time": 26.5,
+      "points": 0,
+      "counted": false,
+      "runId": 27867,
+      "createdAt": "2026-04-27T09:01:11.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 72,
+      "username": "Microraptor666",
+      "time": 26.563,
+      "points": 0,
+      "counted": false,
+      "runId": 258048,
+      "createdAt": "2026-06-29T08:22:03.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 73,
+      "username": "scrtzy",
+      "time": 26.704,
+      "points": 0,
+      "counted": false,
+      "runId": 258329,
+      "createdAt": "2026-06-29T11:50:05.000Z",
+      "arrow": "Speedy Arrow"
+    },
+    {
+      "rank": 74,
+      "username": "Recul",
+      "time": 26.783,
+      "points": 0,
+      "counted": false,
+      "runId": 259594,
+      "createdAt": "2026-06-29T21:46:22.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 75,
+      "username": "Cooch",
+      "time": 26.804,
+      "points": 0,
+      "counted": false,
+      "runId": 257718,
+      "createdAt": "2026-06-29T01:09:45.000Z",
+      "arrow": "Speedy Arrow"
+    },
+    {
+      "rank": 76,
+      "username": "Tiboer",
+      "time": 27.063,
+      "points": 0,
+      "counted": false,
+      "runId": 257965,
+      "createdAt": "2026-06-29T06:31:45.000Z",
+      "arrow": "Speedy Arrow"
+    },
+    {
+      "rank": 77,
+      "username": "LoneWorf",
+      "time": 27.15,
+      "points": 0,
+      "counted": false,
+      "runId": 1579868,
+      "createdAt": "2026-11-27T22:13:57.183Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 78,
+      "username": "leleck",
+      "time": 27.183,
+      "points": 0,
+      "counted": false,
+      "runId": 257937,
+      "createdAt": "2026-06-29T05:58:03.000Z",
+      "arrow": "Energy Arrow"
+    },
+    {
+      "rank": 79,
+      "username": "Delta21",
+      "time": 27.346,
+      "points": 0,
+      "counted": false,
+      "runId": 257947,
+      "createdAt": "2026-06-29T06:08:10.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 80,
+      "username": "JJ",
+      "time": 27.483,
+      "points": 0,
+      "counted": false,
+      "runId": 258111,
+      "createdAt": "2026-06-29T09:22:47.000Z",
+      "arrow": "Speedy Arrow"
+    },
+    {
+      "rank": 81,
+      "username": "Yellow0ff1c1al",
+      "time": 27.488,
+      "points": 0,
+      "counted": false,
+      "runId": 259629,
+      "createdAt": "2026-06-29T21:54:06.000Z",
+      "arrow": "Energy Arrow"
+    },
+    {
+      "rank": 82,
+      "username": "Avvruk",
+      "time": 27.733,
+      "points": 0,
+      "counted": false,
+      "runId": 259309,
+      "createdAt": "2026-06-29T19:05:40.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 83,
+      "username": "Bartekkggwe",
+      "time": 27.946,
+      "points": 0,
+      "counted": false,
+      "runId": 258163,
+      "createdAt": "2026-06-29T10:14:18.000Z",
+      "arrow": "Speedy Arrow"
+    },
+    {
+      "rank": 84,
+      "username": "thebiggest",
+      "time": 28,
+      "points": 0,
+      "counted": false,
+      "runId": 259024,
+      "createdAt": "2026-06-29T17:16:56.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 85,
+      "username": "sillyer",
+      "time": 28.058,
+      "points": 0,
+      "counted": false,
+      "runId": 27780,
+      "createdAt": "2026-04-27T08:09:14.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 86,
+      "username": "tunick",
+      "time": 28.229,
+      "points": 0,
+      "counted": false,
+      "runId": 257680,
+      "createdAt": "2026-06-29T00:05:58.000Z",
+      "arrow": "Energy Arrow"
+    },
+    {
+      "rank": 87,
+      "username": "Iamaguy",
+      "time": 28.363,
+      "points": 0,
+      "counted": false,
+      "runId": 258701,
+      "createdAt": "2026-06-29T14:27:05.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 88,
+      "username": "Guest25517505",
+      "time": 28.425,
+      "points": 0,
+      "counted": false,
+      "runId": 258890,
+      "createdAt": "2026-06-29T16:13:27.000Z",
+      "arrow": "Energy Arrow"
+    },
+    {
+      "rank": 89,
+      "username": "Guest83616764",
+      "time": 28.546,
+      "points": 0,
+      "counted": false,
+      "runId": 258013,
+      "createdAt": "2026-06-29T07:40:32.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 90,
+      "username": "Ahmed",
+      "time": 28.625,
+      "points": 0,
+      "counted": false,
+      "runId": 258166,
+      "createdAt": "2026-06-29T10:15:27.000Z",
+      "arrow": "Speedy Arrow"
+    },
+    {
+      "rank": 91,
+      "username": "Kardooo",
+      "time": 28.679,
+      "points": 0,
+      "counted": false,
+      "runId": 258939,
+      "createdAt": "2026-06-29T16:34:12.000Z",
+      "arrow": "Energy Arrow"
+    },
+    {
+      "rank": 92,
+      "username": "Gabry",
+      "time": 28.771,
+      "points": 0,
+      "counted": false,
+      "runId": 258011,
+      "createdAt": "2026-06-29T07:28:18.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 93,
+      "username": "Gust",
+      "time": 29.196,
+      "points": 0,
+      "counted": false,
+      "runId": 259825,
+      "createdAt": "2026-06-29T23:42:34.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 94,
+      "username": "Guest73875649",
+      "time": 29.663,
+      "points": 0,
+      "counted": false,
+      "runId": 258350,
+      "createdAt": "2026-06-29T11:54:32.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 95,
+      "username": "sealtheseal",
+      "time": 30.583,
+      "points": 0,
+      "counted": false,
+      "runId": 1550926,
+      "createdAt": "2026-11-24T23:16:42.606Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 96,
+      "username": "Guest54707323",
+      "time": 30.863,
+      "points": 0,
+      "counted": false,
+      "runId": 258694,
+      "createdAt": "2026-06-29T14:25:44.000Z",
+      "arrow": "Speedy Arrow"
+    },
+    {
+      "rank": 97,
+      "username": "skib",
+      "time": 32.25,
+      "points": 0,
+      "counted": false,
+      "runId": 258787,
+      "createdAt": "2026-06-29T14:56:07.000Z",
+      "arrow": "Narrow Arrow"
+    },
+    {
+      "rank": 98,
+      "username": "Dodecahedronzz",
+      "time": 32.425,
+      "points": 0,
+      "counted": false,
+      "runId": 1557458,
+      "createdAt": "2026-11-25T17:32:55.060Z",
+      "arrow": "narrow arrow"
+    },
+    {
+      "rank": 99,
+      "username": "Guest38410689",
+      "time": 36.417,
+      "points": 0,
+      "counted": false,
+      "runId": 258915,
+      "createdAt": "2026-06-29T16:18:54.000Z",
+      "arrow": "Energy Arrow"
+    },
+    {
+      "rank": 100,
+      "username": "SBMaslo",
+      "time": 36.854,
+      "points": 0,
+      "counted": false,
+      "runId": 258924,
+      "createdAt": "2026-06-29T16:21:16.000Z",
+      "arrow": "Speedy Arrow"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "narrow-arrow-ladder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Weekly Narrow Arrow map ladder: per-map points, country standings, locked weeks.",
+  "type": "module",
+  "scripts": {
+    "data": "node scripts/fetch-data.mjs",
+    "lock": "node scripts/lock.mjs",
+    "test": "node scripts/test-scoring.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
