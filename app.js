@@ -104,8 +104,11 @@ function rosterEvent() {
   return { ...state.site.event, countries: roster.countries, players: roster.players };
 }
 
-function standings() {
-  const weekResults = state.site.maps.map((map) => ({
+const weekMaps = (weekId = null) =>
+  weekId === null ? state.site.maps : state.site.maps.filter((map) => String(map.week) === String(weekId));
+
+function standings(weekId = null) {
+  const weekResults = weekMaps(weekId).map((map) => ({
     map: { id: map.id, type: map.type, releasedAt: map.releasedAt, closesAt: map.closesAt },
     rows: map.rows,
   }));
@@ -254,47 +257,190 @@ async function loadLevel(id) {
 
 function viewStandings() {
   const table = standings();
+  const weeks = state.site.weeks;
   const maps = state.site.maps;
   const tab = state.tab ?? (table.countries.length > 0 ? "countries" : "players");
   state.tab = tab;
 
-  const week = state.site.weeks.at(-1);
-  const allLocked = maps.length > 0 && maps.every((map) => map.locked);
   const openMap = maps.find((map) => map.status === "open");
+  const latest = weeks.at(-1);
+  const locked = weeks.length > 0 && weeks.every((week) => week.locked);
 
   const head = pageHead({
-    eyebrow: [
-      state.site.event.season ? `Season ${state.site.event.season}` : null,
-      week ? `week ${weekLabel(week.id)}` : "no week configured",
-      week ? `${fmtShort(week.releasedAt)} – ${fmtShort(week.closesAt)}` : null,
-    ]
+    eyebrow: ["Season totals", weeks.length ? `${weeks.length} week${weeks.length === 1 ? "" : "s"}` : null, latest ? `through week ${weekLabel(latest.id)}` : null]
       .filter(Boolean)
       .join(" · "),
     title: "Country Wars",
-    lede: `Narrow Arrow Country Wars runs three maps a week. Every map pays the top 15, best run counts, and your points are also your country's points.`,
+    lede: `Every point from every map of the season, added up. Open a week to see the map-by-map scoring that made it.`,
     meta: [
-      allLocked ? `<span class="pill is-locked">Week locked</span>` : "",
+      locked ? `<span class="pill is-locked">All weeks locked</span>` : "",
       openMap ? `<span class="pill is-open">Map open</span>` : "",
       `<span class="pill">${maps.length} maps</span>`,
     ],
   });
 
   const stats = statsStrip([
-    { value: String(table.totals.awarded), label: "points awarded" },
+    { value: String(table.totals.awarded), label: "season points" },
     { value: String(table.totals.scoredPlayers), label: "players scored" },
     { value: String(table.totals.finishers), label: "finishes counted" },
     { value: String(table.countries.length), label: "countries" },
   ]);
 
   const tabs = `
-    <div class="tabs" role="tablist" aria-label="Standings">
+    <div class="tabs" role="tablist" aria-label="Season standings">
+      <button class="tab" role="tab" data-tab="countries" aria-selected="${tab === "countries"}">Countries</button>
+      <button class="tab" role="tab" data-tab="players" aria-selected="${tab === "players"}">Players</button>
+    </div>`;
+
+  const body = tab === "countries" ? countriesBoard(table) : seasonPlayersBoard(table);
+
+  return `${head}${stats}${tabs}${body}${weekStrip(weeks)}${foot()}`;
+}
+
+function weekStrip(weeks) {
+  if (weeks.length === 0) return "";
+  const cards = [...weeks]
+    .reverse()
+    .map(
+      (week) => `
+      <a class="week-card" href="#/week/${esc(String(week.id))}">
+        <span class="wk-id">Week ${esc(weekLabel(week.id))}</span>
+        <span class="wk-meta">${week.maps.length} map${week.maps.length === 1 ? "" : "s"} · ${week.pointsTotal} pts</span>
+        <span class="pill ${week.locked ? "is-locked" : week.status === "open" ? "is-open" : "is-closed"}">${
+          week.locked ? "Locked" : week.status
+        }</span>
+      </a>`
+    )
+    .join("");
+  return `
+    <section class="section">
+      <h2 class="section-title">Weeks <span class="mono faint">map-by-map points</span></h2>
+      <div class="week-strip">${cards}</div>
+    </section>`;
+}
+
+function seasonPlayersBoard(table) {
+  if (table.players.length === 0) {
+    return `<div class="empty"><h3>No runs counted yet</h3><p>Nothing has been scored. Add maps to <span class="mono">config/maps.json</span> and run <span class="mono">npm run data</span>.</p></div>`;
+  }
+
+  const rows = table.players
+    .map((player) => {
+      const scored = Object.values(player.maps).filter((entry) => entry.points > 0).length;
+      const country = countryOf(player.country);
+      return `
+        <tr class="${player.rank <= 3 ? "is-top" : ""}">
+          <td class="rank">${player.rank}</td>
+          <td>
+            <span class="player">
+              <span class="country-bar" style="background:${esc(country?.color ?? "#6f7368")}"></span>
+              <span>${esc(player.name)}</span>
+            </span>
+          </td>
+          <td class="hide-sm">${country ? countryChip(player.country) : `<span class="faint mono" style="font-size:11px">—</span>`}</td>
+          <td class="num mono hide-sm" style="font-size:12px">${scored}</td>
+          <td class="num mono hide-sm" style="font-size:12px">${player.wins}</td>
+          <td class="num total">${player.points}</td>
+        </tr>`;
+    })
+    .join("");
+
+  return `
+    ${podium(table.players, {
+      name: (player) => player.name,
+      sub: (player) => countryChip(player.country),
+      points: (player) => `${player.points} pts`,
+    })}
+    <div class="board-wrap">
+      <table class="board">
+        <caption>Season player standings · ${table.players.length} players · all weeks added up</caption>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Player</th>
+            <th class="hide-sm">Country</th>
+            <th class="num hide-sm">Maps</th>
+            <th class="num hide-sm">Wins</th>
+            <th class="num">Total</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+}
+
+function viewWeeks() {
+  const weeks = state.site.weeks;
+  const head = pageHead({
+    eyebrow: "Season",
+    title: "Weeks",
+    lede: "Each week pays its own points: three standard maps, plus the hard map. Open a week to see who took what on every map.",
+    meta: [`<span class="pill">${weeks.length} weeks</span>`],
+  });
+  if (weeks.length === 0) {
+    return `${head}<div class="empty"><h3>No weeks yet</h3><p>Add maps to <span class="mono">config/maps.json</span>, then run <span class="mono">npm run data</span>.</p></div>${foot()}`;
+  }
+  return `${head}${weekStrip(weeks)}${foot()}`;
+}
+
+function viewWeek(id) {
+  const week = state.site.weeks.find((entry) => String(entry.id) === String(id));
+  if (!week) {
+    return `${pageHead({ eyebrow: "Week", title: "Not found", lede: "That week is not in this build." })}<div class="empty"><h3>No such week</h3><p>Pick a week from the list.</p><div><a class="btn primary" href="#/weeks">All weeks</a></div></div>${foot()}`;
+  }
+
+  const maps = weekMaps(week.id);
+  const table = standings(week.id);
+  const tab = state.tab ?? (table.countries.length > 0 ? "countries" : "players");
+  state.tab = tab;
+
+  const head = pageHead({
+    eyebrow: ["Week", `week ${weekLabel(week.id)}`, `${fmtShort(week.releasedAt)} – ${fmtShort(week.closesAt)}`]
+      .filter(Boolean)
+      .join(" · "),
+    title: `Week ${weekLabel(week.id)}`,
+    lede: `Map-by-map points for this week. Every map pays the top 15, best run counts, and the hard map pays a flat bonus.`,
+    meta: [
+      week.locked ? `<span class="pill is-locked">Locked</span>` : `<span class="pill is-${week.status === "open" ? "open" : "closed"}">${week.status}</span>`,
+      `<span class="pill">${maps.length} maps</span>`,
+      `<span class="pill">${week.pointsTotal} pts</span>`,
+    ],
+    right: `<a class="btn" href="#/">Season table</a>`,
+  });
+
+  const stats = statsStrip([
+    { value: String(table.totals.awarded), label: "points this week" },
+    { value: String(table.totals.scoredPlayers), label: "players scored" },
+    { value: String(table.totals.finishers), label: "finishes counted" },
+    { value: String(table.countries.length), label: "countries" },
+  ]);
+
+  const tabs = `
+    <div class="tabs" role="tablist" aria-label="Week standings">
       <button class="tab" role="tab" data-tab="countries" aria-selected="${tab === "countries"}">Countries</button>
       <button class="tab" role="tab" data-tab="players" aria-selected="${tab === "players"}">Players</button>
     </div>`;
 
   const body = tab === "countries" ? countriesBoard(table) : playersBoard(table, maps);
 
-  return `${head}${stats}${tabs}${body}${foot()}`;
+  const chips = `
+    <section class="section">
+      <h2 class="section-title">Maps <span class="mono faint">this week</span></h2>
+      <div class="map-chips">
+        ${maps
+          .map(
+            (map) => `
+          <a class="map-chip" href="#/map/${esc(map.id)}">
+            <span class="mc-label">${esc(mapLabel(map))}</span>
+            <span class="mc-name">${esc(map.name)}</span>
+            ${statusPill(map)}
+          </a>`
+          )
+          .join("")}
+      </div>
+    </section>`;
+
+  return `${head}${stats}${tabs}${body}${chips}${foot()}`;
 }
 
 function podium(entries, { name, sub, points }) {
@@ -388,7 +534,7 @@ function playersBoard(table, maps) {
         `<th class="num" title="${esc(map.name)} · closes ${esc(fmtDate(map.closesAt))}">
           <span class="mono">${esc(mapLabel(map))}</span>
           <span class="mono" style="display:block;font-weight:400;letter-spacing:.04em;color:var(--paper-dim)">${esc(
-            map.name.length > 11 ? `${map.name.slice(0, 10)}…` : map.name
+            map.name.length > 14 ? `${map.name.slice(0, 13)}…` : map.name
           )}</span>
         </th>`
     )
@@ -978,6 +1124,7 @@ function nav() {
   const table = standings();
   const items = [
     ["#/", "Standings", String(table.players.length)],
+    ["#/weeks", "Weeks", String(state.site.weeks.length)],
     ["#/maps", "Maps", String(state.site.maps.length)],
     ["#/roster", "Roster", String(table.players.length)],
     ["#/rules", "Rules", ""],
@@ -1119,6 +1266,8 @@ function fnvHex(bytes) {
 
 const views = {
   standings: viewStandings,
+  weeks: viewWeeks,
+  week: viewWeek,
   maps: viewMaps,
   map: viewMap,
   country: viewCountry,
@@ -1142,7 +1291,8 @@ function render() {
   nav();
   renderLive();
   decorate();
-  document.title = `${route.name === "standings" ? "Standings" : route.name[0].toUpperCase() + route.name.slice(1)} · NACW`;
+  const titles = { standings: "Season standings", weeks: "Weeks", week: `Week ${weekLabel(route.param)}` };
+  document.title = `${titles[route.name] ?? route.name[0].toUpperCase() + route.name.slice(1)} · NACW`;
 }
 
 async function decorate() {

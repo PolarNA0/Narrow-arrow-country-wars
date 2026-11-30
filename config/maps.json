@@ -28,5 +28,15 @@
     "releasedAt": "2026-11-27T18:00:00Z",
     "closesAt": "2026-11-29T18:00:00Z",
     "motw": 3
+  },
+  {
+    "id": "1779197577388",
+    "name": "frost freeze",
+    "type": "hard",
+    "week": "62",
+    "slot": "fri",
+    "releasedAt": "2026-12-04T18:00:00Z",
+    "closesAt": "2026-12-06T18:00:00Z",
+    "motw": null
   }
 ]

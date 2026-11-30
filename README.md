@@ -12,6 +12,16 @@ npm run serve    # preview on http://localhost:12000
 npm test         # 21 scoring checks
 ```
 
+## Pages
+
+| Route | What it shows |
+| --- | --- |
+| `#/` | Season totals: every point from every week, added up |
+| `#/weeks` | The weeks in the season |
+| `#/week/<id>` | One week, map by map: the per-map columns that make the total |
+| `#/maps`, `#/map/<id>` | Every map, its window, and its board |
+| `#/roster`, `#/rules`, `#/admin` | Roster, rules, PIN-gated admin |
+
 ## The rules it enforces
 
 | Rule | Where it lives |
