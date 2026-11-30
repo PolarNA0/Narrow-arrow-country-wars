@@ -28,5 +28,14 @@
     "releasedAt": "2026-11-27T18:00:00Z",
     "closesAt": "2026-11-29T18:00:00Z",
     "motw": 3
+  },
+  {
+    "id": "1776632193086",
+    "name": "the circle",
+    "type": "hard",
+    "week": "61",
+    "slot": "mon",
+    "releasedAt": "2026-11-23T18:00:00Z",
+    "closesAt": "2026-11-29T18:00:00Z"
   }
 ]
