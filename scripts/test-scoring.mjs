@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { aggregate, pointsForRank, scoreMap, scoreWeek } from "./lib/scoring.mjs";
+import { flagEmoji, formatResults, aggregate, pointsForRank, scoreMap, scoreWeek } from "./lib/scoring.mjs";
 
 const event = {
   placementPoints: [15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
@@ -277,6 +277,66 @@ test("country points follow the roster, not the lock", () => {
   assert.equal(after.countries.find((country) => country.code === "SK").points, 15);
 });
 
+test("the results post matches the community format", () => {
+  const rows = [
+    { rank: 1, username: "che", points: 15, time: 10.454 },
+    { rank: 2, username: "Buhaca", points: 14, time: 10.588 },
+    { rank: 3, username: "Polar", points: 13, time: 10.771 },
+    { rank: 4, username: "Paul", points: 12, time: 10.9 },
+    { rank: 15, username: "sqm", points: 1, time: 18.38 },
+    { rank: 16, username: "Ch4mpY", points: 0, time: 19.0 },
+  ];
+  const discord = {
+    ...event,
+    countries: [
+      { code: "SY", name: "Syria" },
+      { code: "US", name: "United States" },
+    ],
+    players: { che: "SY", Polar: "US" },
+    discord: {
+      medals: { "1st": "111", "2nd": "222", "3rd": "333" },
+      players: { che: "1509618168921063506" },
+    },
+  };
+  const text = formatResults({
+    map: { name: "Squarefall", motw: 1, week: "61", type: "standard" },
+    rows,
+    event: discord,
+  });
+  const lines = text.split("\n");
+  assert.equal(lines[0], "# Week 61, MOTW 1 - Squarefall");
+  assert.equal(lines[1], "<:1st:111>.  [🇸🇾] <@1509618168921063506> - 15 points");
+  assert.equal(lines[2], "<:2nd:222>.  [] Buhaca - 14 points");
+  assert.equal(lines[3], "<:3rd:333>.  [🇺🇸] Polar - 13 points");
+  assert.equal(lines[4], "4. [] Paul - 12 points");
+  assert.equal(lines[5], "15. [] sqm - 1 point");
+  assert.equal(lines.length, 6, "16th place is not posted");
+});
+
+test("the hard map post says HMOTW and pays every finisher", () => {
+  const rows = [
+    { rank: 1, username: "che", points: 10 },
+    { rank: 2, username: "Buhaca", points: 10 },
+    { rank: 9, username: "sqm", points: 10 },
+  ];
+  const text = formatResults({
+    map: { name: "Wheel of vosmic", type: "hard", week: "56" },
+    rows,
+    event,
+  });
+  const lines = text.split("\n");
+  assert.equal(lines[0], "# Week 56, HMOTW - Wheel of vosmic");
+  assert.deepEqual(lines.slice(1), ["1. [🇺🇸] che - 10 points", "2. [] Buhaca - 10 points", "9. [] sqm - 10 points"]);
+});
+
+test("country codes turn into flags", () => {
+  assert.equal(flagEmoji("SY"), "🇸🇾");
+  assert.equal(flagEmoji("nl"), "🇳🇱");
+  assert.equal(flagEmoji("US"), "🇺🇸");
+  assert.equal(flagEmoji("SLO"), "");
+  assert.equal(flagEmoji(""), "");
+});
+
 let failed = 0;
 for (const { name, fn } of tests) {
   try {
@@ -287,5 +347,6 @@ for (const { name, fn } of tests) {
     console.log(`  FAIL ${name}\n       ${error.message.split("\n")[0]}`);
   }
 }
+
 console.log(`\n${tests.length - failed}/${tests.length} scoring checks pass`);
 process.exit(failed === 0 ? 0 : 1);

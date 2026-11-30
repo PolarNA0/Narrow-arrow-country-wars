@@ -1,4 +1,4 @@
-import { aggregate, normaliseCountries } from "./lib/engine.js";
+import { aggregate, flagEmoji, formatResults, normaliseCountries } from "./lib/engine.js";
 
 const DRAFT_KEY = "na-ladder-roster-draft";
 const PIN_HASH = "ff9d27a58b7bc55adad6a33b619ac4817bc83a819e71d2c5215a545aa842171b";
@@ -55,6 +55,7 @@ const countdown = (target) => {
 
 const SLOT_LABEL = { mon: "Mon", sun: "Sun", tue: "Tue", fri: "Fri" };
 const weekLabel = (id) => String(id ?? "").replace(/^\d{4}-W?/, "");
+const mapLabel = (map) => (map.type === "hard" ? "HMOTW" : map.motw ? `MOTW ${map.motw}` : (SLOT_LABEL[map.slot] ?? "Map"));
 
 const state = {
   site: null,
@@ -262,9 +263,13 @@ function viewStandings() {
   const openMap = maps.find((map) => map.status === "open");
 
   const head = pageHead({
-    eyebrow: `Season ${state.site.event.season} · ${
-      week ? `week ${weekLabel(week.id)}` : "no week configured"
-    } · ${week ? `${fmtShort(week.releasedAt)} – ${fmtShort(week.closesAt)}` : ""}`,
+    eyebrow: [
+      state.site.event.season ? `Season ${state.site.event.season}` : null,
+      week ? `week ${weekLabel(week.id)}` : "no week configured",
+      week ? `${fmtShort(week.releasedAt)} – ${fmtShort(week.closesAt)}` : null,
+    ]
+      .filter(Boolean)
+      .join(" · "),
     title: "The Ladder",
     lede: `Three maps a week, points on every map, best run counts. Top 15 score — first place takes <strong>15</strong>, fifteenth takes <strong>1</strong>. Your points are also your country's points.`,
     meta: [
@@ -381,7 +386,7 @@ function playersBoard(table, maps) {
     .map(
       (map) =>
         `<th class="num" title="${esc(map.name)} · closes ${esc(fmtDate(map.closesAt))}">
-          <span class="mono">${esc(SLOT_LABEL[map.slot] ?? "Map")}</span>
+          <span class="mono">${esc(mapLabel(map))}</span>
           <span class="mono" style="display:block;font-weight:400;letter-spacing:.04em;color:var(--paper-dim)">${esc(
             map.name.length > 11 ? `${map.name.slice(0, 10)}…` : map.name
           )}</span>
@@ -484,7 +489,7 @@ function mapCard(map) {
       <div class="card-head">
         <div>
           <div class="card-title">${esc(map.name)}</div>
-          <div class="card-id">${esc(map.id)} · ${esc(SLOT_LABEL[map.slot] ?? "")}</div>
+          <div class="card-id">${esc(map.id)} · ${esc(mapLabel(map))}</div>
         </div>
         ${statusPill(map)}
       </div>
@@ -513,7 +518,7 @@ function viewMap(id) {
   }
 
   const head = pageHead({
-    eyebrow: `${SLOT_LABEL[map.slot] ?? "Map"} · ${map.week ? `week ${weekLabel(map.week)}` : "no week"}`,
+    eyebrow: `${mapLabel(map)} · ${map.week ? `week ${weekLabel(map.week)}` : "no week"}`,
     title: esc(map.name),
     lede: map.locked
       ? `Frozen on ${esc(fmtDate(map.lockedAt))}. Runs after the close can no longer change this table — play the map anyway, it just will not count.`
@@ -521,6 +526,8 @@ function viewMap(id) {
     meta: [statusPill(map), typePill(map), `<span class="mono faint" style="font-size:11px">${esc(map.id)}</span>`],
     right: `<button class="btn" data-copy-results="${esc(map.id)}">Copy results</button>`,
   });
+
+  const resultsText = formatResults({ map, rows: map.rows, event: state.site.event, week: map.week });
 
   const scoringNote =
     map.type === "hard"
@@ -591,6 +598,10 @@ function viewMap(id) {
               .join("") || `<p class="hint">No runs yet.</p>`}
           </div>
         </div>
+        <div class="panel" style="margin-top:14px">
+          <h3>Discord post<span class="mono faint" style="font-size:9px">results channel</span></h3>
+          <pre class="results-text" id="results-text">${esc(resultsText)}</pre>
+        </div>
       </div>
     </div>
     <div class="board-wrap">
@@ -656,7 +667,7 @@ function viewCountry(code) {
               .map(
                 (map) =>
                   `<th class="num" title="${esc(map.name)} · ${esc(fmtDate(map.closesAt))}">${esc(
-                    SLOT_LABEL[map.slot] ?? map.name.slice(0, 6)
+                    mapLabel(map)
                   )}</th>`
               )
               .join("")}
@@ -726,7 +737,7 @@ function viewRoster() {
                   .map((map) => {
                     const entry = player.maps[map.id];
                     return `<span class="pr-map">${esc(
-                      (SLOT_LABEL[map.slot] ?? map.name).slice(0, 3)
+                      mapLabel(map)
                     )} <b>${entry ? entry.points : "·"}</b></span>`;
                   })
                   .join("")}</span>
@@ -882,7 +893,10 @@ function viewAdmin() {
         country.name
       )}" />
             <span class="cc-name">${esc(country.name)}</span>
-            <span class="cc-code">${esc(country.code)}</span>
+            <span class="cc-flag" title="Flag comes from the country code">${flagEmoji(country.code) || "··"}</span>
+            <input class="cc-code-input" data-country-code="${esc(country.code)}" value="${esc(
+              country.code
+            )}" maxlength="2" aria-label="ISO code for ${esc(country.name)}" title="Two-letter ISO code, used for the flag" />
             <span style="margin-left:auto"></span>
             <button class="btn ghost" data-remove-country="${esc(country.code)}" title="Remove country">Remove</button>
           </div>
@@ -992,7 +1006,10 @@ function renderLive() {
 
   const target = open ? nextClose : scheduled;
   if (!target) {
-    $("#live").innerHTML = `<span class="live-label">Season</span><span class="live-value">Week closed</span>`;
+    const lastWeek = state.site.weeks.at(-1);
+    $("#live").innerHTML = `<span class="live-label">Week ${
+      lastWeek ? esc(weekLabel(lastWeek.id)) : ""
+    }</span><span class="live-value">Closed</span>`;
     return;
   }
   const label = open ? "Closes in" : "Next map in";
@@ -1019,12 +1036,12 @@ function ensureDraft() {
 function countryCode(name) {
   const roster = ensureDraft();
   const words = name.trim().split(/\s+/).filter(Boolean);
-  let base = (words.length > 1 ? words.map((word) => word[0]).join("") : name.slice(0, 3)).toUpperCase();
-  base = base.replace(/[^A-Z0-9]/g, "").slice(0, 3) || "CTY";
+  let base = (words.length > 1 ? words.map((word) => word[0]).join("") : name.slice(0, 2)).toUpperCase();
+  base = base.replace(/[^A-Z]/g, "").slice(0, 2) || "XX";
   let code = base;
   let index = 1;
   while (roster.countries.some((country) => country.code === code)) {
-    code = `${base.slice(0, 2)}${index}`;
+    code = `${base.slice(0, 1)}${index}`;
     index += 1;
   }
   return code;
@@ -1155,11 +1172,8 @@ document.addEventListener("click", async (event) => {
   if (target.dataset.copyResults) {
     const map = state.site.maps.find((entry) => entry.id === target.dataset.copyResults);
     if (!map) return;
-    const text = map.rows
-      .filter((row) => row.counted)
-      .map((row) => `${row.points}: ${row.username}`)
-      .join(" · ");
-    await navigator.clipboard?.writeText(`${map.name} — ${text}`).catch(() => {});
+    const text = formatResults({ map, rows: map.rows, event: state.site.event, week: map.week });
+    await navigator.clipboard?.writeText(text).catch(() => {});
     target.textContent = "Copied";
     setTimeout(() => {
       target.textContent = "Copy results";
@@ -1234,6 +1248,23 @@ document.addEventListener("change", (event) => {
     render();
     return;
   }
+  const codeInput = event.target?.closest?.("[data-country-code]");
+  if (codeInput) {
+    const roster = ensureDraft();
+    const country = roster.countries.find((entry) => entry.code === codeInput.dataset.countryCode);
+    const next = codeInput.value.trim().toUpperCase();
+    if (country && /^[A-Z]{2}$/.test(next) && !roster.countries.some((entry) => entry.code === next)) {
+      const previous = country.code;
+      country.code = next;
+      for (const [player, assigned] of Object.entries(roster.players)) {
+        if (assigned === previous) roster.players[player] = next;
+      }
+    }
+    writeDraft(roster);
+    render();
+    return;
+  }
+
   const color = event.target?.closest?.("[data-color]");
   if (color) {
     const roster = ensureDraft();

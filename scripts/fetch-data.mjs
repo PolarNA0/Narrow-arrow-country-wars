@@ -42,6 +42,7 @@ function summarise(map, result, fetched, event, now) {
     type: map.type ?? "standard",
     week: map.week ?? null,
     slot: map.slot ?? null,
+    motw: map.motw ?? null,
     releasedAt: map.releasedAt,
     closesAt: map.closesAt,
     status: statusOf(map, now),
@@ -121,7 +122,7 @@ async function main() {
     generatedAt: new Date(now).toISOString(),
     event: {
       name: event.name,
-      season: event.season ?? 1,
+      season: event.season ?? null,
       timezone: event.timezone ?? "Europe/London",
       releaseHour: event.releaseHour ?? 18,
       placementPoints: event.placementPoints,

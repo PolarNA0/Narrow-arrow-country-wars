@@ -37,7 +37,8 @@ npm run serve                     # preview, PORT=12000
 - `data/site.json` is generated — change `config/` and rebuild, never hand-edit `data/`.
 - Admin edits live in `localStorage` (`na-ladder-roster-draft`) until copied into `config/event.json`. The PIN gate compares a SHA-256 in `app.js` (`PIN_HASH`); it is a UI lock only.
 - The map preview draws the real obstacle geometry from `/level-details`; y is mirrored (`py = minY + maxY - y`) because the game's y axis points up.
-- Week ids look like `2026-W48`; labels strip the year and the `W` (`weekLabel`).
+- Week ids are the community's plain numbers (`61`); `weekLabel` also accepts `2026-W48` style and strips the year and `W`.
+- Results posts come from `formatResults` in `lib/engine.js` (shared, so the browser preview and any script agree). Medals, mention ids and flags all come from `config/event.json`; unknown links print the in-game name, unknown countries print `[]`.
 - A tied row carries `tied: true` and the map view renders a small `=` next to the time. Ties are not "shared points": position decides.
 
 ## Style

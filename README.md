@@ -32,14 +32,15 @@ npm test         # 15 scoring checks
   "id": "8F9E1698",
   "name": "Tessellation",
   "type": "standard",
-  "week": "2026-W48",
+  "week": "61",
+  "motw": 3,
   "slot": "fri",
   "releasedAt": "2026-11-27T18:00:00Z",
   "closesAt": "2026-11-29T18:00:00Z"
 }
 ```
 
-`slot` is `mon` / `sun` / `tue` / `fri` (labels only). `type` is `standard` or `hard` (hard = the hard map of the week, which drops Monday 6pm UK).
+`motw` is the map number inside the week (1-3, used in results posts and column headers); `slot` is `mon` / `sun` / `tue` / `fri` for the schedule. `type` is `standard` or `hard` (hard = the hard map of the week, which drops Monday 6pm UK).
 Every map in a week shares the same `closesAt`: the next Sunday at 18:00 UK.
 
 2. **Rebuild.** `npm run data` — fetches each level's board and geometry, scores it, writes `data/site.json` and `data/levels/<id>.json`.
@@ -54,6 +55,30 @@ npm run data                       # rebuild from the locks
 ```
 
 Locks are plain JSON in `config/locks/` and are the permanent record: late runs, deleted runs and board reshuffles cannot rewrite a closed week. `--force` locks a map that is still open (useful for fixing a mistake, not for normal play).
+
+## Results posts
+
+Every map page has a **Discord post** panel with the exact text the results channel gets, and **Copy results** copies it:
+
+```
+# Week 61, MOTW 1 - Squarefall
+<:1st:1363649721897324614>.  [🇸🇾] <@1509618168921063506> - 15 points
+<:2nd:1363649933432852732>.  [🇫🇷] <@756552602002391092> - 14 points
+<:3rd:1363650053402525929>.  [🇸🇮] <@1425085877511520276> - 13 points
+4. [🇳🇱] <@1245914183036440596> - 12 points
+15. [] sqm - 1 point
+```
+
+Three things feed it: `map.motw` for the `MOTW n` label (hard maps print `HMOTW`), the country code for the flag (two-letter ISO, editable in the admin panel), and `event.discord.players` for mentions — in-game name to Discord id:
+
+```json
+"discord": {
+  "medals": { "1st": "1363649721897324614", "2nd": "1363649933432852732", "3rd": "1363650053402525929" },
+  "players": { "che": "1509618168921063506", "Buhaca": "756552602002391092" }
+}
+```
+
+A player with no link prints their in-game name instead of a mention, and a player with no country prints `[]`, so a post can go out before either list is finished.
 
 ## Admin panel
 

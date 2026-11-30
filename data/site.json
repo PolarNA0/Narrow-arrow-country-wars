@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-30T15:42:36.069Z",
+  "generatedAt": "2026-11-30T15:50:51.459Z",
   "event": {
     "name": "Narrow Arrow Weekly Ladder",
-    "season": 1,
+    "season": null,
     "timezone": "Europe/London",
     "releaseHour": 18,
     "placementPoints": [
@@ -38,7 +38,13 @@
         "1363504422860230746",
         "1363506479713226813",
         "1364325388821467208"
-      ]
+      ],
+      "medals": {
+        "1st": "1363649721897324614",
+        "2nd": "1363649933432852732",
+        "3rd": "1363650053402525929"
+      },
+      "players": {}
     }
   },
   "maps": [
@@ -46,13 +52,14 @@
       "id": "AF8E28F4",
       "name": "Squarefall",
       "type": "standard",
-      "week": "2026-W48",
+      "week": "61",
       "slot": "sun",
+      "motw": 1,
       "releasedAt": "2026-11-22T18:00:00Z",
       "closesAt": "2026-11-29T18:00:00Z",
       "status": "closed",
       "locked": true,
-      "lockedAt": "2026-11-30T15:42:35.634Z",
+      "lockedAt": "2026-11-30T15:48:29.162Z",
       "source": "lock",
       "creator": "sqm",
       "finishers": 37,
@@ -525,13 +532,14 @@
       "id": "1777237182649",
       "name": "Hexasquare",
       "type": "standard",
-      "week": "2026-W48",
+      "week": "61",
       "slot": "tue",
+      "motw": 2,
       "releasedAt": "2026-11-24T18:00:00Z",
       "closesAt": "2026-11-29T18:00:00Z",
       "status": "closed",
       "locked": true,
-      "lockedAt": "2026-11-30T15:42:35.776Z",
+      "lockedAt": "2026-11-30T15:48:29.283Z",
       "source": "lock",
       "creator": "Bluetooth107",
       "finishers": 101,
@@ -1784,13 +1792,14 @@
       "id": "8F9E1698",
       "name": "Tessellation",
       "type": "standard",
-      "week": "2026-W48",
+      "week": "61",
       "slot": "fri",
+      "motw": 3,
       "releasedAt": "2026-11-27T18:00:00Z",
       "closesAt": "2026-11-29T18:00:00Z",
       "status": "closed",
       "locked": true,
-      "lockedAt": "2026-11-30T15:42:35.913Z",
+      "lockedAt": "2026-11-30T15:48:29.402Z",
       "source": "lock",
       "creator": "Gurtram",
       "finishers": 57,
@@ -2526,7 +2535,7 @@
   ],
   "weeks": [
     {
-      "id": "2026-W48",
+      "id": "61",
       "maps": [
         "AF8E28F4",
         "1777237182649",
