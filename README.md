@@ -14,12 +14,12 @@ npm test         # 15 scoring checks
 
 | Rule | Where it lives |
 | --- | --- |
-| Three maps a week, Sun / Tue / Fri 6pm UK | `config/maps.json` (`releasedAt`, `closesAt`) |
+| Three maps a week Sun / Tue / Fri, hard map Monday, all 6pm UK | `config/maps.json` (`releasedAt`, `closesAt`) |
 | Top 15 score: 1st = 15 … 15th = 1, 16th+ = 0 | `placementPoints` in `config/event.json` |
 | Best run per player counts | `lib/engine.js` |
 | A run counts if it was set **before the close** — even months before the map was announced | `windowRule: "before-close"` |
-| Friday hard map pays a flat 10, no placement points | `hardMapBonus`, `hardMapGrantsPlacement` |
-| Ties share the place and its points | `tieMode: "share"` |
+| Hard map pays a flat 10 to every completion, no placement points | `hardMapBonus`, `hardMapGrantsPlacement` |
+| Equal times take separate places — the run set first ranks higher | `tieMode: "position"` |
 | Country = sum of its players' points | `countryScoreMode: "sum"` (or `"bestN"` + `countryBestN`) |
 | A closed week never changes | `config/locks/<mapId>.json` |
 
@@ -39,7 +39,7 @@ npm test         # 15 scoring checks
 }
 ```
 
-`slot` is `sun` / `tue` / `fri` (labels only). `type` is `standard` or `hard` (hard = the Friday map of the week).
+`slot` is `mon` / `sun` / `tue` / `fri` (labels only). `type` is `standard` or `hard` (hard = the hard map of the week, which drops Monday 6pm UK).
 Every map in a week shares the same `closesAt`: the next Sunday at 18:00 UK.
 
 2. **Rebuild.** `npm run data` — fetches each level's board and geometry, scores it, writes `data/site.json` and `data/levels/<id>.json`.

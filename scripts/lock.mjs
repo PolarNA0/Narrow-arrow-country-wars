@@ -31,6 +31,8 @@ async function lockMap(map, event) {
       rank: row.rank,
       username: row.username,
       time: row.time,
+      placement: row.placement,
+      tied: Boolean(row.tied),
       points: row.points,
       counted: row.points > 0,
       runId: row.runId,

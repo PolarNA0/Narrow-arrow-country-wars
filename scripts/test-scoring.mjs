@@ -6,6 +6,7 @@ const event = {
   hardMapBonus: 10,
   hardMapGrantsPlacement: false,
   windowRule: "before-close",
+  tieMode: "position",
   countryScoreMode: "sum",
   countryBestN: 3,
   countries: [
@@ -101,22 +102,26 @@ test("release-to-close mode drops pre-release runs", () => {
   assert.deepEqual(rows.map((row) => row.username), ["Polar"]);
 });
 
-test("tied times share the place and the points", () => {
+test("equal times take separate positions, earliest run first", () => {
   const rows = scoreMap({
     runs: [
-      run("Polar", 11.0, "2026-11-25T12:00:00Z"),
-      run("Paul", 11.0, "2026-11-26T12:00:00Z"),
+      run("Paul", 11.0, "2026-11-23T10:19:54Z", { run_id: 2 }),
+      run("pepperonijail77", 11.0, "2026-11-22T19:08:12Z", { run_id: 1 }),
     ],
     map,
     event,
   });
+  assert.equal(rows[0].username, "pepperonijail77");
   assert.equal(rows[0].rank, 1);
-  assert.equal(rows[1].rank, 1);
   assert.equal(rows[0].points, 15);
-  assert.equal(rows[1].points, 15);
+  assert.equal(rows[1].username, "Paul");
+  assert.equal(rows[1].rank, 2);
+  assert.equal(rows[1].points, 14);
+  assert.equal(rows[0].tied, true);
+  assert.equal(rows[1].tied, true);
 });
 
-test("the place after a tie skips ahead", () => {
+test("a tie pays the same total as a clean order", () => {
   const rows = scoreMap({
     runs: [
       run("a", 1.0, "2026-11-25T12:00:00Z"),
@@ -126,8 +131,35 @@ test("the place after a tie skips ahead", () => {
     map,
     event,
   });
-  assert.equal(rows[2].rank, 3);
-  assert.equal(rows[2].points, 13);
+  assert.deepEqual(
+    rows.map((row) => row.rank),
+    [1, 2, 3]
+  );
+  assert.deepEqual(
+    rows.map((row) => row.points),
+    [15, 14, 13]
+  );
+  assert.equal(rows.reduce((total, row) => total + row.points, 0), 42);
+});
+
+test("share mode still gives a tie the higher place", () => {
+  const rows = scoreMap({
+    runs: [
+      run("a", 1.0, "2026-11-25T12:00:00Z"),
+      run("b", 1.0, "2026-11-26T12:00:00Z"),
+      run("c", 2.0, "2026-11-25T12:00:00Z"),
+    ],
+    map,
+    event: { ...event, tieMode: "share" },
+  });
+  assert.deepEqual(
+    rows.map((row) => row.rank),
+    [1, 1, 3]
+  );
+  assert.deepEqual(
+    rows.map((row) => row.points),
+    [15, 15, 13]
+  );
 });
 
 test("the hard map pays the flat bonus and nothing else by default", () => {
@@ -139,6 +171,18 @@ test("the hard map pays the flat bonus and nothing else by default", () => {
   assert.equal(rows[0].points, 10);
   assert.equal(rows[1].points, 10);
   assert.equal(rows[0].placement, 15);
+});
+
+test("the hard map pays every finisher, however far down", () => {
+  const runs = Array.from({ length: 20 }, (_, index) =>
+    run(`p${index + 1}`, 30 + index, "2026-11-25T12:00:00Z")
+  );
+  const rows = scoreMap({ runs, map: { ...map, type: "hard" }, event });
+  assert.equal(rows.length, 20);
+  assert.deepEqual(
+    rows.map((row) => row.points),
+    Array(20).fill(10)
+  );
 });
 
 test("the hard map can also rank when the flag is on", () => {

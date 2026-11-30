@@ -53,7 +53,7 @@ const countdown = (target) => {
   return `${mins}m`;
 };
 
-const SLOT_LABEL = { sun: "Sun", tue: "Tue", fri: "Fri" };
+const SLOT_LABEL = { mon: "Mon", sun: "Sun", tue: "Tue", fri: "Fri" };
 const weekLabel = (id) => String(id ?? "").replace(/^\d{4}-W?/, "");
 
 const state = {
@@ -428,7 +428,7 @@ function playersBoard(table, maps) {
     )}
     <div class="board-wrap">
       <table class="board">
-        <caption>Player standings · ${table.players.length} players · best run per map · ties share the place</caption>
+        <caption>Player standings · ${table.players.length} players · best run per map · equal times rank by first set</caption>
         <thead>
           <tr>
             <th>#</th>
@@ -531,7 +531,7 @@ function viewMap(id) {
         }.</div>`
       : `<div class="scoring-note">Placement points: 1st pays <strong>${
           map.scoring?.table?.[0] ?? 15
-        }</strong> down to 15th, which pays <strong>1</strong>. Ties share the place and its points.</div>`;
+        }</strong> down to 15th, which pays <strong>1</strong>. Equal times take separate places — the run set first ranks higher.</div>`;
 
   const rows = map.rows
     .map(
@@ -539,7 +539,11 @@ function viewMap(id) {
       <tr class="${row.rank <= 3 && row.counted ? "is-top" : ""}">
         <td class="rank">${row.rank}</td>
         <td><span class="player">${esc(row.username)}</span></td>
-        <td class="num mono">${fmtTime(row.time)}</td>
+        <td class="num mono">${fmtTime(row.time)}${
+          row.tied
+            ? ` <span class="tie" title="Same time as the neighbouring place — the earlier run ranks higher">=</span>`
+            : ""
+        }</td>
         <td class="hide-sm mono faint" style="font-size:11px">${esc(row.arrow ?? "—")}</td>
         <td class="num total">${fmtPoints(row.points)}</td>
       </tr>`
@@ -743,7 +747,7 @@ function viewRules() {
   const head = pageHead({
     eyebrow: "Rules",
     title: "How it works",
-    lede: "Three maps a week, one hard map on Friday, points on every map. Everything below is enforced by the scorer, not by hand.",
+    lede: "Three maps a week, one hard map on Monday, points on every map. Everything below is enforced by the scorer, not by hand.",
   });
 
   const rule = (num, title, body) => `
@@ -756,8 +760,8 @@ function viewRules() {
     <div class="rules">
       ${rule(
         1,
-        "Three maps a week",
-        `<p>Map 1 drops <strong>Sunday 6pm UK</strong>, map 2 <strong>Tuesday 6pm UK</strong>, map 3 <strong>Friday 6pm UK</strong>. Releases are announced in the maps channel.</p>`
+        "Three maps a week, plus a hard map",
+        `<p>Map 1 drops <strong>Sunday 6pm UK</strong>, map 2 <strong>Tuesday 6pm UK</strong>, map 3 <strong>Friday 6pm UK</strong>, and the hard map of the week drops <strong>Monday 6pm UK</strong>. Releases are announced in the maps channel.</p>`
       )}
       ${rule(
         2,
@@ -781,10 +785,10 @@ function viewRules() {
       )}
       ${rule(
         5,
-        "Friday's hard map pays a flat 10",
-        `<p>The hard map of the week is a separate pool: finish it inside the window and take <strong>${
+        "The hard map pays a flat 10",
+        `<p>The hard map is a separate pool: <strong>any</strong> completion inside the window takes <strong>${
           event.hardMapBonus ?? 10
-        } points</strong>, whatever your placement. Winning it earns a country thrust of your choice.</p>`
+        } points</strong>, whatever your position on the board — first and last are paid the same. Winning it earns a country thrust of your choice.</p>`
       )}
       ${rule(
         6,
@@ -793,8 +797,11 @@ function viewRules() {
       )}
       ${rule(
         7,
-        "Ties share the place",
-        `<p>Two identical times both take the higher place and its points; the next player starts from the place after them. A tie can pay one extra point for the week.</p>`
+        "Equal times are ranked by who set it first",
+        `<p>Points follow the position, not the clock. Two identical times take consecutive places and the run set earlier takes the higher one, so a map always pays exactly <strong>${points.reduce(
+          (total, value) => total + value,
+          0
+        )} points</strong> across the week.</p>`
       )}
       ${rule(
         8,

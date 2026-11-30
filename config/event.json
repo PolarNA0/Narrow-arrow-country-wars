@@ -3,10 +3,26 @@
   "season": 1,
   "timezone": "Europe/London",
   "releaseHour": 18,
-  "placementPoints": [15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
+  "placementPoints": [
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+  ],
   "hardMapBonus": 10,
   "hardMapGrantsPlacement": false,
-  "tieMode": "share",
+  "tieMode": "position",
   "windowRule": "before-close",
   "countryScoreMode": "sum",
   "countryBestN": 3,
@@ -17,6 +33,11 @@
     "hardResultsChannel": "1378063758034862170",
     "mapsChannel": "1363499549070594159",
     "hardMapChannel": "1375512306561187910",
-    "leaderboardChannels": ["1363504422860230746", "1363506479713226813", "1364325388821467208"]
-  }
+    "leaderboardChannels": [
+      "1363504422860230746",
+      "1363506479713226813",
+      "1364325388821467208"
+    ]
+  },
+  "hardMapDay": "mon"
 }

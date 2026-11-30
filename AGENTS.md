@@ -26,8 +26,8 @@ npm run serve                     # preview, PORT=12000
 ## Invariants worth protecting
 
 - **Window**: a run counts iff `created_at < closesAt`. Pre-release runs count (`windowRule: "before-close"`); the alternative is `"release-to-close"`. Never score a run set after the close.
-- **Ranking**: competition ranking (`1 + number of strictly faster players`), so ties share a place and the next player skips. This is why a tied week can pay 361 instead of 360.
-- **Hard map**: flat `hardMapBonus`, no placement points, unless `hardMapGrantsPlacement`.
+- **Ranking**: one position per row. Equal times are ordered by `createdAt` (earliest run first), then `runId`, then username, and points follow the position — so a full week pays exactly 360, never 361. `tieMode: "share"` restores the old "both get the higher place" behaviour and is only kept for reference.
+- **Hard map**: flat `hardMapBonus` (10) to *every* completion, whatever the position, no placement points, unless `hardMapGrantsPlacement`. The hard map drops Monday 6pm UK.
 - **Locks beat live data**: `scoreWeek` uses `lock.rows` verbatim when a lock exists. Country totals are computed from those rows + the current roster, so roster edits still move points between countries.
 - **Roster**: exact-username keys in `event.players`, case-insensitive resolution. Unknown players land in the `Unassigned` bucket, which is never ranked as a country.
 
@@ -38,6 +38,7 @@ npm run serve                     # preview, PORT=12000
 - Admin edits live in `localStorage` (`na-ladder-roster-draft`) until copied into `config/event.json`. The PIN gate compares a SHA-256 in `app.js` (`PIN_HASH`); it is a UI lock only.
 - The map preview draws the real obstacle geometry from `/level-details`; y is mirrored (`py = minY + maxY - y`) because the game's y axis points up.
 - Week ids look like `2026-W48`; labels strip the year and the `W` (`weekLabel`).
+- A tied row carries `tied: true` and the map view renders a small `=` next to the time. Ties are not "shared points": position decides.
 
 ## Style
 
