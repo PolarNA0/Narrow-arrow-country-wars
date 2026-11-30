@@ -631,7 +631,7 @@ function viewPlayer(rawName) {
   const entries = Object.entries(player.maps)
     .map(([id, entry]) => ({ ...entry, map: state.site.maps.find((map) => map.id === id) }))
     .filter((entry) => entry.map)
-    .sort((a, b) => String(b.map.week).localeCompare(String(a.map.week)) || a.rank - b.rank);
+    .sort((a, b) => Date.parse(b.map.closesAt) - Date.parse(a.map.closesAt) || a.rank - b.rank);
 
   const best = entries.reduce((top, entry) => (!top || entry.rank < top.rank ? entry : top), null);
   const wins = entries.filter((entry) => entry.rank === 1).length;
@@ -991,7 +991,7 @@ function viewRoster() {
                 (player) => `
               <div class="player-row is-roster">
                 <span class="pr-rank">${player.rank}</span>
-                <span>${esc(player.name)}</span>
+                <a class="player" href="#/player/${encodeURIComponent(player.name)}"><span>${esc(player.name)}</span></a>
                 <span class="pr-points">${player.points}</span>
                 <span class="pr-maps">${state.site.maps
                   .map((map) => {
