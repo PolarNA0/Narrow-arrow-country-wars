@@ -57,6 +57,12 @@ const SLOT_LABEL = { mon: "Mon", sun: "Sun", tue: "Tue", fri: "Fri" };
 const weekLabel = (id) => String(id ?? "").replace(/^(hmotw-|\d{4}-W?)/, "");
 const isHardWeek = (id) => String(id ?? "").startsWith("hmotw-");
 const weekTitle = (id) => `${isHardWeek(id) ? "HMOTW" : "Week"} ${weekLabel(id)}`;
+const sortWeeks = (weeks) =>
+  [...weeks].sort(
+    (a, b) =>
+      Number(isHardWeek(a.id)) - Number(isHardWeek(b.id)) ||
+      Number(weekLabel(b.id)) - Number(weekLabel(a.id))
+  );
 const mapLabel = (map) => (map.type === "hard" ? "HMOTW" : map.motw ? `MOTW ${map.motw}` : (SLOT_LABEL[map.slot] ?? "Map"));
 
 const state = {
@@ -265,7 +271,7 @@ function viewStandings() {
   state.tab = tab;
 
   const openMap = maps.find((map) => map.status === "open");
-  const latest = weeks.at(-1);
+  const latest = weeks.filter((week) => !isHardWeek(week.id)).at(-1);
   const locked = weeks.length > 0 && weeks.every((week) => week.locked);
 
   const head = pageHead({
@@ -301,8 +307,7 @@ function viewStandings() {
 
 function weekStrip(weeks) {
   if (weeks.length === 0) return "";
-  const cards = [...weeks]
-    .reverse()
+  const cards = sortWeeks(weeks)
     .map(
       (week) => `
       <a class="week-card" href="#/week/${esc(String(week.id))}">
