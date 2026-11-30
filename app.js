@@ -452,7 +452,7 @@ function viewWeek(id) {
 
 function podium(entries, { name, sub, points }) {
   if (entries.length === 0) return "";
-  const order = [entries[1], entries[0], entries[2]].filter(Boolean);
+  const order = entries.slice(0, 3);
   const classes = { 1: "first", 2: "second", 3: "third" };
   return `<div class="podium">${order
     .map(
