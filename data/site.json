@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T16:17:15.334Z",
+  "generatedAt": "2026-12-04T23:26:27.909Z",
   "event": {
     "name": "NACW — Narrow Arrow Country Wars",
     "season": null,
@@ -115,10 +115,10 @@
           "counted": true
         },
         {
-          "username": "cosmetic",
-          "time": 10.171,
-          "runId": 1625216,
-          "createdAt": "2026-11-30T21:45:14.146Z",
+          "username": "SK",
+          "time": 10.017,
+          "runId": 1658016,
+          "createdAt": "2026-12-04T20:35:07.251Z",
           "arrow": "energy arrow",
           "rank": 3,
           "position": 3,
@@ -128,10 +128,10 @@
           "counted": true
         },
         {
-          "username": "SK",
-          "time": 10.213,
-          "runId": 1628189,
-          "createdAt": "2026-12-01T11:38:50.755Z",
+          "username": "cosmetic",
+          "time": 10.171,
+          "runId": 1625216,
+          "createdAt": "2026-11-30T21:45:14.146Z",
           "arrow": "energy arrow",
           "rank": 4,
           "position": 4,
@@ -3108,19 +3108,19 @@
       "creator": "che",
       "finishers": null,
       "worldRecord": {
-        "runId": 1622196,
-        "completion_time": 97.579,
+        "runId": 1655198,
+        "completion_time": 68.963,
         "arrow_name": "energy arrow",
-        "created_at": "2026-11-30T18:12:44.090Z",
-        "username": "Ch4mpY",
+        "created_at": "2026-12-04T17:14:34.513Z",
+        "username": "Paul",
         "replay_available": 1
       },
-      "pointsTotal": 30,
+      "pointsTotal": 40,
       "winner": {
-        "username": "Ch4mpY",
-        "time": 97.579,
-        "runId": 1622196,
-        "createdAt": "2026-11-30T18:12:44.090Z",
+        "username": "Paul",
+        "time": 68.963,
+        "runId": 1655198,
+        "createdAt": "2026-12-04T17:14:34.513Z",
         "arrow": "energy arrow",
         "rank": 1,
         "position": 1,
@@ -3129,13 +3129,13 @@
         "points": 10,
         "counted": true
       },
-      "scoredPlayers": 3,
+      "scoredPlayers": 4,
       "rows": [
         {
-          "username": "Ch4mpY",
-          "time": 97.579,
-          "runId": 1622196,
-          "createdAt": "2026-11-30T18:12:44.090Z",
+          "username": "Paul",
+          "time": 68.963,
+          "runId": 1655198,
+          "createdAt": "2026-12-04T17:14:34.513Z",
           "arrow": "energy arrow",
           "rank": 1,
           "position": 1,
@@ -3145,10 +3145,10 @@
           "counted": true
         },
         {
-          "username": "che",
-          "time": 99.371,
-          "runId": 1621230,
-          "createdAt": "2026-11-30T16:22:46.333Z",
+          "username": "Ch4mpY",
+          "time": 97.579,
+          "runId": 1622196,
+          "createdAt": "2026-11-30T18:12:44.090Z",
           "arrow": "energy arrow",
           "rank": 2,
           "position": 2,
@@ -3158,15 +3158,28 @@
           "counted": true
         },
         {
-          "username": "Buhaca",
-          "time": 145.638,
-          "runId": 1622068,
-          "createdAt": "2026-11-30T18:01:54.421Z",
+          "username": "che",
+          "time": 99.371,
+          "runId": 1621230,
+          "createdAt": "2026-11-30T16:22:46.333Z",
           "arrow": "energy arrow",
           "rank": 3,
           "position": 3,
           "tied": false,
           "placement": 13,
+          "points": 10,
+          "counted": true
+        },
+        {
+          "username": "Buhaca",
+          "time": 145.638,
+          "runId": 1622068,
+          "createdAt": "2026-11-30T18:01:54.421Z",
+          "arrow": "energy arrow",
+          "rank": 4,
+          "position": 4,
+          "tied": false,
+          "placement": 12,
           "points": 10,
           "counted": true
         }
@@ -3211,7 +3224,7 @@
       "releasedAt": "2026-11-30T15:40:00Z",
       "locked": false,
       "status": "open",
-      "pointsTotal": 30
+      "pointsTotal": 40
     }
   ],
   "standings": {
@@ -3249,7 +3262,7 @@
           },
           "1779197577388": {
             "points": 10,
-            "rank": 3,
+            "rank": 4,
             "time": 145.638,
             "counted": true
           }
@@ -3291,7 +3304,7 @@
           },
           "1779197577388": {
             "points": 10,
-            "rank": 2,
+            "rank": 3,
             "time": 99.371,
             "counted": true
           }
@@ -3338,9 +3351,9 @@
       },
       {
         "name": "Paul",
-        "points": 41,
-        "finishes": 4,
-        "wins": 0,
+        "points": 51,
+        "finishes": 5,
+        "wins": 1,
         "bestTime": 10.346,
         "maps": {
           "B9992745": {
@@ -3366,6 +3379,12 @@
             "rank": 8,
             "time": 11,
             "counted": true
+          },
+          "1779197577388": {
+            "points": 10,
+            "rank": 1,
+            "time": 68.963,
+            "counted": true
           }
         },
         "country": null,
@@ -3374,15 +3393,15 @@
       },
       {
         "name": "SK",
-        "points": 40,
+        "points": 41,
         "finishes": 4,
         "wins": 0,
-        "bestTime": 10.213,
+        "bestTime": 10.017,
         "maps": {
           "B9992745": {
-            "points": 12,
-            "rank": 4,
-            "time": 10.213,
+            "points": 13,
+            "rank": 3,
+            "time": 10.017,
             "counted": true
           },
           "AF8E28F4": {
@@ -3448,7 +3467,7 @@
         "name": "Ch4mpY",
         "points": 32,
         "finishes": 5,
-        "wins": 1,
+        "wins": 0,
         "bestTime": 10.642,
         "maps": {
           "B9992745": {
@@ -3477,7 +3496,7 @@
           },
           "1779197577388": {
             "points": 10,
-            "rank": 1,
+            "rank": 2,
             "time": 97.579,
             "counted": true
           }
@@ -3524,14 +3543,14 @@
       },
       {
         "name": "cosmetic",
-        "points": 25,
+        "points": 24,
         "finishes": 4,
         "wins": 0,
         "bestTime": 10.171,
         "maps": {
           "B9992745": {
-            "points": 13,
-            "rank": 3,
+            "points": 12,
+            "rank": 4,
             "time": 10.171,
             "counted": true
           },
@@ -6382,7 +6401,7 @@
             },
             "1779197577388": {
               "points": 10,
-              "rank": 3,
+              "rank": 4,
               "time": 145.638,
               "counted": true
             }
@@ -6424,7 +6443,7 @@
             },
             "1779197577388": {
               "points": 10,
-              "rank": 2,
+              "rank": 3,
               "time": 99.371,
               "counted": true
             }
@@ -6471,9 +6490,9 @@
         },
         {
           "name": "Paul",
-          "points": 41,
-          "finishes": 4,
-          "wins": 0,
+          "points": 51,
+          "finishes": 5,
+          "wins": 1,
           "bestTime": 10.346,
           "maps": {
             "B9992745": {
@@ -6499,6 +6518,12 @@
               "rank": 8,
               "time": 11,
               "counted": true
+            },
+            "1779197577388": {
+              "points": 10,
+              "rank": 1,
+              "time": 68.963,
+              "counted": true
             }
           },
           "country": null,
@@ -6507,15 +6532,15 @@
         },
         {
           "name": "SK",
-          "points": 40,
+          "points": 41,
           "finishes": 4,
           "wins": 0,
-          "bestTime": 10.213,
+          "bestTime": 10.017,
           "maps": {
             "B9992745": {
-              "points": 12,
-              "rank": 4,
-              "time": 10.213,
+              "points": 13,
+              "rank": 3,
+              "time": 10.017,
               "counted": true
             },
             "AF8E28F4": {
@@ -6581,7 +6606,7 @@
           "name": "Ch4mpY",
           "points": 32,
           "finishes": 5,
-          "wins": 1,
+          "wins": 0,
           "bestTime": 10.642,
           "maps": {
             "B9992745": {
@@ -6610,7 +6635,7 @@
             },
             "1779197577388": {
               "points": 10,
-              "rank": 1,
+              "rank": 2,
               "time": 97.579,
               "counted": true
             }
@@ -6657,14 +6682,14 @@
         },
         {
           "name": "cosmetic",
-          "points": 25,
+          "points": 24,
           "finishes": 4,
           "wins": 0,
           "bestTime": 10.171,
           "maps": {
             "B9992745": {
-              "points": 13,
-              "rank": 3,
+              "points": 12,
+              "rank": 4,
               "time": 10.171,
               "counted": true
             },
@@ -9476,13 +9501,13 @@
           "rank": 26
         }
       ],
-      "points": 510,
-      "countedPoints": 510,
+      "points": 520,
+      "countedPoints": 520,
       "activePlayers": 23
     },
     "totals": {
-      "awarded": 510,
-      "finishers": 233,
+      "awarded": 520,
+      "finishers": 234,
       "scoredPlayers": 23,
       "maps": 5
     }
