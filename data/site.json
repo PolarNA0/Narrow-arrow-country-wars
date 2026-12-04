@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T09:52:40.911Z",
+  "generatedAt": "2026-12-04T07:04:43.402Z",
   "event": {
     "name": "NACW — Narrow Arrow Country Wars",
     "season": null,
@@ -63,7 +63,7 @@
       "lockedAt": null,
       "source": "live",
       "creator": "Polar",
-      "finishers": 33,
+      "finishers": 37,
       "worldRecord": {
         "runId": 1622925,
         "completion_time": 9.879,
@@ -310,13 +310,39 @@
           "counted": false
         },
         {
+          "username": "Kiwi",
+          "time": 11.833,
+          "runId": 1646102,
+          "createdAt": "2026-12-03T17:18:21.947Z",
+          "arrow": "energy arrow",
+          "rank": 18,
+          "position": 18,
+          "tied": false,
+          "placement": 0,
+          "points": 0,
+          "counted": false
+        },
+        {
           "username": "SYR",
           "time": 11.904,
           "runId": 1613776,
           "createdAt": "2026-11-29T19:56:55.087Z",
           "arrow": "energy arrow",
-          "rank": 18,
-          "position": 18,
+          "rank": 19,
+          "position": 19,
+          "tied": false,
+          "placement": 0,
+          "points": 0,
+          "counted": false
+        },
+        {
+          "username": "zxqwatt",
+          "time": 12.196,
+          "runId": 1644986,
+          "createdAt": "2026-12-03T15:43:53.766Z",
+          "arrow": "energy arrow",
+          "rank": 20,
+          "position": 20,
           "tied": false,
           "placement": 0,
           "points": 0,
@@ -328,8 +354,8 @@
           "runId": 1627570,
           "createdAt": "2026-12-01T09:12:40.062Z",
           "arrow": "energy arrow",
-          "rank": 19,
-          "position": 19,
+          "rank": 21,
+          "position": 21,
           "tied": false,
           "placement": 0,
           "points": 0,
@@ -341,8 +367,8 @@
           "runId": 1626396,
           "createdAt": "2026-11-30T23:43:31.963Z",
           "arrow": "speedy arrow",
-          "rank": 20,
-          "position": 20,
+          "rank": 22,
+          "position": 22,
           "tied": false,
           "placement": 0,
           "points": 0,
@@ -354,8 +380,8 @@
           "runId": 1613822,
           "createdAt": "2026-11-29T19:58:32.054Z",
           "arrow": "energy arrow",
-          "rank": 21,
-          "position": 21,
+          "rank": 23,
+          "position": 23,
           "tied": false,
           "placement": 0,
           "points": 0,
@@ -367,8 +393,8 @@
           "runId": 1612023,
           "createdAt": "2026-11-29T18:59:49.669Z",
           "arrow": "energy arrow",
-          "rank": 22,
-          "position": 22,
+          "rank": 24,
+          "position": 24,
           "tied": false,
           "placement": 0,
           "points": 0,
@@ -380,8 +406,21 @@
           "runId": 1612954,
           "createdAt": "2026-11-29T19:25:37.552Z",
           "arrow": "energy arrow",
-          "rank": 23,
-          "position": 23,
+          "rank": 25,
+          "position": 25,
+          "tied": false,
+          "placement": 0,
+          "points": 0,
+          "counted": false
+        },
+        {
+          "username": "Qwerti",
+          "time": 13.342,
+          "runId": 1644113,
+          "createdAt": "2026-12-03T14:29:38.782Z",
+          "arrow": "energy arrow",
+          "rank": 26,
+          "position": 26,
           "tied": false,
           "placement": 0,
           "points": 0,
@@ -393,8 +432,8 @@
           "runId": 1614036,
           "createdAt": "2026-11-29T20:13:43.760Z",
           "arrow": "energy arrow",
-          "rank": 24,
-          "position": 24,
+          "rank": 27,
+          "position": 27,
           "tied": false,
           "placement": 0,
           "points": 0,
@@ -406,8 +445,8 @@
           "runId": 1621815,
           "createdAt": "2026-11-30T17:33:00.322Z",
           "arrow": "energy arrow",
-          "rank": 25,
-          "position": 25,
+          "rank": 28,
+          "position": 28,
           "tied": false,
           "placement": 0,
           "points": 0,
@@ -419,8 +458,8 @@
           "runId": 1624869,
           "createdAt": "2026-11-30T21:16:35.332Z",
           "arrow": "energy arrow",
-          "rank": 26,
-          "position": 26,
+          "rank": 29,
+          "position": 29,
           "tied": false,
           "placement": 0,
           "points": 0,
@@ -432,8 +471,8 @@
           "runId": 1616774,
           "createdAt": "2026-11-30T07:54:44.451Z",
           "arrow": "energy arrow",
-          "rank": 27,
-          "position": 27,
+          "rank": 30,
+          "position": 30,
           "tied": false,
           "placement": 0,
           "points": 0,
@@ -445,8 +484,8 @@
           "runId": 1634586,
           "createdAt": "2026-12-02T00:35:15.606Z",
           "arrow": "energy arrow",
-          "rank": 28,
-          "position": 28,
+          "rank": 31,
+          "position": 31,
           "tied": false,
           "placement": 0,
           "points": 0,
@@ -458,8 +497,8 @@
           "runId": 1630275,
           "createdAt": "2026-12-01T15:33:09.494Z",
           "arrow": "energy arrow",
-          "rank": 29,
-          "position": 29,
+          "rank": 32,
+          "position": 32,
           "tied": false,
           "placement": 0,
           "points": 0,
@@ -471,8 +510,21 @@
           "runId": 1634620,
           "createdAt": "2026-12-02T02:01:56.663Z",
           "arrow": "energy arrow",
-          "rank": 30,
-          "position": 30,
+          "rank": 33,
+          "position": 33,
+          "tied": false,
+          "placement": 0,
+          "points": 0,
+          "counted": false
+        },
+        {
+          "username": "jojo32",
+          "time": 15.571,
+          "runId": 1647976,
+          "createdAt": "2026-12-03T20:32:46.239Z",
+          "arrow": "energy arrow",
+          "rank": 34,
+          "position": 34,
           "tied": false,
           "placement": 0,
           "points": 0,
@@ -484,8 +536,8 @@
           "runId": 1618457,
           "createdAt": "2026-11-30T11:52:53.352Z",
           "arrow": "energy arrow",
-          "rank": 31,
-          "position": 31,
+          "rank": 35,
+          "position": 35,
           "tied": false,
           "placement": 0,
           "points": 0,
@@ -497,8 +549,8 @@
           "runId": 1637268,
           "createdAt": "2026-12-02T12:54:49.426Z",
           "arrow": "energy arrow",
-          "rank": 32,
-          "position": 32,
+          "rank": 36,
+          "position": 36,
           "tied": false,
           "placement": 0,
           "points": 0,
@@ -510,8 +562,8 @@
           "runId": 1640903,
           "createdAt": "2026-12-02T20:37:49.420Z",
           "arrow": "narrow arrow",
-          "rank": 33,
-          "position": 33,
+          "rank": 37,
+          "position": 37,
           "tied": false,
           "placement": 0,
           "points": 0,
@@ -554,7 +606,7 @@
       "lockedAt": "2026-11-30T16:25:12.858Z",
       "source": "lock",
       "creator": "sqm",
-      "finishers": 43,
+      "finishers": 44,
       "worldRecord": {
         "runId": 1606869,
         "completion_time": 15.938,
@@ -1035,7 +1087,7 @@
       "lockedAt": "2026-11-30T16:25:12.980Z",
       "source": "lock",
       "creator": "Bluetooth107",
-      "finishers": 102,
+      "finishers": 103,
       "worldRecord": {
         "runId": 1554709,
         "completion_time": 20.296,
@@ -3502,7 +3554,7 @@
         "maps": {
           "B9992745": {
             "points": 0,
-            "rank": 18,
+            "rank": 19,
             "time": 11.904,
             "counted": false
           },
@@ -3574,7 +3626,7 @@
         "maps": {
           "B9992745": {
             "points": 0,
-            "rank": 21,
+            "rank": 23,
             "time": 12.413,
             "counted": false
           },
@@ -3604,10 +3656,16 @@
       {
         "name": "Kiwi",
         "points": 14,
-        "finishes": 2,
+        "finishes": 3,
         "wins": 0,
         "bestTime": 11.154,
         "maps": {
+          "B9992745": {
+            "points": 0,
+            "rank": 18,
+            "time": 11.833,
+            "counted": false
+          },
           "1777237182649": {
             "points": 7,
             "rank": 9,
@@ -3880,7 +3938,7 @@
         "maps": {
           "B9992745": {
             "points": 0,
-            "rank": 22,
+            "rank": 24,
             "time": 12.967,
             "counted": false
           },
@@ -3956,6 +4014,24 @@
         "rank": 25
       },
       {
+        "name": "zxqwatt",
+        "points": 0,
+        "finishes": 1,
+        "wins": 0,
+        "bestTime": 12.196,
+        "maps": {
+          "B9992745": {
+            "points": 0,
+            "rank": 20,
+            "time": 12.196,
+            "counted": false
+          }
+        },
+        "country": null,
+        "countryName": "Unassigned",
+        "rank": 26
+      },
+      {
         "name": "Trulee",
         "points": 0,
         "finishes": 1,
@@ -3964,14 +4040,14 @@
         "maps": {
           "B9992745": {
             "points": 0,
-            "rank": 19,
+            "rank": 21,
             "time": 12.354,
             "counted": false
           }
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 26
+        "rank": 27
       },
       {
         "name": "Declan",
@@ -3982,14 +4058,14 @@
         "maps": {
           "B9992745": {
             "points": 0,
-            "rank": 20,
+            "rank": 22,
             "time": 12.358,
             "counted": false
           }
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 27
+        "rank": 28
       },
       {
         "name": "Pavella",
@@ -4000,7 +4076,7 @@
         "maps": {
           "B9992745": {
             "points": 0,
-            "rank": 23,
+            "rank": 25,
             "time": 13.104,
             "counted": false
           },
@@ -4019,7 +4095,37 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 28
+        "rank": 29
+      },
+      {
+        "name": "Qwerti",
+        "points": 0,
+        "finishes": 3,
+        "wins": 0,
+        "bestTime": 13.342,
+        "maps": {
+          "B9992745": {
+            "points": 0,
+            "rank": 26,
+            "time": 13.342,
+            "counted": false
+          },
+          "1777237182649": {
+            "points": 0,
+            "rank": 22,
+            "time": 22.683,
+            "counted": false
+          },
+          "8F9E1698": {
+            "points": 0,
+            "rank": 19,
+            "time": 14.063,
+            "counted": false
+          }
+        },
+        "country": null,
+        "countryName": "Unassigned",
+        "rank": 30
       },
       {
         "name": "Gurtram",
@@ -4030,7 +4136,7 @@
         "maps": {
           "B9992745": {
             "points": 0,
-            "rank": 24,
+            "rank": 27,
             "time": 13.504,
             "counted": false
           },
@@ -4055,7 +4161,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 29
+        "rank": 31
       },
       {
         "name": "_sdredstone_",
@@ -4085,31 +4191,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 30
-      },
-      {
-        "name": "Qwerti",
-        "points": 0,
-        "finishes": 2,
-        "wins": 0,
-        "bestTime": 14.063,
-        "maps": {
-          "1777237182649": {
-            "points": 0,
-            "rank": 22,
-            "time": 22.683,
-            "counted": false
-          },
-          "8F9E1698": {
-            "points": 0,
-            "rank": 19,
-            "time": 14.063,
-            "counted": false
-          }
-        },
-        "country": null,
-        "countryName": "Unassigned",
-        "rank": 31
+        "rank": 32
       },
       {
         "name": "tomde24",
@@ -4120,7 +4202,7 @@
         "maps": {
           "B9992745": {
             "points": 0,
-            "rank": 25,
+            "rank": 28,
             "time": 14.125,
             "counted": false
           },
@@ -4133,7 +4215,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 32
+        "rank": 33
       },
       {
         "name": "RandomFunk",
@@ -4144,7 +4226,7 @@
         "maps": {
           "B9992745": {
             "points": 0,
-            "rank": 26,
+            "rank": 29,
             "time": 14.767,
             "counted": false
           },
@@ -4157,7 +4239,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 33
+        "rank": 34
       },
       {
         "name": "CoolDude123",
@@ -4168,7 +4250,7 @@
         "maps": {
           "B9992745": {
             "points": 0,
-            "rank": 27,
+            "rank": 30,
             "time": 15.017,
             "counted": false
           },
@@ -4187,7 +4269,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 34
+        "rank": 35
       },
       {
         "name": "BlueGuy",
@@ -4205,7 +4287,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 35
+        "rank": 36
       },
       {
         "name": "lucy",
@@ -4216,14 +4298,14 @@
         "maps": {
           "B9992745": {
             "points": 0,
-            "rank": 28,
+            "rank": 31,
             "time": 15.121,
             "counted": false
           }
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 36
+        "rank": 37
       },
       {
         "name": "elkie",
@@ -4234,7 +4316,7 @@
         "maps": {
           "B9992745": {
             "points": 0,
-            "rank": 29,
+            "rank": 32,
             "time": 15.158,
             "counted": false
           },
@@ -4253,7 +4335,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 37
+        "rank": 38
       },
       {
         "name": "toianmy",
@@ -4283,7 +4365,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 38
+        "rank": 39
       },
       {
         "name": "floppy247",
@@ -4294,7 +4376,7 @@
         "maps": {
           "B9992745": {
             "points": 0,
-            "rank": 30,
+            "rank": 33,
             "time": 15.525,
             "counted": false
           },
@@ -4313,7 +4395,25 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 39
+        "rank": 40
+      },
+      {
+        "name": "jojo32",
+        "points": 0,
+        "finishes": 1,
+        "wins": 0,
+        "bestTime": 15.571,
+        "maps": {
+          "B9992745": {
+            "points": 0,
+            "rank": 34,
+            "time": 15.571,
+            "counted": false
+          }
+        },
+        "country": null,
+        "countryName": "Unassigned",
+        "rank": 41
       },
       {
         "name": "Toopgoat",
@@ -4331,7 +4431,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 40
+        "rank": 42
       },
       {
         "name": "ThatonecatFan48",
@@ -4342,14 +4442,14 @@
         "maps": {
           "B9992745": {
             "points": 0,
-            "rank": 31,
+            "rank": 35,
             "time": 16.458,
             "counted": false
           }
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 41
+        "rank": 43
       },
       {
         "name": "majus",
@@ -4367,7 +4467,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 42
+        "rank": 44
       },
       {
         "name": "fox",
@@ -4385,7 +4485,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 43
+        "rank": 45
       },
       {
         "name": "glasspumpkin",
@@ -4403,7 +4503,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 44
+        "rank": 46
       },
       {
         "name": "Cola",
@@ -4421,7 +4521,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 45
+        "rank": 47
       },
       {
         "name": "turtle",
@@ -4445,7 +4545,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 46
+        "rank": 48
       },
       {
         "name": "ahmedRAKETA",
@@ -4456,7 +4556,7 @@
         "maps": {
           "B9992745": {
             "points": 0,
-            "rank": 32,
+            "rank": 36,
             "time": 18.625,
             "counted": false
           },
@@ -4469,7 +4569,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 47
+        "rank": 49
       },
       {
         "name": "Watcher",
@@ -4493,7 +4593,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 48
+        "rank": 50
       },
       {
         "name": "gvb",
@@ -4511,7 +4611,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 49
+        "rank": 51
       },
       {
         "name": "ales",
@@ -4535,7 +4635,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 50
+        "rank": 52
       },
       {
         "name": "waxoowhy",
@@ -4553,7 +4653,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 51
+        "rank": 53
       },
       {
         "name": "JamB",
@@ -4571,7 +4671,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 52
+        "rank": 54
       },
       {
         "name": "Froosti_XXL",
@@ -4589,7 +4689,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 53
+        "rank": 55
       },
       {
         "name": "Penguin1",
@@ -4619,7 +4719,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 54
+        "rank": 56
       },
       {
         "name": "jouska.",
@@ -4637,7 +4737,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 55
+        "rank": 57
       },
       {
         "name": "Guest43353887",
@@ -4655,7 +4755,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 56
+        "rank": 58
       },
       {
         "name": "fillowww",
@@ -4679,7 +4779,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 57
+        "rank": 59
       },
       {
         "name": "ahmad123321",
@@ -4697,7 +4797,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 58
+        "rank": 60
       },
       {
         "name": "Csong00",
@@ -4715,7 +4815,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 59
+        "rank": 61
       },
       {
         "name": "Trule",
@@ -4733,7 +4833,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 60
+        "rank": 62
       },
       {
         "name": "Eishanga",
@@ -4751,7 +4851,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 61
+        "rank": 63
       },
       {
         "name": "zepsilon",
@@ -4769,7 +4869,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 62
+        "rank": 64
       },
       {
         "name": "Guest73055948",
@@ -4787,7 +4887,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 63
+        "rank": 65
       },
       {
         "name": "TheRealJaporge",
@@ -4805,7 +4905,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 64
+        "rank": 66
       },
       {
         "name": "TallDrumbs1475",
@@ -4823,7 +4923,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 65
+        "rank": 67
       },
       {
         "name": "Bleh.",
@@ -4841,7 +4941,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 66
+        "rank": 68
       },
       {
         "name": "MRBOB",
@@ -4859,7 +4959,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 67
+        "rank": 69
       },
       {
         "name": "Guest24996713",
@@ -4877,7 +4977,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 68
+        "rank": 70
       },
       {
         "name": "Guest10424021",
@@ -4895,7 +4995,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 69
+        "rank": 71
       },
       {
         "name": "Cloudtrooper",
@@ -4913,7 +5013,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 70
+        "rank": 72
       },
       {
         "name": "TCPvZ",
@@ -4937,7 +5037,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 71
+        "rank": 73
       },
       {
         "name": "xoby",
@@ -4955,7 +5055,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 72
+        "rank": 74
       },
       {
         "name": "Ripted",
@@ -4979,7 +5079,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 73
+        "rank": 75
       },
       {
         "name": "Guest76997196",
@@ -4997,7 +5097,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 74
+        "rank": 76
       },
       {
         "name": "9",
@@ -5015,7 +5115,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 75
+        "rank": 77
       },
       {
         "name": "ali",
@@ -5033,7 +5133,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 76
+        "rank": 78
       },
       {
         "name": "DGC-Marein",
@@ -5051,7 +5151,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 77
+        "rank": 79
       },
       {
         "name": "TinPot89",
@@ -5069,7 +5169,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 78
+        "rank": 80
       },
       {
         "name": "meksompl",
@@ -5087,7 +5187,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 79
+        "rank": 81
       },
       {
         "name": "blueyclassicrust",
@@ -5105,7 +5205,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 80
+        "rank": 82
       },
       {
         "name": "neqroz",
@@ -5123,7 +5223,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 81
+        "rank": 83
       },
       {
         "name": "Arkinsas",
@@ -5141,7 +5241,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 82
+        "rank": 84
       },
       {
         "name": "ruza",
@@ -5159,7 +5259,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 83
+        "rank": 85
       },
       {
         "name": "Remiinit",
@@ -5177,7 +5277,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 84
+        "rank": 86
       },
       {
         "name": "Chokata",
@@ -5195,7 +5295,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 85
+        "rank": 87
       },
       {
         "name": "BUNIX",
@@ -5213,7 +5313,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 86
+        "rank": 88
       },
       {
         "name": "c.",
@@ -5231,7 +5331,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 87
+        "rank": 89
       },
       {
         "name": "idk193",
@@ -5249,7 +5349,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 88
+        "rank": 90
       },
       {
         "name": "GitGud",
@@ -5267,7 +5367,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 89
+        "rank": 91
       },
       {
         "name": "iamhere",
@@ -5285,7 +5385,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 90
+        "rank": 92
       },
       {
         "name": "Guest61276885",
@@ -5303,7 +5403,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 91
+        "rank": 93
       },
       {
         "name": "vorsie",
@@ -5321,7 +5421,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 92
+        "rank": 94
       },
       {
         "name": "Isawyourvideo",
@@ -5339,7 +5439,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 93
+        "rank": 95
       },
       {
         "name": "Bred",
@@ -5357,7 +5457,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 94
+        "rank": 96
       },
       {
         "name": "Chewzbrgior",
@@ -5381,7 +5481,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 95
+        "rank": 97
       },
       {
         "name": "vLado619",
@@ -5399,7 +5499,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 96
+        "rank": 98
       },
       {
         "name": "y6sin",
@@ -5417,7 +5517,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 97
+        "rank": 99
       },
       {
         "name": "OriM",
@@ -5435,7 +5535,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 98
+        "rank": 100
       },
       {
         "name": "Guest94212409",
@@ -5453,7 +5553,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 99
+        "rank": 101
       },
       {
         "name": "Milk",
@@ -5471,7 +5571,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 100
+        "rank": 102
       },
       {
         "name": "Microraptor666",
@@ -5489,7 +5589,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 101
+        "rank": 103
       },
       {
         "name": "scrtzy",
@@ -5507,7 +5607,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 102
+        "rank": 104
       },
       {
         "name": "Recul",
@@ -5525,7 +5625,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 103
+        "rank": 105
       },
       {
         "name": "Cooch",
@@ -5543,7 +5643,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 104
+        "rank": 106
       },
       {
         "name": "Tiboer",
@@ -5561,7 +5661,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 105
+        "rank": 107
       },
       {
         "name": "hRsDestructive",
@@ -5579,7 +5679,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 106
+        "rank": 108
       },
       {
         "name": "leleck",
@@ -5597,7 +5697,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 107
+        "rank": 109
       },
       {
         "name": "Delta21",
@@ -5615,7 +5715,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 108
+        "rank": 110
       },
       {
         "name": "nv",
@@ -5633,7 +5733,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 109
+        "rank": 111
       },
       {
         "name": "JJ",
@@ -5651,7 +5751,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 110
+        "rank": 112
       },
       {
         "name": "Yellow0ff1c1al",
@@ -5669,7 +5769,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 111
+        "rank": 113
       },
       {
         "name": "Avvruk",
@@ -5687,7 +5787,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 112
+        "rank": 114
       },
       {
         "name": "BarnabyGameOut",
@@ -5698,14 +5798,14 @@
         "maps": {
           "B9992745": {
             "points": 0,
-            "rank": 33,
+            "rank": 37,
             "time": 27.925,
             "counted": false
           }
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 113
+        "rank": 115
       },
       {
         "name": "Bartekkggwe",
@@ -5723,7 +5823,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 114
+        "rank": 116
       },
       {
         "name": "mossyy",
@@ -5741,7 +5841,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 115
+        "rank": 117
       },
       {
         "name": "thebiggest",
@@ -5759,7 +5859,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 116
+        "rank": 118
       },
       {
         "name": "sillyer",
@@ -5777,7 +5877,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 117
+        "rank": 119
       },
       {
         "name": "tunick",
@@ -5795,7 +5895,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 118
+        "rank": 120
       },
       {
         "name": "Iamaguy",
@@ -5813,7 +5913,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 119
+        "rank": 121
       },
       {
         "name": "reft",
@@ -5831,7 +5931,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 120
+        "rank": 122
       },
       {
         "name": "Guest25517505",
@@ -5849,7 +5949,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 121
+        "rank": 123
       },
       {
         "name": "Guest83616764",
@@ -5867,7 +5967,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 122
+        "rank": 124
       },
       {
         "name": "Ahmed",
@@ -5885,7 +5985,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 123
+        "rank": 125
       },
       {
         "name": "Kardooo",
@@ -5903,7 +6003,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 124
+        "rank": 126
       },
       {
         "name": "Gabry",
@@ -5921,7 +6021,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 125
+        "rank": 127
       },
       {
         "name": "leo_",
@@ -5939,7 +6039,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 126
+        "rank": 128
       },
       {
         "name": "Gust",
@@ -5957,7 +6057,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 127
+        "rank": 129
       },
       {
         "name": "Guest73875649",
@@ -5975,7 +6075,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 128
+        "rank": 130
       },
       {
         "name": "Erby",
@@ -5993,7 +6093,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 129
+        "rank": 131
       },
       {
         "name": "sealtheseal",
@@ -6011,7 +6111,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 130
+        "rank": 132
       },
       {
         "name": "SeaBass",
@@ -6029,7 +6129,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 131
+        "rank": 133
       },
       {
         "name": "Guest54707323",
@@ -6047,7 +6147,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 132
+        "rank": 134
       },
       {
         "name": "alessio",
@@ -6065,7 +6165,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 133
+        "rank": 135
       },
       {
         "name": "Agguita",
@@ -6083,7 +6183,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 134
+        "rank": 136
       },
       {
         "name": "skib",
@@ -6101,7 +6201,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 135
+        "rank": 137
       },
       {
         "name": "Dodecahedronzz",
@@ -6119,7 +6219,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 136
+        "rank": 138
       },
       {
         "name": "adakafa",
@@ -6137,7 +6237,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 137
+        "rank": 139
       },
       {
         "name": "SPX6",
@@ -6155,7 +6255,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 138
+        "rank": 140
       },
       {
         "name": "RyoZZZ",
@@ -6173,7 +6273,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 139
+        "rank": 141
       },
       {
         "name": "Guest38410689",
@@ -6191,7 +6291,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 140
+        "rank": 142
       },
       {
         "name": "SBMaslo",
@@ -6209,7 +6309,7 @@
         },
         "country": null,
         "countryName": "Unassigned",
-        "rank": 141
+        "rank": 143
       }
     ],
     "countries": [],
@@ -6569,7 +6669,7 @@
           "maps": {
             "B9992745": {
               "points": 0,
-              "rank": 18,
+              "rank": 19,
               "time": 11.904,
               "counted": false
             },
@@ -6641,7 +6741,7 @@
           "maps": {
             "B9992745": {
               "points": 0,
-              "rank": 21,
+              "rank": 23,
               "time": 12.413,
               "counted": false
             },
@@ -6671,10 +6771,16 @@
         {
           "name": "Kiwi",
           "points": 14,
-          "finishes": 2,
+          "finishes": 3,
           "wins": 0,
           "bestTime": 11.154,
           "maps": {
+            "B9992745": {
+              "points": 0,
+              "rank": 18,
+              "time": 11.833,
+              "counted": false
+            },
             "1777237182649": {
               "points": 7,
               "rank": 9,
@@ -6947,7 +7053,7 @@
           "maps": {
             "B9992745": {
               "points": 0,
-              "rank": 22,
+              "rank": 24,
               "time": 12.967,
               "counted": false
             },
@@ -7002,7 +7108,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 30
+          "rank": 32
         },
         {
           "name": "9",
@@ -7020,7 +7126,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 75
+          "rank": 77
         },
         {
           "name": "adakafa",
@@ -7038,7 +7144,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 137
+          "rank": 139
         },
         {
           "name": "Agguita",
@@ -7056,7 +7162,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 134
+          "rank": 136
         },
         {
           "name": "ahmad123321",
@@ -7074,7 +7180,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 58
+          "rank": 60
         },
         {
           "name": "Ahmed",
@@ -7092,7 +7198,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 123
+          "rank": 125
         },
         {
           "name": "ahmedRAKETA",
@@ -7103,7 +7209,7 @@
           "maps": {
             "B9992745": {
               "points": 0,
-              "rank": 32,
+              "rank": 36,
               "time": 18.625,
               "counted": false
             },
@@ -7116,7 +7222,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 47
+          "rank": 49
         },
         {
           "name": "ales",
@@ -7140,7 +7246,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 50
+          "rank": 52
         },
         {
           "name": "alessio",
@@ -7158,7 +7264,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 133
+          "rank": 135
         },
         {
           "name": "ali",
@@ -7176,7 +7282,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 76
+          "rank": 78
         },
         {
           "name": "Arkinsas",
@@ -7194,7 +7300,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 82
+          "rank": 84
         },
         {
           "name": "Avvruk",
@@ -7212,7 +7318,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 112
+          "rank": 114
         },
         {
           "name": "BarnabyGameOut",
@@ -7223,14 +7329,14 @@
           "maps": {
             "B9992745": {
               "points": 0,
-              "rank": 33,
+              "rank": 37,
               "time": 27.925,
               "counted": false
             }
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 113
+          "rank": 115
         },
         {
           "name": "Bartekkggwe",
@@ -7248,7 +7354,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 114
+          "rank": 116
         },
         {
           "name": "Bleh.",
@@ -7266,7 +7372,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 66
+          "rank": 68
         },
         {
           "name": "BlueGuy",
@@ -7284,7 +7390,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 35
+          "rank": 36
         },
         {
           "name": "blueyclassicrust",
@@ -7302,7 +7408,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 80
+          "rank": 82
         },
         {
           "name": "Bred",
@@ -7320,7 +7426,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 94
+          "rank": 96
         },
         {
           "name": "BUNIX",
@@ -7338,7 +7444,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 86
+          "rank": 88
         },
         {
           "name": "c.",
@@ -7356,7 +7462,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 87
+          "rank": 89
         },
         {
           "name": "Chewzbrgior",
@@ -7380,7 +7486,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 95
+          "rank": 97
         },
         {
           "name": "Chokata",
@@ -7398,7 +7504,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 85
+          "rank": 87
         },
         {
           "name": "Cloudtrooper",
@@ -7416,7 +7522,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 70
+          "rank": 72
         },
         {
           "name": "Cola",
@@ -7434,7 +7540,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 45
+          "rank": 47
         },
         {
           "name": "Cooch",
@@ -7452,7 +7558,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 104
+          "rank": 106
         },
         {
           "name": "CoolDude123",
@@ -7463,7 +7569,7 @@
           "maps": {
             "B9992745": {
               "points": 0,
-              "rank": 27,
+              "rank": 30,
               "time": 15.017,
               "counted": false
             },
@@ -7482,7 +7588,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 34
+          "rank": 35
         },
         {
           "name": "Csong00",
@@ -7500,7 +7606,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 59
+          "rank": 61
         },
         {
           "name": "Declan",
@@ -7511,14 +7617,14 @@
           "maps": {
             "B9992745": {
               "points": 0,
-              "rank": 20,
+              "rank": 22,
               "time": 12.358,
               "counted": false
             }
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 27
+          "rank": 28
         },
         {
           "name": "Delta21",
@@ -7536,7 +7642,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 108
+          "rank": 110
         },
         {
           "name": "DGC-Marein",
@@ -7554,7 +7660,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 77
+          "rank": 79
         },
         {
           "name": "Dodecahedronzz",
@@ -7572,7 +7678,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 136
+          "rank": 138
         },
         {
           "name": "Eishanga",
@@ -7590,7 +7696,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 61
+          "rank": 63
         },
         {
           "name": "elkie",
@@ -7601,7 +7707,7 @@
           "maps": {
             "B9992745": {
               "points": 0,
-              "rank": 29,
+              "rank": 32,
               "time": 15.158,
               "counted": false
             },
@@ -7620,7 +7726,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 37
+          "rank": 38
         },
         {
           "name": "Erby",
@@ -7638,7 +7744,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 129
+          "rank": 131
         },
         {
           "name": "fillowww",
@@ -7662,7 +7768,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 57
+          "rank": 59
         },
         {
           "name": "floppy247",
@@ -7673,7 +7779,7 @@
           "maps": {
             "B9992745": {
               "points": 0,
-              "rank": 30,
+              "rank": 33,
               "time": 15.525,
               "counted": false
             },
@@ -7692,7 +7798,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 39
+          "rank": 40
         },
         {
           "name": "fox",
@@ -7710,7 +7816,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 43
+          "rank": 45
         },
         {
           "name": "Froosti_XXL",
@@ -7728,7 +7834,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 53
+          "rank": 55
         },
         {
           "name": "Gabry",
@@ -7746,7 +7852,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 125
+          "rank": 127
         },
         {
           "name": "GitGud",
@@ -7764,7 +7870,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 89
+          "rank": 91
         },
         {
           "name": "glasspumpkin",
@@ -7782,7 +7888,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 44
+          "rank": 46
         },
         {
           "name": "Guest10424021",
@@ -7800,7 +7906,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 69
+          "rank": 71
         },
         {
           "name": "Guest24996713",
@@ -7818,7 +7924,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 68
+          "rank": 70
         },
         {
           "name": "Guest25517505",
@@ -7836,7 +7942,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 121
+          "rank": 123
         },
         {
           "name": "Guest38410689",
@@ -7854,7 +7960,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 140
+          "rank": 142
         },
         {
           "name": "Guest43353887",
@@ -7872,7 +7978,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 56
+          "rank": 58
         },
         {
           "name": "Guest54707323",
@@ -7890,7 +7996,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 132
+          "rank": 134
         },
         {
           "name": "Guest61276885",
@@ -7908,7 +8014,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 91
+          "rank": 93
         },
         {
           "name": "Guest73055948",
@@ -7926,7 +8032,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 63
+          "rank": 65
         },
         {
           "name": "Guest73875649",
@@ -7944,7 +8050,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 128
+          "rank": 130
         },
         {
           "name": "Guest76997196",
@@ -7962,7 +8068,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 74
+          "rank": 76
         },
         {
           "name": "Guest83616764",
@@ -7980,7 +8086,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 122
+          "rank": 124
         },
         {
           "name": "Guest94212409",
@@ -7998,7 +8104,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 99
+          "rank": 101
         },
         {
           "name": "Gurtram",
@@ -8009,7 +8115,7 @@
           "maps": {
             "B9992745": {
               "points": 0,
-              "rank": 24,
+              "rank": 27,
               "time": 13.504,
               "counted": false
             },
@@ -8034,7 +8140,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 29
+          "rank": 31
         },
         {
           "name": "Gust",
@@ -8052,7 +8158,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 127
+          "rank": 129
         },
         {
           "name": "gvb",
@@ -8070,7 +8176,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 49
+          "rank": 51
         },
         {
           "name": "hhh",
@@ -8112,7 +8218,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 106
+          "rank": 108
         },
         {
           "name": "Iamaguy",
@@ -8130,7 +8236,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 119
+          "rank": 121
         },
         {
           "name": "iamhere",
@@ -8148,7 +8254,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 90
+          "rank": 92
         },
         {
           "name": "idk193",
@@ -8166,7 +8272,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 88
+          "rank": 90
         },
         {
           "name": "Isawyourvideo",
@@ -8184,7 +8290,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 93
+          "rank": 95
         },
         {
           "name": "JamB",
@@ -8202,7 +8308,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 52
+          "rank": 54
         },
         {
           "name": "JJ",
@@ -8220,7 +8326,25 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 110
+          "rank": 112
+        },
+        {
+          "name": "jojo32",
+          "points": 0,
+          "finishes": 1,
+          "wins": 0,
+          "bestTime": 15.571,
+          "maps": {
+            "B9992745": {
+              "points": 0,
+              "rank": 34,
+              "time": 15.571,
+              "counted": false
+            }
+          },
+          "country": null,
+          "countryName": "Unassigned",
+          "rank": 41
         },
         {
           "name": "jouska.",
@@ -8238,7 +8362,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 55
+          "rank": 57
         },
         {
           "name": "Kardooo",
@@ -8256,7 +8380,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 124
+          "rank": 126
         },
         {
           "name": "leleck",
@@ -8274,7 +8398,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 107
+          "rank": 109
         },
         {
           "name": "leo_",
@@ -8292,7 +8416,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 126
+          "rank": 128
         },
         {
           "name": "lucy",
@@ -8303,14 +8427,14 @@
           "maps": {
             "B9992745": {
               "points": 0,
-              "rank": 28,
+              "rank": 31,
               "time": 15.121,
               "counted": false
             }
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 36
+          "rank": 37
         },
         {
           "name": "majus",
@@ -8328,7 +8452,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 42
+          "rank": 44
         },
         {
           "name": "meksompl",
@@ -8346,7 +8470,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 79
+          "rank": 81
         },
         {
           "name": "Microraptor666",
@@ -8364,7 +8488,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 101
+          "rank": 103
         },
         {
           "name": "Milk",
@@ -8382,7 +8506,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 100
+          "rank": 102
         },
         {
           "name": "mossyy",
@@ -8400,7 +8524,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 115
+          "rank": 117
         },
         {
           "name": "MRBOB",
@@ -8418,7 +8542,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 67
+          "rank": 69
         },
         {
           "name": "neqroz",
@@ -8436,7 +8560,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 81
+          "rank": 83
         },
         {
           "name": "nv",
@@ -8454,7 +8578,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 109
+          "rank": 111
         },
         {
           "name": "OriM",
@@ -8472,7 +8596,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 98
+          "rank": 100
         },
         {
           "name": "Pavella",
@@ -8483,7 +8607,7 @@
           "maps": {
             "B9992745": {
               "points": 0,
-              "rank": 23,
+              "rank": 25,
               "time": 13.104,
               "counted": false
             },
@@ -8502,7 +8626,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 28
+          "rank": 29
         },
         {
           "name": "Penguin1",
@@ -8532,15 +8656,21 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 54
+          "rank": 56
         },
         {
           "name": "Qwerti",
           "points": 0,
-          "finishes": 2,
+          "finishes": 3,
           "wins": 0,
-          "bestTime": 14.063,
+          "bestTime": 13.342,
           "maps": {
+            "B9992745": {
+              "points": 0,
+              "rank": 26,
+              "time": 13.342,
+              "counted": false
+            },
             "1777237182649": {
               "points": 0,
               "rank": 22,
@@ -8556,7 +8686,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 31
+          "rank": 30
         },
         {
           "name": "RandomFunk",
@@ -8567,7 +8697,7 @@
           "maps": {
             "B9992745": {
               "points": 0,
-              "rank": 26,
+              "rank": 29,
               "time": 14.767,
               "counted": false
             },
@@ -8580,7 +8710,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 33
+          "rank": 34
         },
         {
           "name": "Recul",
@@ -8598,7 +8728,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 103
+          "rank": 105
         },
         {
           "name": "reft",
@@ -8616,7 +8746,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 120
+          "rank": 122
         },
         {
           "name": "Remiinit",
@@ -8634,7 +8764,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 84
+          "rank": 86
         },
         {
           "name": "Ripted",
@@ -8658,7 +8788,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 73
+          "rank": 75
         },
         {
           "name": "ruza",
@@ -8676,7 +8806,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 83
+          "rank": 85
         },
         {
           "name": "RyoZZZ",
@@ -8694,7 +8824,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 139
+          "rank": 141
         },
         {
           "name": "SBMaslo",
@@ -8712,7 +8842,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 141
+          "rank": 143
         },
         {
           "name": "scrtzy",
@@ -8730,7 +8860,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 102
+          "rank": 104
         },
         {
           "name": "SeaBass",
@@ -8748,7 +8878,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 131
+          "rank": 133
         },
         {
           "name": "sealtheseal",
@@ -8766,7 +8896,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 130
+          "rank": 132
         },
         {
           "name": "sillyer",
@@ -8784,7 +8914,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 117
+          "rank": 119
         },
         {
           "name": "skib",
@@ -8802,7 +8932,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 135
+          "rank": 137
         },
         {
           "name": "SPX6",
@@ -8820,7 +8950,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 138
+          "rank": 140
         },
         {
           "name": "TallDrumbs1475",
@@ -8838,7 +8968,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 65
+          "rank": 67
         },
         {
           "name": "TCPvZ",
@@ -8862,7 +8992,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 71
+          "rank": 73
         },
         {
           "name": "ThatonecatFan48",
@@ -8873,14 +9003,14 @@
           "maps": {
             "B9992745": {
               "points": 0,
-              "rank": 31,
+              "rank": 35,
               "time": 16.458,
               "counted": false
             }
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 41
+          "rank": 43
         },
         {
           "name": "The_Goat",
@@ -8922,7 +9052,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 116
+          "rank": 118
         },
         {
           "name": "TheRealJaporge",
@@ -8940,7 +9070,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 64
+          "rank": 66
         },
         {
           "name": "Tiboer",
@@ -8958,7 +9088,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 105
+          "rank": 107
         },
         {
           "name": "TinPot89",
@@ -8976,7 +9106,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 78
+          "rank": 80
         },
         {
           "name": "toianmy",
@@ -9006,7 +9136,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 38
+          "rank": 39
         },
         {
           "name": "tomde24",
@@ -9017,7 +9147,7 @@
           "maps": {
             "B9992745": {
               "points": 0,
-              "rank": 25,
+              "rank": 28,
               "time": 14.125,
               "counted": false
             },
@@ -9030,7 +9160,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 32
+          "rank": 33
         },
         {
           "name": "Toopgoat",
@@ -9048,7 +9178,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 40
+          "rank": 42
         },
         {
           "name": "Trule",
@@ -9066,7 +9196,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 60
+          "rank": 62
         },
         {
           "name": "Trulee",
@@ -9077,14 +9207,14 @@
           "maps": {
             "B9992745": {
               "points": 0,
-              "rank": 19,
+              "rank": 21,
               "time": 12.354,
               "counted": false
             }
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 26
+          "rank": 27
         },
         {
           "name": "tunick",
@@ -9102,7 +9232,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 118
+          "rank": 120
         },
         {
           "name": "turtle",
@@ -9126,7 +9256,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 46
+          "rank": 48
         },
         {
           "name": "vLado619",
@@ -9144,7 +9274,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 96
+          "rank": 98
         },
         {
           "name": "vorsie",
@@ -9162,7 +9292,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 92
+          "rank": 94
         },
         {
           "name": "Watcher",
@@ -9186,7 +9316,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 48
+          "rank": 50
         },
         {
           "name": "waxoowhy",
@@ -9204,7 +9334,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 51
+          "rank": 53
         },
         {
           "name": "xoby",
@@ -9222,7 +9352,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 72
+          "rank": 74
         },
         {
           "name": "y6sin",
@@ -9240,7 +9370,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 97
+          "rank": 99
         },
         {
           "name": "Yellow0ff1c1al",
@@ -9258,7 +9388,7 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 111
+          "rank": 113
         },
         {
           "name": "zepsilon",
@@ -9276,7 +9406,25 @@
           },
           "country": null,
           "countryName": "Unassigned",
-          "rank": 62
+          "rank": 64
+        },
+        {
+          "name": "zxqwatt",
+          "points": 0,
+          "finishes": 1,
+          "wins": 0,
+          "bestTime": 12.196,
+          "maps": {
+            "B9992745": {
+              "points": 0,
+              "rank": 20,
+              "time": 12.196,
+              "counted": false
+            }
+          },
+          "country": null,
+          "countryName": "Unassigned",
+          "rank": 26
         }
       ],
       "points": 510,
@@ -9285,7 +9433,7 @@
     },
     "totals": {
       "awarded": 510,
-      "finishers": 228,
+      "finishers": 232,
       "scoredPlayers": 23,
       "maps": 5
     }
