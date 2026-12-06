@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T12:23:35.797Z",
+  "generatedAt": "2026-12-06T20:50:05.320Z",
   "event": {
     "name": "NACW — Narrow Arrow Country Wars",
     "season": null,
@@ -58,7 +58,7 @@
       "motw": 1,
       "releasedAt": "2026-11-29T18:00:00Z",
       "closesAt": "2026-12-06T18:00:00Z",
-      "status": "open",
+      "status": "closed",
       "locked": false,
       "lockedAt": null,
       "source": "live",
@@ -258,10 +258,10 @@
           "counted": true
         },
         {
-          "username": "goatedb14",
-          "time": 11.338,
-          "runId": 1610257,
-          "createdAt": "2026-11-29T17:56:27.558Z",
+          "username": "SYR",
+          "time": 11.325,
+          "runId": 1673868,
+          "createdAt": "2026-12-06T12:07:06.784Z",
           "arrow": "energy arrow",
           "rank": 14,
           "position": 14,
@@ -271,10 +271,10 @@
           "counted": true
         },
         {
-          "username": "Pl4yingth3lim1ts",
-          "time": 11.371,
-          "runId": 1638522,
-          "createdAt": "2026-12-02T15:31:35.355Z",
+          "username": "goatedb14",
+          "time": 11.338,
+          "runId": 1610257,
+          "createdAt": "2026-11-29T17:56:27.558Z",
           "arrow": "energy arrow",
           "rank": 15,
           "position": 15,
@@ -284,13 +284,26 @@
           "counted": true
         },
         {
+          "username": "Pl4yingth3lim1ts",
+          "time": 11.371,
+          "runId": 1638522,
+          "createdAt": "2026-12-02T15:31:35.355Z",
+          "arrow": "energy arrow",
+          "rank": 16,
+          "position": 16,
+          "tied": false,
+          "placement": 0,
+          "points": 0,
+          "counted": false
+        },
+        {
           "username": "hhh",
           "time": 11.6,
           "runId": 1632356,
           "createdAt": "2026-12-01T18:36:26.413Z",
           "arrow": "energy arrow",
-          "rank": 16,
-          "position": 16,
+          "rank": 17,
+          "position": 17,
           "tied": false,
           "placement": 0,
           "points": 0,
@@ -302,8 +315,8 @@
           "runId": 1622192,
           "createdAt": "2026-11-30T18:11:53.432Z",
           "arrow": "energy arrow",
-          "rank": 17,
-          "position": 17,
+          "rank": 18,
+          "position": 18,
           "tied": false,
           "placement": 0,
           "points": 0,
@@ -314,19 +327,6 @@
           "time": 11.833,
           "runId": 1646102,
           "createdAt": "2026-12-03T17:18:21.947Z",
-          "arrow": "energy arrow",
-          "rank": 18,
-          "position": 18,
-          "tied": false,
-          "placement": 0,
-          "points": 0,
-          "counted": false
-        },
-        {
-          "username": "SYR",
-          "time": 11.904,
-          "runId": 1613776,
-          "createdAt": "2026-11-29T19:56:55.087Z",
           "arrow": "energy arrow",
           "rank": 19,
           "position": 19,
@@ -577,6 +577,19 @@
           "arrow": "narrow arrow",
           "rank": 38,
           "position": 38,
+          "tied": false,
+          "placement": 0,
+          "points": 0,
+          "counted": false
+        },
+        {
+          "username": "march",
+          "time": 44.442,
+          "runId": 1674680,
+          "createdAt": "2026-12-06T13:39:40.388Z",
+          "arrow": "energy arrow",
+          "rank": 39,
+          "position": 39,
           "tied": false,
           "placement": 0,
           "points": 0,
@@ -3199,7 +3212,7 @@
       "closesAt": "2026-12-06T18:00:00Z",
       "releasedAt": "2026-11-29T18:00:00Z",
       "locked": false,
-      "status": "open",
+      "status": "closed",
       "pointsTotal": 120
     },
     {
@@ -3542,6 +3555,42 @@
         "rank": 8
       },
       {
+        "name": "SYR",
+        "points": 25,
+        "finishes": 4,
+        "wins": 0,
+        "bestTime": 10.971,
+        "maps": {
+          "B9992745": {
+            "points": 2,
+            "rank": 14,
+            "time": 11.325,
+            "counted": true
+          },
+          "AF8E28F4": {
+            "points": 3,
+            "rank": 13,
+            "time": 17.996,
+            "counted": true
+          },
+          "1777237182649": {
+            "points": 9,
+            "rank": 7,
+            "time": 20.804,
+            "counted": true
+          },
+          "8F9E1698": {
+            "points": 11,
+            "rank": 5,
+            "time": 10.971,
+            "counted": true
+          }
+        },
+        "country": null,
+        "countryName": "Unassigned",
+        "rank": 9
+      },
+      {
         "name": "cosmetic",
         "points": 23,
         "finishes": 4,
@@ -3570,42 +3619,6 @@
             "points": 4,
             "rank": 12,
             "time": 12.217,
-            "counted": true
-          }
-        },
-        "country": null,
-        "countryName": "Unassigned",
-        "rank": 9
-      },
-      {
-        "name": "SYR",
-        "points": 23,
-        "finishes": 4,
-        "wins": 0,
-        "bestTime": 10.971,
-        "maps": {
-          "B9992745": {
-            "points": 0,
-            "rank": 19,
-            "time": 11.904,
-            "counted": false
-          },
-          "AF8E28F4": {
-            "points": 3,
-            "rank": 13,
-            "time": 17.996,
-            "counted": true
-          },
-          "1777237182649": {
-            "points": 9,
-            "rank": 7,
-            "time": 20.804,
-            "counted": true
-          },
-          "8F9E1698": {
-            "points": 11,
-            "rank": 5,
-            "time": 10.971,
             "counted": true
           }
         },
@@ -3694,7 +3707,7 @@
         "maps": {
           "B9992745": {
             "points": 0,
-            "rank": 18,
+            "rank": 19,
             "time": 11.833,
             "counted": false
           },
@@ -3741,14 +3754,14 @@
       },
       {
         "name": "goatedb14",
-        "points": 12,
+        "points": 11,
         "finishes": 4,
         "wins": 0,
         "bestTime": 11.338,
         "maps": {
           "B9992745": {
-            "points": 2,
-            "rank": 14,
+            "points": 1,
+            "rank": 15,
             "time": 11.338,
             "counted": true
           },
@@ -3777,16 +3790,16 @@
       },
       {
         "name": "Pl4yingth3lim1ts",
-        "points": 7,
+        "points": 6,
         "finishes": 4,
         "wins": 0,
         "bestTime": 11.371,
         "maps": {
           "B9992745": {
-            "points": 1,
-            "rank": 15,
+            "points": 0,
+            "rank": 16,
             "time": 11.371,
-            "counted": true
+            "counted": false
           },
           "AF8E28F4": {
             "points": 0,
@@ -4006,7 +4019,7 @@
         "maps": {
           "B9992745": {
             "points": 0,
-            "rank": 16,
+            "rank": 17,
             "time": 11.6,
             "counted": false
           },
@@ -4030,7 +4043,7 @@
         "maps": {
           "B9992745": {
             "points": 0,
-            "rank": 17,
+            "rank": 18,
             "time": 11.708,
             "counted": false
           },
@@ -6360,6 +6373,24 @@
         "country": null,
         "countryName": "Unassigned",
         "rank": 144
+      },
+      {
+        "name": "march",
+        "points": 0,
+        "finishes": 1,
+        "wins": 0,
+        "bestTime": 44.442,
+        "maps": {
+          "B9992745": {
+            "points": 0,
+            "rank": 39,
+            "time": 44.442,
+            "counted": false
+          }
+        },
+        "country": null,
+        "countryName": "Unassigned",
+        "rank": 145
       }
     ],
     "countries": [],
@@ -6681,6 +6712,42 @@
           "rank": 8
         },
         {
+          "name": "SYR",
+          "points": 25,
+          "finishes": 4,
+          "wins": 0,
+          "bestTime": 10.971,
+          "maps": {
+            "B9992745": {
+              "points": 2,
+              "rank": 14,
+              "time": 11.325,
+              "counted": true
+            },
+            "AF8E28F4": {
+              "points": 3,
+              "rank": 13,
+              "time": 17.996,
+              "counted": true
+            },
+            "1777237182649": {
+              "points": 9,
+              "rank": 7,
+              "time": 20.804,
+              "counted": true
+            },
+            "8F9E1698": {
+              "points": 11,
+              "rank": 5,
+              "time": 10.971,
+              "counted": true
+            }
+          },
+          "country": null,
+          "countryName": "Unassigned",
+          "rank": 9
+        },
+        {
           "name": "cosmetic",
           "points": 23,
           "finishes": 4,
@@ -6709,42 +6776,6 @@
               "points": 4,
               "rank": 12,
               "time": 12.217,
-              "counted": true
-            }
-          },
-          "country": null,
-          "countryName": "Unassigned",
-          "rank": 9
-        },
-        {
-          "name": "SYR",
-          "points": 23,
-          "finishes": 4,
-          "wins": 0,
-          "bestTime": 10.971,
-          "maps": {
-            "B9992745": {
-              "points": 0,
-              "rank": 19,
-              "time": 11.904,
-              "counted": false
-            },
-            "AF8E28F4": {
-              "points": 3,
-              "rank": 13,
-              "time": 17.996,
-              "counted": true
-            },
-            "1777237182649": {
-              "points": 9,
-              "rank": 7,
-              "time": 20.804,
-              "counted": true
-            },
-            "8F9E1698": {
-              "points": 11,
-              "rank": 5,
-              "time": 10.971,
               "counted": true
             }
           },
@@ -6833,7 +6864,7 @@
           "maps": {
             "B9992745": {
               "points": 0,
-              "rank": 18,
+              "rank": 19,
               "time": 11.833,
               "counted": false
             },
@@ -6880,14 +6911,14 @@
         },
         {
           "name": "goatedb14",
-          "points": 12,
+          "points": 11,
           "finishes": 4,
           "wins": 0,
           "bestTime": 11.338,
           "maps": {
             "B9992745": {
-              "points": 2,
-              "rank": 14,
+              "points": 1,
+              "rank": 15,
               "time": 11.338,
               "counted": true
             },
@@ -6916,16 +6947,16 @@
         },
         {
           "name": "Pl4yingth3lim1ts",
-          "points": 7,
+          "points": 6,
           "finishes": 4,
           "wins": 0,
           "bestTime": 11.371,
           "maps": {
             "B9992745": {
-              "points": 1,
-              "rank": 15,
+              "points": 0,
+              "rank": 16,
               "time": 11.371,
-              "counted": true
+              "counted": false
             },
             "AF8E28F4": {
               "points": 0,
@@ -8261,7 +8292,7 @@
           "maps": {
             "B9992745": {
               "points": 0,
-              "rank": 16,
+              "rank": 17,
               "time": 11.6,
               "counted": false
             },
@@ -8527,6 +8558,24 @@
           "country": null,
           "countryName": "Unassigned",
           "rank": 45
+        },
+        {
+          "name": "march",
+          "points": 0,
+          "finishes": 1,
+          "wins": 0,
+          "bestTime": 44.442,
+          "maps": {
+            "B9992745": {
+              "points": 0,
+              "rank": 39,
+              "time": 44.442,
+              "counted": false
+            }
+          },
+          "country": null,
+          "countryName": "Unassigned",
+          "rank": 145
         },
         {
           "name": "meksompl",
@@ -9095,7 +9144,7 @@
           "maps": {
             "B9992745": {
               "points": 0,
-              "rank": 17,
+              "rank": 18,
               "time": 11.708,
               "counted": false
             },
@@ -9507,7 +9556,7 @@
     },
     "totals": {
       "awarded": 520,
-      "finishers": 234,
+      "finishers": 235,
       "scoredPlayers": 23,
       "maps": 5
     }
