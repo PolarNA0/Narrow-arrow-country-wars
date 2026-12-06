@@ -1266,17 +1266,19 @@ function renderLive() {
     .sort((a, b) => Date.parse(a.closesAt) - Date.parse(b.closesAt))[0];
 
   const target = open ? nextClose : scheduled;
-  if (!target) {
+  const when = target ? (open ? target.closesAt : target.releasedAt) : null;
+  const remaining = when ? countdown(when) : null;
+
+  if (!target || !remaining || remaining === "closed") {
     const lastWeek = state.site.weeks.at(-1);
     $("#live").innerHTML = `<span class="live-label">Week ${
       lastWeek ? esc(weekLabel(lastWeek.id)) : ""
     }</span><span class="live-value">Closed</span>`;
     return;
   }
-  const label = open ? "Closes in" : "Next map in";
-  const when = open ? target.closesAt : target.releasedAt;
-  $("#live").innerHTML = `<span class="live-label">${label}</span><span class="live-value">${esc(
-    countdown(when) ?? "—"
+
+  $("#live").innerHTML = `<span class="live-label">${open ? "Closes in" : "Next map in"}</span><span class="live-value">${esc(
+    remaining
   )}</span><span class="live-label" style="letter-spacing:.1em">${esc(target.name)}</span>`;
 }
 
