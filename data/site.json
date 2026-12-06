@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T03:08:28.621Z",
+  "generatedAt": "2026-12-06T12:23:35.797Z",
   "event": {
     "name": "NACW — Narrow Arrow Country Wars",
     "season": null,
@@ -128,10 +128,10 @@
           "counted": true
         },
         {
-          "username": "cosmetic",
-          "time": 10.171,
-          "runId": 1625216,
-          "createdAt": "2026-11-30T21:45:14.146Z",
+          "username": "polyp15",
+          "time": 10.088,
+          "runId": 1672458,
+          "createdAt": "2026-12-06T09:59:58.713Z",
           "arrow": "energy arrow",
           "rank": 4,
           "position": 4,
@@ -141,10 +141,10 @@
           "counted": true
         },
         {
-          "username": "Paul",
-          "time": 10.346,
-          "runId": 1626950,
-          "createdAt": "2026-12-01T07:03:25.981Z",
+          "username": "cosmetic",
+          "time": 10.171,
+          "runId": 1625216,
+          "createdAt": "2026-11-30T21:45:14.146Z",
           "arrow": "energy arrow",
           "rank": 5,
           "position": 5,
@@ -154,10 +154,10 @@
           "counted": true
         },
         {
-          "username": "polyp15",
-          "time": 10.354,
-          "runId": 1630684,
-          "createdAt": "2026-12-01T16:02:39.298Z",
+          "username": "Paul",
+          "time": 10.346,
+          "runId": 1626950,
+          "createdAt": "2026-12-01T07:03:25.981Z",
           "arrow": "energy arrow",
           "rank": 6,
           "position": 6,
@@ -3351,14 +3351,14 @@
       },
       {
         "name": "Paul",
-        "points": 51,
+        "points": 50,
         "finishes": 5,
         "wins": 1,
         "bestTime": 10.346,
         "maps": {
           "B9992745": {
-            "points": 11,
-            "rank": 5,
+            "points": 10,
+            "rank": 6,
             "time": 10.346,
             "counted": true
           },
@@ -3429,15 +3429,15 @@
       },
       {
         "name": "polyp15",
-        "points": 36,
+        "points": 38,
         "finishes": 4,
         "wins": 0,
-        "bestTime": 10.354,
+        "bestTime": 10.088,
         "maps": {
           "B9992745": {
-            "points": 10,
-            "rank": 6,
-            "time": 10.354,
+            "points": 12,
+            "rank": 4,
+            "time": 10.088,
             "counted": true
           },
           "AF8E28F4": {
@@ -3543,14 +3543,14 @@
       },
       {
         "name": "cosmetic",
-        "points": 24,
+        "points": 23,
         "finishes": 4,
         "wins": 0,
         "bestTime": 10.171,
         "maps": {
           "B9992745": {
-            "points": 12,
-            "rank": 4,
+            "points": 11,
+            "rank": 5,
             "time": 10.171,
             "counted": true
           },
@@ -6490,14 +6490,14 @@
         },
         {
           "name": "Paul",
-          "points": 51,
+          "points": 50,
           "finishes": 5,
           "wins": 1,
           "bestTime": 10.346,
           "maps": {
             "B9992745": {
-              "points": 11,
-              "rank": 5,
+              "points": 10,
+              "rank": 6,
               "time": 10.346,
               "counted": true
             },
@@ -6568,15 +6568,15 @@
         },
         {
           "name": "polyp15",
-          "points": 36,
+          "points": 38,
           "finishes": 4,
           "wins": 0,
-          "bestTime": 10.354,
+          "bestTime": 10.088,
           "maps": {
             "B9992745": {
-              "points": 10,
-              "rank": 6,
-              "time": 10.354,
+              "points": 12,
+              "rank": 4,
+              "time": 10.088,
               "counted": true
             },
             "AF8E28F4": {
@@ -6682,14 +6682,14 @@
         },
         {
           "name": "cosmetic",
-          "points": 24,
+          "points": 23,
           "finishes": 4,
           "wins": 0,
           "bestTime": 10.171,
           "maps": {
             "B9992745": {
-              "points": 12,
-              "rank": 4,
+              "points": 11,
+              "rank": 5,
               "time": 10.171,
               "counted": true
             },
