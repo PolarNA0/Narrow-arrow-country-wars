@@ -471,7 +471,7 @@ function podium(entries, { name, sub, points }) {
       <div class="slab ${classes[entry.rank] ?? ""}">
         <span class="ghost-rank" aria-hidden="true">${entry.rank}</span>
         <span class="slab-rank">${entry.rank === 1 ? "Leader" : `Place ${entry.rank}`}</span>
-        <span class="slab-name">${esc(name(entry))}</span>
+        <span class="slab-name">${name(entry)}</span>
         <span class="slab-sub">${sub(entry)}<span class="slab-points">${esc(points(entry))}</span></span>
       </div>`
     )
@@ -514,7 +514,7 @@ function countriesBoard(table) {
     ${podium(
       table.countries,
       {
-        name: (country) => country.name,
+        name: (country) => esc(country.name),
         sub: (country) => `<span>${country.activePlayers} scoring player${country.activePlayers === 1 ? "" : "s"}</span>`,
         points: (country) => `${country.countedPoints} pts`,
       }

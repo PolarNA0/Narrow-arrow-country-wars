@@ -1,0 +1,60 @@
+{
+  "mapId": "1779197577388",
+  "name": "frost freeze",
+  "type": "hard",
+  "week": "56",
+  "releasedAt": "2026-11-30T15:40:00Z",
+  "closesAt": "2026-12-06T22:20:00Z",
+  "lockedAt": "2026-12-06T22:17:21.839Z",
+  "windowRule": "before-close",
+  "rows": [
+    {
+      "rank": 1,
+      "username": "Paul",
+      "time": 68.963,
+      "placement": 15,
+      "tied": false,
+      "points": 10,
+      "counted": true,
+      "runId": 1655198,
+      "createdAt": "2026-12-04T17:14:34.513Z",
+      "arrow": "energy arrow"
+    },
+    {
+      "rank": 2,
+      "username": "Ch4mpY",
+      "time": 97.579,
+      "placement": 14,
+      "tied": false,
+      "points": 10,
+      "counted": true,
+      "runId": 1622196,
+      "createdAt": "2026-11-30T18:12:44.090Z",
+      "arrow": "energy arrow"
+    },
+    {
+      "rank": 3,
+      "username": "che",
+      "time": 99.371,
+      "placement": 13,
+      "tied": false,
+      "points": 10,
+      "counted": true,
+      "runId": 1621230,
+      "createdAt": "2026-11-30T16:22:46.333Z",
+      "arrow": "energy arrow"
+    },
+    {
+      "rank": 4,
+      "username": "Buhaca",
+      "time": 145.638,
+      "placement": 12,
+      "tied": false,
+      "points": 10,
+      "counted": true,
+      "runId": 1622068,
+      "createdAt": "2026-11-30T18:01:54.421Z",
+      "arrow": "energy arrow"
+    }
+  ]
+}

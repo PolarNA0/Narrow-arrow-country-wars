@@ -50,9 +50,31 @@
     "week": "56",
     "slot": "fri",
     "releasedAt": "2026-11-30T15:40:00Z",
-    "closesAt": "2026-12-07T15:40:00Z",
+    "closesAt": "2026-12-06T22:20:00Z",
     "motw": null,
     "windowRule": "release-to-close",
     "track": "hmotw"
+  },
+  {
+    "id": "89BB4C8C",
+    "name": "Apple Pie",
+    "type": "standard",
+    "week": "62",
+    "slot": "tue",
+    "releasedAt": "2026-12-01T18:00:00Z",
+    "closesAt": "2026-12-06T18:00:00Z",
+    "motw": 2,
+    "track": "motw"
+  },
+  {
+    "id": "81018BA9",
+    "name": "Speedy Segrutac",
+    "type": "standard",
+    "week": "62",
+    "slot": "fri",
+    "releasedAt": "2026-12-04T18:00:00Z",
+    "closesAt": "2026-12-06T18:00:00Z",
+    "motw": 3,
+    "track": "motw"
   }
 ]
