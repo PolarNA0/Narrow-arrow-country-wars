@@ -92,6 +92,31 @@ Three things feed it: `map.motw` for the `MOTW n` label (hard maps print `HMOTW`
 
 A player with no link prints their in-game name instead of a mention, and a player with no country prints `[]`, so a post can go out before either list is finished.
 
+## Record alerts
+
+`npm run notify` posts to Discord whenever a map's fastest time is beaten. The refresh workflow runs it every 10 minutes, so a record lands in the channel within ten minutes of being set.
+
+It keeps `data/notify-state.json` — every player's best time per map — and compares each run against it:
+
+```
+**New record on Esh we miss you** — Sparkymatt set **9.504** — old best 9.521 by SK
+```
+
+Setup is one secret. Create a webhook in the target channel (Channel settings → Integrations → Webhooks → New Webhook → Copy URL), then add it to the repo:
+
+- Settings → Secrets and variables → Actions → New repository secret
+- Name: `DISCORD_WEBHOOK_URL`, value: the webhook URL
+
+Without the secret the step still runs, prints what it *would* have sent, and posts nothing. Messages never ping: `allowed_mentions` is set to `{"parse": []}`. More than four records in one cycle get rolled into a single digest message instead of a burst.
+
+Local dry run:
+
+```bash
+npm run notify -- --dry
+```
+
+The first run only seeds the state file, so turning this on never spams the channel with every record that already exists.
+
 ## Admin panel
 
 `#/admin`, PIN-gated. Assign players to countries one at a time, or paste a block:

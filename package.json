@@ -8,7 +8,8 @@
     "data": "node scripts/fetch-data.mjs",
     "lock": "node scripts/lock.mjs",
     "test": "node scripts/test-scoring.mjs",
-    "serve": "node scripts/serve.mjs"
+    "serve": "node scripts/serve.mjs",
+    "notify": "node scripts/notify.mjs"
   },
   "engines": {
     "node": ">=18"
