@@ -121,5 +121,28 @@
     "motw": null,
     "windowRule": "release-to-close",
     "track": "hmotw"
+  },
+  {
+    "id": "050C38CB",
+    "name": "Esh we miss you",
+    "type": "standard",
+    "week": "64",
+    "slot": "sun",
+    "releasedAt": "2026-12-13T18:00:00Z",
+    "closesAt": "2026-12-20T18:00:00Z",
+    "motw": 1,
+    "track": "motw"
+  },
+  {
+    "id": "097C2AC5",
+    "name": "3 33",
+    "type": "hard",
+    "week": "58",
+    "slot": "mon",
+    "releasedAt": "2026-12-14T15:40:00Z",
+    "closesAt": "2026-12-21T15:40:00Z",
+    "motw": null,
+    "windowRule": "release-to-close",
+    "track": "hmotw"
   }
 ]
