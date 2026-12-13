@@ -46,7 +46,7 @@ function summarise(map, result, fetched, event, now) {
     motw: map.motw ?? null,
     releasedAt: map.releasedAt,
     closesAt: map.closesAt,
-    status: statusOf(map, now),
+    status: result.locked ? "closed" : statusOf(map, now),
     locked: result.locked,
     lockedAt: result.lockedAt,
     source: result.source,

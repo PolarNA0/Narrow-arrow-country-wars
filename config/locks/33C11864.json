@@ -1,0 +1,84 @@
+{
+  "mapId": "33C11864",
+  "name": "Despair Square",
+  "type": "hard",
+  "week": "57",
+  "releasedAt": "2026-12-07T15:40:00Z",
+  "closesAt": "2026-12-14T15:40:00Z",
+  "lockedAt": "2026-12-13T17:56:50.356Z",
+  "windowRule": "before-close",
+  "rows": [
+    {
+      "rank": 1,
+      "username": "Paul",
+      "time": 100.954,
+      "placement": 15,
+      "tied": false,
+      "points": 10,
+      "counted": true,
+      "runId": 1714324,
+      "createdAt": "2026-12-12T15:54:02.408Z",
+      "arrow": "energy arrow"
+    },
+    {
+      "rank": 2,
+      "username": "Kiwi",
+      "time": 144.004,
+      "placement": 14,
+      "tied": false,
+      "points": 10,
+      "counted": true,
+      "runId": 1684939,
+      "createdAt": "2026-12-07T15:46:10.491Z",
+      "arrow": "energy arrow"
+    },
+    {
+      "rank": 3,
+      "username": "Ch4mpY",
+      "time": 174.746,
+      "placement": 13,
+      "tied": false,
+      "points": 10,
+      "counted": true,
+      "runId": 1689241,
+      "createdAt": "2026-12-08T13:34:22.689Z",
+      "arrow": "energy arrow"
+    },
+    {
+      "rank": 4,
+      "username": "The_Goat",
+      "time": 194.033,
+      "placement": 12,
+      "tied": false,
+      "points": 10,
+      "counted": true,
+      "runId": 1690324,
+      "createdAt": "2026-12-08T17:53:49.515Z",
+      "arrow": "energy arrow"
+    },
+    {
+      "rank": 5,
+      "username": "SK",
+      "time": 263.796,
+      "placement": 11,
+      "tied": false,
+      "points": 10,
+      "counted": true,
+      "runId": 1693866,
+      "createdAt": "2026-12-09T06:18:19.333Z",
+      "arrow": "energy arrow"
+    },
+    {
+      "rank": 6,
+      "username": "pepperonijail77",
+      "time": 300.796,
+      "placement": 10,
+      "tied": false,
+      "points": 10,
+      "counted": true,
+      "runId": 1687299,
+      "createdAt": "2026-12-07T23:34:55.930Z",
+      "arrow": "energy arrow"
+    }
+  ]
+}

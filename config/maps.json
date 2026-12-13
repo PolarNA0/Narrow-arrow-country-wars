@@ -76,5 +76,50 @@
     "closesAt": "2026-12-06T18:00:00Z",
     "motw": 3,
     "track": "motw"
+  },
+  {
+    "id": "8BF8CC42",
+    "name": "Mapofdaweektres",
+    "type": "standard",
+    "week": "63",
+    "slot": "sun",
+    "releasedAt": "2026-12-06T18:00:00Z",
+    "closesAt": "2026-12-13T18:00:00Z",
+    "motw": 1,
+    "track": "motw"
+  },
+  {
+    "id": "BA2B714C",
+    "name": "Open fire",
+    "type": "standard",
+    "week": "63",
+    "slot": "tue",
+    "releasedAt": "2026-12-08T18:00:00Z",
+    "closesAt": "2026-12-13T18:00:00Z",
+    "motw": 2,
+    "track": "motw"
+  },
+  {
+    "id": "A7E6FAD1",
+    "name": "Reptilicus",
+    "type": "standard",
+    "week": "63",
+    "slot": "fri",
+    "releasedAt": "2026-12-11T18:00:00Z",
+    "closesAt": "2026-12-13T18:00:00Z",
+    "motw": 3,
+    "track": "motw"
+  },
+  {
+    "id": "33C11864",
+    "name": "Despair Square",
+    "type": "hard",
+    "week": "57",
+    "slot": "mon",
+    "releasedAt": "2026-12-07T15:40:00Z",
+    "closesAt": "2026-12-14T15:40:00Z",
+    "motw": null,
+    "windowRule": "release-to-close",
+    "track": "hmotw"
   }
 ]
