@@ -1995,8 +1995,18 @@
     "050C38CB": {
       "name": "Esh we miss you",
       "status": "open",
-      "leader": "Sparkymatt",
+      "leader": "che",
       "best": {
+        "che": {
+          "time": 9.338,
+          "runId": 1724286,
+          "createdAt": "2026-12-13T18:55:56.631Z"
+        },
+        "LoneWorf": {
+          "time": 9.454,
+          "runId": 1726545,
+          "createdAt": "2026-12-14T04:37:11.116Z"
+        },
         "Sparkymatt": {
           "time": 9.504,
           "runId": 1722206,
@@ -2007,15 +2017,20 @@
           "runId": 1717720,
           "createdAt": "2026-12-13T06:33:03.765Z"
         },
-        "LoneWorf": {
-          "time": 10.1,
-          "runId": 1723087,
-          "createdAt": "2026-12-13T18:01:00.043Z"
-        },
         "polyp15": {
-          "time": 10.671,
-          "runId": 1723090,
-          "createdAt": "2026-12-13T18:01:16.357Z"
+          "time": 9.729,
+          "runId": 1724162,
+          "createdAt": "2026-12-13T18:52:35.759Z"
+        },
+        "The_Goat": {
+          "time": 10,
+          "runId": 1723169,
+          "createdAt": "2026-12-13T18:06:54.289Z"
+        },
+        "pepperonijail77": {
+          "time": 10.325,
+          "runId": 1726095,
+          "createdAt": "2026-12-13T23:34:22.227Z"
         },
         "hhh": {
           "time": 11.763,
@@ -2027,20 +2042,20 @@
           "runId": 1722956,
           "createdAt": "2026-12-13T17:49:16.034Z"
         },
-        "The_Goat": {
-          "time": 13.688,
-          "runId": 1723124,
-          "createdAt": "2026-12-13T18:05:02.737Z"
-        },
-        "che": {
-          "time": 14.504,
-          "runId": 1718886,
-          "createdAt": "2026-12-13T11:38:52.161Z"
-        },
         "Natedeboss16": {
           "time": 16.333,
           "runId": 1719693,
           "createdAt": "2026-12-13T14:04:00.092Z"
+        },
+        "Gurtram": {
+          "time": 18.55,
+          "runId": 1724501,
+          "createdAt": "2026-12-13T19:13:24.795Z"
+        },
+        "xcc3": {
+          "time": 21.483,
+          "runId": 1726418,
+          "createdAt": "2026-12-14T03:14:39.647Z"
         },
         "ales": {
           "time": 32.4,
