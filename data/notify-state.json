@@ -2027,20 +2027,35 @@
           "runId": 1723169,
           "createdAt": "2026-12-13T18:06:54.289Z"
         },
+        "Polar": {
+          "time": 10.029,
+          "runId": 1727415,
+          "createdAt": "2026-12-14T10:43:21.233Z"
+        },
         "pepperonijail77": {
           "time": 10.325,
           "runId": 1726095,
           "createdAt": "2026-12-13T23:34:22.227Z"
         },
-        "hhh": {
+        "Zepsil0n": {
           "time": 11.763,
           "runId": 1717809,
           "createdAt": "2026-12-13T07:35:48.524Z"
+        },
+        "Ch4mpY": {
+          "time": 13.471,
+          "runId": 1728780,
+          "createdAt": "2026-12-14T14:54:46.176Z"
         },
         "RealAlphaRizz": {
           "time": 13.654,
           "runId": 1722956,
           "createdAt": "2026-12-13T17:49:16.034Z"
+        },
+        "cosmetic": {
+          "time": 14.538,
+          "runId": 1731375,
+          "createdAt": "2026-12-14T21:52:18.426Z"
         },
         "Natedeboss16": {
           "time": 16.333,
@@ -2051,6 +2066,11 @@
           "time": 18.55,
           "runId": 1724501,
           "createdAt": "2026-12-13T19:13:24.795Z"
+        },
+        "Thnkz": {
+          "time": 20.421,
+          "runId": 1727983,
+          "createdAt": "2026-12-14T12:36:29.584Z"
         },
         "xcc3": {
           "time": 21.483,
@@ -2066,7 +2086,7 @@
     },
     "097C2AC5": {
       "name": "3 33",
-      "status": "scheduled",
+      "status": "open",
       "leader": null,
       "best": {}
     }
