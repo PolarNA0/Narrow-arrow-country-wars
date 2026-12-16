@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T04:07:09.103Z",
+  "generatedAt": "2026-12-16T00:16:37.702Z",
   "event": {
     "name": "NACW — Narrow Arrow Country Wars",
     "season": null,
@@ -63,7 +63,7 @@
       "lockedAt": "2026-12-06T22:16:58.746Z",
       "source": "lock",
       "creator": "Polar",
-      "finishers": 44,
+      "finishers": 45,
       "worldRecord": {
         "runId": 1622925,
         "completion_time": 9.879,
@@ -1073,7 +1073,7 @@
       "lockedAt": "2026-11-30T16:25:12.980Z",
       "source": "lock",
       "creator": "Bluetooth107",
-      "finishers": 108,
+      "finishers": 109,
       "worldRecord": {
         "runId": 1554709,
         "completion_time": 20.296,
@@ -2334,7 +2334,7 @@
       "lockedAt": "2026-11-30T16:25:13.102Z",
       "source": "lock",
       "creator": "Gurtram",
-      "finishers": 59,
+      "finishers": 62,
       "worldRecord": {
         "runId": 1540559,
         "completion_time": 10.454,
@@ -4050,7 +4050,7 @@
       "lockedAt": "2026-12-13T17:56:49.455Z",
       "source": "lock",
       "creator": "Polar",
-      "finishers": 21,
+      "finishers": 22,
       "worldRecord": {
         "runId": 1714241,
         "completion_time": 9.608,
