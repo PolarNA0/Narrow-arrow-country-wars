@@ -94,12 +94,21 @@ A player with no link prints their in-game name instead of a mention, and a play
 
 ## Record alerts
 
-`npm run notify` posts to Discord whenever a map's fastest time is beaten. The refresh workflow runs it every 10 minutes, so a record lands in the channel within ten minutes of being set.
+`npm run notify` posts to Discord as runs land. The refresh workflow runs it every 10 minutes, so a time appears in the channel within ten minutes of being set.
 
-It keeps `data/notify-state.json` — every player's best time per map — and compares each run against it:
+Two message shapes, both prefixed with the arrow's emoji:
 
 ```
-**New record on Esh we miss you** — Sparkymatt set **9.504** — old best 9.521 by SK
+⚡ che beat the World Record on Esh we miss you with 9.338 [WR -0.062]
+🏹 Gurtram took position 15 on Esh we miss you with 18.550 [WR +9.212]
+```
+
+The bracket is the gap to the world record: negative when the record itself falls, positive when a player slots in behind it. It tracks `data/notify-state.json` — every player's best time and position per map — so a run only announces once, and a slower repeat stays quiet. Positions below 15 are ignored, since they score nothing.
+
+Arrow emoji live in `config/event.json` and can be swapped for custom ones:
+
+```json
+"discord": { "arrows": { "narrow arrow": "🏹", "energy arrow": "⚡", "speedy arrow": "💨" } }
 ```
 
 Setup is one secret. Create a webhook in the target channel (Channel settings → Integrations → Webhooks → New Webhook → Copy URL), then add it to the repo:
@@ -107,7 +116,7 @@ Setup is one secret. Create a webhook in the target channel (Channel settings �
 - Settings → Secrets and variables → Actions → New repository secret
 - Name: `DISCORD_WEBHOOK_URL`, value: the webhook URL
 
-Without the secret the step still runs, prints what it *would* have sent, and posts nothing. Messages never ping: `allowed_mentions` is set to `{"parse": []}`. More than four records in one cycle get rolled into a single digest message instead of a burst.
+Without the secret the step still runs, prints what it *would* have sent, and posts nothing. Messages never ping (`allowed_mentions` is `{"parse": []}`). More than eight runs in one cycle get rolled into a single message instead of a burst.
 
 Local dry run:
 
@@ -115,7 +124,7 @@ Local dry run:
 npm run notify -- --dry
 ```
 
-The first run only seeds the state file, so turning this on never spams the channel with every record that already exists.
+The first run only seeds the state file, so turning this on never replays every record that already exists.
 
 ## Admin panel
 

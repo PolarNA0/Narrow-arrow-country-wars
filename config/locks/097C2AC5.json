@@ -1,0 +1,60 @@
+{
+  "mapId": "097C2AC5",
+  "name": "3 33",
+  "type": "hard",
+  "week": "58",
+  "releasedAt": "2026-12-14T15:40:00Z",
+  "closesAt": "2026-12-20T18:00:00Z",
+  "lockedAt": "2026-12-20T19:19:53.287Z",
+  "windowRule": "before-close",
+  "rows": [
+    {
+      "rank": 1,
+      "username": "Paul",
+      "time": 72.421,
+      "placement": 15,
+      "tied": false,
+      "points": 10,
+      "counted": true,
+      "runId": 1729069,
+      "createdAt": "2026-12-14T15:26:39.947Z",
+      "arrow": "energy arrow"
+    },
+    {
+      "rank": 2,
+      "username": "che",
+      "time": 152.267,
+      "placement": 14,
+      "tied": false,
+      "points": 10,
+      "counted": true,
+      "runId": 1728040,
+      "createdAt": "2026-12-14T12:53:28.315Z",
+      "arrow": "energy arrow"
+    },
+    {
+      "rank": 3,
+      "username": "Ripted",
+      "time": 160.713,
+      "placement": 13,
+      "tied": false,
+      "points": 10,
+      "counted": true,
+      "runId": 1086087,
+      "createdAt": "2026-10-22T18:23:02.197Z",
+      "arrow": "energy arrow"
+    },
+    {
+      "rank": 4,
+      "username": "pepperonijail77",
+      "time": 166.733,
+      "placement": 12,
+      "tied": false,
+      "points": 10,
+      "counted": true,
+      "runId": 1725976,
+      "createdAt": "2026-12-13T23:20:07.368Z",
+      "arrow": "energy arrow"
+    }
+  ]
+}

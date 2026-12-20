@@ -140,9 +140,31 @@
     "week": "58",
     "slot": "mon",
     "releasedAt": "2026-12-14T15:40:00Z",
-    "closesAt": "2026-12-21T15:40:00Z",
+    "closesAt": "2026-12-20T18:00:00Z",
     "motw": null,
-    "windowRule": "release-to-close",
+    "windowRule": "before-close",
     "track": "hmotw"
+  },
+  {
+    "id": "E18015A4",
+    "name": "Celer Cavil",
+    "type": "standard",
+    "week": "64",
+    "slot": "tue",
+    "releasedAt": "2026-12-15T18:00:00Z",
+    "closesAt": "2026-12-20T18:00:00Z",
+    "motw": 2,
+    "track": "motw"
+  },
+  {
+    "id": "3B4AAD38",
+    "name": "Drifts and Dreams",
+    "type": "standard",
+    "week": "64",
+    "slot": "fri",
+    "releasedAt": "2026-12-18T18:00:00Z",
+    "closesAt": "2026-12-20T18:00:00Z",
+    "motw": 3,
+    "track": "motw"
   }
 ]

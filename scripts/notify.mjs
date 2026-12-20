@@ -3,12 +3,26 @@ import { readJson, writeJson } from "./lib/io.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const SITE = path.join(ROOT, "data", "site.json");
+const EVENT = path.join(ROOT, "config", "event.json");
 const STATE = path.join(ROOT, "data", "notify-state.json");
 const WEBHOOK = process.env.DISCORD_WEBHOOK_URL ?? "";
 const dry = process.argv.includes("--dry") || !WEBHOOK;
-const maxMessages = Number(process.env.NOTIFY_MAX_MESSAGES ?? 4);
+const maxMessages = Number(process.env.NOTIFY_MAX_MESSAGES ?? 8);
+const maxPosition = Number(process.env.NOTIFY_MAX_POSITION ?? 15);
 
-const fmtTime = (value) => (typeof value === "number" ? value.toFixed(3) : String(value));
+const DEFAULT_ARROWS = {
+  "narrow arrow": "🏹",
+  "energy arrow": "⚡",
+  "speedy arrow": "💨",
+};
+
+const time = (value) => value.toFixed(3);
+const signed = (value) => `${value > 0 ? "+" : ""}${value.toFixed(3)}`;
+
+function arrowEmoji(arrow, event) {
+  const key = String(arrow ?? "").toLowerCase().replace(/\s+/g, " ").trim();
+  return event?.discord?.arrows?.[key] ?? DEFAULT_ARROWS[key] ?? "🏹";
+}
 
 async function post(payload) {
   const response = await fetch(WEBHOOK, {
@@ -24,20 +38,14 @@ async function post(payload) {
   if (!response.ok) throw new Error(`discord ${response.status}: ${await response.text()}`);
 }
 
-function recordMessage(event) {
-  const delta = event.previous ? ` — old best ${fmtTime(event.previous.time)} by ${event.previous.username}` : "";
-  return {
-    content: `**New record on ${event.map}** — ${event.player} set **${fmtTime(event.time)}**${delta}`,
-  };
-}
-
-function digestMessage(events) {
-  const lines = events.map(
-    (event) => `· ${event.map}: ${event.player} ${fmtTime(event.time)}${
-      event.previous ? ` (was ${fmtTime(event.previous.time)} by ${event.previous.username})` : ""
-    }`
-  );
-  return { content: `**${events.length} records this cycle**\n${lines.join("\n")}` };
+function render(event) {
+  const emoji = arrowEmoji(event.arrow, event.config);
+  if (event.kind === "record") {
+    const delta = event.previous === null ? "" : ` [WR ${signed(event.time - event.previous)}]`;
+    return `${emoji} ${event.player} beat the World Record on ${event.map} with ${time(event.time)}${delta}`;
+  }
+  const delta = event.worldRecord === null ? "" : ` [WR ${signed(event.time - event.worldRecord)}]`;
+  return `${emoji} ${event.player} took position ${event.position} on ${event.map} with ${time(event.time)}${delta}`;
 }
 
 async function main() {
@@ -46,55 +54,56 @@ async function main() {
     console.log("no site.json yet — nothing to notify");
     return;
   }
-
+  const config = await readJson(EVENT, {});
   const previous = await readJson(STATE, null);
-  const state = { maps: {} };
+  const firstRun = !previous || previous.version !== 2;
+
+  const state = { version: 2, maps: {} };
   const events = [];
 
   for (const map of site.maps) {
     const rows = (map.rows ?? []).filter((row) => typeof row.time === "number");
-    const best = {};
+    if (rows.length === 0) continue;
+
+    const leader = rows[0];
+    const before = previous?.maps?.[map.id];
+    const players = {};
+
     for (const row of rows) {
-      if (!best[row.username] || row.time < best[row.username].time) {
-        best[row.username] = { time: row.time, runId: row.runId, createdAt: row.createdAt };
-      }
+      players[row.username] = { time: row.time, runId: row.runId, position: row.rank };
+      if (firstRun || !before) continue;
+      if (row.rank > maxPosition) continue;
+
+      const old = before.players?.[row.username];
+      if (old && row.time >= old.time) continue;
+
+      const oldRecord = before.worldRecord;
+      const beatRecord = row.rank === 1 && oldRecord !== undefined && (!oldRecord || row.time < oldRecord.time);
+
+      events.push({
+        kind: beatRecord ? "record" : "position",
+        map: map.name,
+        player: row.username,
+        time: row.time,
+        position: row.rank,
+        arrow: row.arrow,
+        previous: beatRecord ? oldRecord?.time ?? null : null,
+        worldRecord: leader.time,
+        config,
+      });
     }
-    const leader = rows[0] ?? null;
-    state.maps[map.id] = { name: map.name, status: map.status, leader: leader?.username ?? null, best };
 
-    if (!previous) continue;
-    if (map.status !== "open" && map.status !== "closed") continue;
-
-    const before = previous.maps?.[map.id];
-    if (!before) continue;
-
-    if (leader) {
-      const oldLeader = before.leader ? before.best?.[before.leader] : null;
-      const improved = !oldLeader || leader.time < oldLeader.time;
-      const changed = before.leader !== leader.username;
-      if (improved && changed) {
-        events.push({
-          type: "record",
-          map: map.name,
-          player: leader.username,
-          time: leader.time,
-          previous: oldLeader ? { time: oldLeader.time, username: before.leader } : null,
-        });
-      } else if (improved && !changed && leader.runId !== oldLeader?.runId) {
-        events.push({
-          type: "record",
-          map: map.name,
-          player: leader.username,
-          time: leader.time,
-          previous: null,
-        });
-      }
-    }
+    state.maps[map.id] = {
+      name: map.name,
+      status: map.status,
+      worldRecord: { time: leader.time, username: leader.username, runId: leader.runId },
+      players,
+    };
   }
 
   await writeJson(STATE, state);
 
-  if (previous === null) {
+  if (firstRun) {
     console.log("seeded notify state — no messages sent on the first run");
     return;
   }
@@ -103,7 +112,12 @@ async function main() {
     return;
   }
 
-  const batch = events.length > maxMessages ? [digestMessage(events)] : events.map(recordMessage);
+  const messages = events.map(render);
+  const batch =
+    messages.length > maxMessages
+      ? [{ content: messages.join("\n") }]
+      : messages.map((content) => ({ content }));
+
   for (const message of batch) {
     if (dry) {
       console.log(`[dry run] ${message.content}`);
