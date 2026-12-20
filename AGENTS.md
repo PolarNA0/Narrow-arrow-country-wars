@@ -46,3 +46,10 @@ npm run serve                     # preview, PORT=12000
 ## Style
 
 Editorial/telemetry look: Fraunces display serif, Archivo body, JetBrains Mono numerals, ink background, lime signal colour, hairline rules, ghost numerals. Keep new views to the same primitives (`page-head`, `stats`, `board`, `panel`, `pill`).
+
+## Reply format
+
+Always include the site links in replies to the owner:
+
+- Site: https://polarna0.github.io/Narrow-arrow-country-wars/
+- Admin: https://polarna0.github.io/Narrow-arrow-country-wars/#/admin (PIN 6741)
