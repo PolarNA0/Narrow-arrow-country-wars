@@ -3,9 +3,9 @@
   "maxPerCycle": 8,
   "maxPosition": 100,
   "arrows": {
-    "narrow arrow": "\ud83c\udff9",
-    "energy arrow": "\u26a1",
-    "speedy arrow": "\ud83d\udca8"
+    "narrow arrow": "<:narrow:1461468006428311654>",
+    "energy arrow": "<:energy:1461467893895004200>",
+    "speedy arrow": "<:speedy:1461467948634865809>"
   },
   "templates": {
     "motw": {

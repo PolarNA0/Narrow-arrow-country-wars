@@ -26,14 +26,18 @@ const FALLBACK = {
   },
 };
 
-const DEFAULT_ARROWS = { "narrow arrow": "🏹", "energy arrow": "⚡", "speedy arrow": "💨" };
+const DEFAULT_ARROWS = {
+  "narrow arrow": "<:narrow:1461468006428311654>",
+  "energy arrow": "<:energy:1461467893895004200>",
+  "speedy arrow": "<:speedy:1461467948634865809>",
+};
 
 const fixed = (value) => value.toFixed(3);
 const signed = (value) => `${value > 0 ? "+" : ""}${value.toFixed(3)}`;
 
 function arrowEmoji(arrow, arrows) {
   const key = String(arrow ?? "").toLowerCase().replace(/\s+/g, " ").trim();
-  return arrows[key] ?? "🏹";
+  return arrows[key] ?? "<:narrow:1461468006428311654>";
 }
 
 function fill(template, values) {
@@ -116,7 +120,6 @@ async function main() {
         arrow: row.arrow,
         points: row.points,
         previous: beatRecord ? oldRecord?.time ?? null : null,
-        arrows,
         worldRecord: leader.time,
       });
     }
@@ -143,7 +146,7 @@ async function main() {
   const messages = events.map((event_) => {
     const template = pickTemplate(templates[event_.type], event_.kind, event_.position);
     return fill(template, {
-      arrow: arrowEmoji(event_.arrow, event),
+      arrow: arrowEmoji(event_.arrow, arrows),
       player: event_.player,
       map: event_.map,
       week: event_.week,

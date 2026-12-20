@@ -124,13 +124,17 @@ Every message is a template in `config/notify.json`. Standard maps and hard maps
 
 `record` fires when the world record falls, `1`, `2` and `3` cover the podium, and `rest` covers every other position up to `maxPosition`. Placeholders: `{arrow}` `{player}` `{map}` `{position}` `{time}` `{wr}` `{delta}` `{gap}` `{points}` `{week}`. `{delta}` is signed — negative when the record falls, positive for a player slotting in behind it. `{gap}` is the unsigned gap to the record.
 
-Arrow emoji are set once in `config/event.json`:
+Arrow emoji are set in `config/notify.json` (and mirrored in `config/event.json`):
 
 ```json
-"discord": { "arrows": { "narrow arrow": "🏹", "energy arrow": "⚡", "speedy arrow": "💨" } }
+"arrows": {
+  "narrow arrow": "<:narrow:1461468006428311654>",
+  "energy arrow": "<:energy:1461467893895004200>",
+  "speedy arrow": "<:speedy:1461467948634865809>"
+}
 ```
 
-Custom server emoji work too — put `<:name:id>` in the arrow map and it renders as the server's own emoji.
+Each message uses the arrow that player actually ran, taken from the run itself. Both files are editable in `/admin` too.
 
 ### Webhook
 

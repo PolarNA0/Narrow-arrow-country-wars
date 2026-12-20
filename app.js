@@ -117,7 +117,11 @@ const NOTIFY_DEFAULTS = {
   webhook: "",
   maxPerCycle: 8,
   maxPosition: 100,
-  arrows: { "narrow arrow": "🏹", "energy arrow": "⚡", "speedy arrow": "💨" },
+  arrows: {
+    "narrow arrow": "<:narrow:1461468006428311654>",
+    "energy arrow": "<:energy:1461467893895004200>",
+    "speedy arrow": "<:speedy:1461467948634865809>",
+  },
   templates: {
     motw: {
       record: "{arrow} {player} beat the World Record on {map} with {time} [WR {delta}]",
