@@ -2,7 +2,9 @@ name: Refresh scores
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    # GitHub throttles short schedules on quiet repos, so each run polls for
+    # about five and a half hours instead of relying on frequent triggers.
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -15,6 +17,12 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      POLL_SECONDS: 420
+      DISCORD_WEBHOOK_URL_MOTW: ${{ secrets.DISCORD_WEBHOOK_URL_MOTW }}
+      DISCORD_WEBHOOK_URL_HMOTW: ${{ secrets.DISCORD_WEBHOOK_URL_HMOTW }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
     steps:
       - uses: actions/checkout@v4
 
@@ -22,27 +30,23 @@ jobs:
         with:
           node-version: 20
 
-      - name: Fetch boards and rescore
-        run: npm run data
-
       - name: Test the scorer
         run: npm test
 
-      - name: Notify Discord of new records
-        run: npm run notify
-        env:
-          DISCORD_WEBHOOK_URL_MOTW: ${{ secrets.DISCORD_WEBHOOK_URL_MOTW }}
-          DISCORD_WEBHOOK_URL_HMOTW: ${{ secrets.DISCORD_WEBHOOK_URL_HMOTW }}
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-
-      - name: Commit changed scores
+      - name: Poll the boards
         run: |
-          if [ -z "$(git status --porcelain data)" ]; then
-            echo "no score changes"
-            exit 0
-          fi
           git config user.name "nacw-bot"
           git config user.email "nacw-bot@users.noreply.github.com"
-          git add data
-          git commit -m "Refresh scores $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push
+          for round in $(seq 1 46); do
+            echo "::group::round $round $(date -u +%Y-%m-%dT%H:%MZ)"
+            npm run data || echo "fetch failed"
+            npm run notify || echo "notify failed"
+            if [ -n "$(git status --porcelain data)" ]; then
+              git add data
+              git commit -m "Refresh scores $(date -u +%Y-%m-%dT%H:%MZ)" || true
+              git pull --rebase -q origin main || true
+              git push -q || echo "push failed"
+            fi
+            echo "::endgroup::"
+            sleep "$POLL_SECONDS"
+          done

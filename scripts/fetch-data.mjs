@@ -8,6 +8,7 @@ import {
   loadEvent,
   loadLocks,
   loadMaps,
+  readJson,
   statusOf,
   writeJson,
 } from "./lib/io.mjs";
@@ -141,7 +142,16 @@ async function main() {
     standings,
   };
 
-  await writeJson(path.join(DATA_DIR, "site.json"), site);
+  const target = path.join(DATA_DIR, "site.json");
+  const previous = await readJson(target, null);
+  const strip = (value) => JSON.stringify({ ...value, generatedAt: null });
+  if (previous && strip(previous) === strip(site)) {
+    console.log(`\n${summaries.length} maps · ${standings.totals.awarded} points awarded · ${standings.players.length} players · ${standings.countries.length} countries`);
+    console.log("no score changes");
+    return;
+  }
+
+  await writeJson(target, site);
 
   console.log(
     `\n${summaries.length} maps · ${standings.totals.awarded} points awarded · ${standings.players.length} players · ${standings.countries.length} countries`

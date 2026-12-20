@@ -136,13 +136,13 @@ async function main() {
     };
   }
 
-  await writeJson(STATE, state);
-
   if (firstRun) {
+    await writeJson(STATE, state);
     console.log("seeded notify state — no messages sent on the first run");
     return;
   }
   if (events.length === 0) {
+    await writeJson(STATE, state);
     console.log("no new runs");
     return;
   }
@@ -178,6 +178,8 @@ async function main() {
     console.log(`::warning::No webhook set for ${missing.join(" and ")} — those messages were not posted.`);
   }
 
+  let failed = false;
+
   for (const type of ["motw", "hmotw"]) {
     const contents = grouped[type];
     if (contents.length === 0) continue;
@@ -192,10 +194,23 @@ async function main() {
         console.log(`[dry run${hook ? "" : ` · no ${type} webhook`}] ${message.content.split("\n")[0]}`);
         continue;
       }
-      await post(hook, message);
-      console.log(`posted ${type}: ${message.content.split("\n")[0]}`);
+      try {
+        await post(hook, message);
+        console.log(`posted ${type}: ${message.content.split("\n")[0]}`);
+      } catch (error) {
+        failed = true;
+        console.error(`failed ${type}: ${error.message}`);
+      }
     }
   }
+
+  if (failed) {
+    console.error("state not advanced — the next cycle retries these runs");
+    process.exitCode = 1;
+    return;
+  }
+
+  await writeJson(STATE, state);
 }
 
 main().catch((error) => {
