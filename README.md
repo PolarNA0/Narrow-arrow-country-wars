@@ -138,9 +138,14 @@ Each message uses the arrow that player actually ran, taken from the run itself.
 
 ### Webhook
 
-Set `DISCORD_WEBHOOK_URL` as a repository secret (Settings → Secrets and variables → Actions → New repository secret). Create the webhook in the target channel first: Channel settings → Integrations → Webhooks → New Webhook → Copy URL.
+Two webhooks, one per track. Standard maps post to the MOTW webhook, hard maps to the HMOTW webhook, so the two can live in different channels:
 
-`config/notify.json` also has a `webhook` field, and the environment variable wins when both are set. Keep it empty and use the secret: this repo is public, so a webhook URL committed here is a URL anyone can post to.
+- `DISCORD_WEBHOOK_URL_MOTW`
+- `DISCORD_WEBHOOK_URL_HMOTW`
+
+Add them under Settings → Secrets and variables → Actions → New repository secret. Create each webhook in its target channel first: Channel settings → Integrations → Webhooks → New Webhook → Copy URL. A plain `DISCORD_WEBHOOK_URL` still works as a fallback for both.
+
+`config/notify.json` also carries `webhooks.motw` and `webhooks.hmotw`, and the secrets win when both are set. Keep them empty and use the secrets: this repo is public, so a webhook URL committed here is a URL anyone can post to.
 
 Without either, the step still runs, prints what it *would* have sent, and posts nothing. Messages never ping (`allowed_mentions` is `{"parse": []}`). More than `maxPerCycle` runs in one cycle get rolled into a single message.
 

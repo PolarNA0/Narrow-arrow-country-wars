@@ -1291,7 +1291,7 @@ select option { background: var(--deep); color: var(--text); }
 
 .notify-row {
   display: grid;
-  grid-template-columns: minmax(0, 2.4fr) minmax(0, 0.8fr) minmax(0, 0.8fr);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 12px;
   align-items: start;
 }

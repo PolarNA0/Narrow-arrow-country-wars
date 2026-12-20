@@ -1,5 +1,8 @@
 {
-  "webhook": "",
+  "webhooks": {
+    "motw": "",
+    "hmotw": ""
+  },
   "maxPerCycle": 8,
   "maxPosition": 100,
   "arrows": {

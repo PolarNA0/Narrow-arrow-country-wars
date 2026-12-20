@@ -77,12 +77,16 @@ async function main() {
 
   const event = await readJson(EVENT, {});
   const settings = await readJson(NOTIFY, {});
-  const webhook = process.env.DISCORD_WEBHOOK_URL || settings.webhook || "";
+  const fallback = process.env.DISCORD_WEBHOOK_URL || settings.webhook || "";
+  const webhooks = {
+    motw: process.env.DISCORD_WEBHOOK_URL_MOTW || settings.webhooks?.motw || fallback,
+    hmotw: process.env.DISCORD_WEBHOOK_URL_HMOTW || settings.webhooks?.hmotw || fallback,
+  };
   const maxPerCycle = Number(settings.maxPerCycle ?? 8);
   const maxPosition = Number(settings.maxPosition ?? 100);
   const templates = { motw: settings.templates?.motw ?? FALLBACK.motw, hmotw: settings.templates?.hmotw ?? FALLBACK.hmotw };
   const arrows = { ...DEFAULT_ARROWS, ...(event.discord?.arrows ?? {}), ...(settings.arrows ?? {}) };
-  const isDry = dry || !webhook;
+  const isDry = dry || (!webhooks.motw && !webhooks.hmotw);
 
   const previous = await readJson(STATE, null);
   const firstRun = !previous || previous.version !== 2;
@@ -143,39 +147,47 @@ async function main() {
     return;
   }
 
-  const messages = events.map((event_) => {
+  const grouped = { motw: [], hmotw: [] };
+  for (const event_ of events) {
     const template = pickTemplate(templates[event_.type], event_.kind, event_.position);
-    return fill(template, {
-      arrow: arrowEmoji(event_.arrow, arrows),
-      player: event_.player,
-      map: event_.map,
-      week: event_.week,
-      position: event_.position,
-      points: event_.points,
-      time: fixed(event_.time),
-      wr: fixed(event_.worldRecord),
-      delta:
-        event_.kind === "record"
-          ? event_.previous === null
-            ? ""
-            : signed(event_.time - event_.previous)
-          : signed(event_.time - event_.worldRecord),
-      gap: fixed(event_.time - event_.worldRecord),
-    });
-  });
+    grouped[event_.type].push(
+      fill(template, {
+        arrow: arrowEmoji(event_.arrow, arrows),
+        player: event_.player,
+        map: event_.map,
+        week: event_.week,
+        position: event_.position,
+        points: event_.points,
+        time: fixed(event_.time),
+        wr: fixed(event_.worldRecord),
+        delta:
+          event_.kind === "record"
+            ? event_.previous === null
+              ? ""
+              : signed(event_.time - event_.previous)
+            : signed(event_.time - event_.worldRecord),
+        gap: fixed(event_.time - event_.worldRecord),
+      })
+    );
+  }
 
-  const batch =
-    messages.length > maxPerCycle
-      ? [{ content: messages.join("\n") }]
-      : messages.map((content) => ({ content }));
+  for (const type of ["motw", "hmotw"]) {
+    const contents = grouped[type];
+    if (contents.length === 0) continue;
+    const hook = webhooks[type];
+    const batch =
+      contents.length > maxPerCycle
+        ? [{ content: contents.join("\n") }]
+        : contents.map((content) => ({ content }));
 
-  for (const message of batch) {
-    if (isDry) {
-      console.log(`[dry run] ${message.content}`);
-      continue;
+    for (const message of batch) {
+      if (isDry || !hook) {
+        console.log(`[dry run${hook ? "" : ` · no ${type} webhook`}] ${message.content.split("\n")[0]}`);
+        continue;
+      }
+      await post(hook, message);
+      console.log(`posted ${type}: ${message.content.split("\n")[0]}`);
     }
-    await post(webhook, message);
-    console.log(`posted: ${message.content.split("\n")[0]}`);
   }
 }
 

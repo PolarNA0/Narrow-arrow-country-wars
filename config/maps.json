@@ -166,5 +166,28 @@
     "closesAt": "2026-12-20T18:00:00Z",
     "motw": 3,
     "track": "motw"
+  },
+  {
+    "id": "1FB175C0",
+    "name": "Pumpkin Palace",
+    "type": "standard",
+    "week": "65",
+    "slot": "sun",
+    "releasedAt": "2026-12-20T18:00:00Z",
+    "closesAt": "2026-12-27T18:00:00Z",
+    "motw": 1,
+    "track": "motw"
+  },
+  {
+    "id": "46F5BF50",
+    "name": "Bulk",
+    "type": "hard",
+    "week": "59",
+    "slot": "fri",
+    "releasedAt": "2026-12-25T18:00:00Z",
+    "closesAt": "2026-12-27T18:00:00Z",
+    "motw": null,
+    "windowRule": "before-close",
+    "track": "hmotw"
   }
 ]

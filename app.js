@@ -3,7 +3,7 @@ import { aggregate, flagEmoji, formatResults, normaliseCountries } from "./lib/e
 const DRAFT_KEY = "na-ladder-roster-draft";
 const PIN_HASH = "ff9d27a58b7bc55adad6a33b619ac4817bc83a819e71d2c5215a545aa842171b";
 const UNLOCK_KEY = "na-ladder-admin-unlocked";
-const NOTIFY_DRAFT_KEY = "nacw-notify-draft";
+const NOTIFY_DRAFT_KEY = "nacw-notify-draft-v2";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const esc = (value) =>
@@ -114,7 +114,7 @@ function rosterEvent() {
 }
 
 const NOTIFY_DEFAULTS = {
-  webhook: "",
+  webhooks: { motw: "", hmotw: "" },
   maxPerCycle: 8,
   maxPosition: 100,
   arrows: {
@@ -163,7 +163,10 @@ function committedNotify() {
   const stored = state.notify ?? {};
   const templates = stored.templates ?? {};
   return {
-    webhook: stored.webhook ?? NOTIFY_DEFAULTS.webhook,
+    webhooks: {
+      motw: stored.webhooks?.motw ?? stored.webhook ?? NOTIFY_DEFAULTS.webhooks.motw,
+      hmotw: stored.webhooks?.hmotw ?? stored.webhook ?? NOTIFY_DEFAULTS.webhooks.hmotw,
+    },
     maxPerCycle: stored.maxPerCycle ?? NOTIFY_DEFAULTS.maxPerCycle,
     maxPosition: stored.maxPosition ?? NOTIFY_DEFAULTS.maxPosition,
     arrows: {
@@ -179,7 +182,19 @@ function committedNotify() {
 }
 
 function activeNotify() {
-  return state.notifyDraft ?? committedNotify();
+  const base = committedNotify();
+  const draft = state.notifyDraft;
+  if (!draft) return base;
+  return {
+    ...base,
+    ...draft,
+    webhooks: { ...base.webhooks, ...(draft.webhooks ?? {}) },
+    arrows: { ...base.arrows, ...(draft.arrows ?? {}) },
+    templates: {
+      motw: { ...base.templates.motw, ...(draft.templates?.motw ?? {}) },
+      hmotw: { ...base.templates.hmotw, ...(draft.templates?.hmotw ?? {}) },
+    },
+  };
 }
 
 function fillTemplate(template, values) {
@@ -204,9 +219,7 @@ function notifyPreviewLines(notify) {
     const best = rows(map)[0];
     const resolved = row.rank === 1 ? "record" : kind;
     const values = {
-      arrow: map.rows.find((entry) => entry.username === row.username)?.arrow
-        ? arrowGlyph(map.rows.find((entry) => entry.username === row.username).arrow)
-        : "🏹",
+      arrow: arrowGlyph(map.rows.find((entry) => entry.username === row.username)?.arrow),
       player: row.username,
       map: map.name,
       week: map.week,
@@ -1235,9 +1248,14 @@ function notifyPanel() {
     <p class="hint">The tracker posts these as runs land. Edit here, then copy the config into <span class="mono">config/notify.json</span>.</p>
     <div class="notify-row">
       <label class="field">
-        <span class="eyebrow" style="margin-bottom:4px">Webhook URL</span>
-        <input class="tpl-input" data-notify="webhook" value="${esc(notify.webhook)}" placeholder="https://discord.com/api/webhooks/..." spellcheck="false" />
-        <span class="hint">Prefer the repo secret <span class="mono">DISCORD_WEBHOOK_URL</span> — this file is public.</span>
+        <span class="eyebrow" style="margin-bottom:4px">MOTW webhook</span>
+        <input class="tpl-input" data-notify="webhooks.motw" value="${esc(notify.webhooks.motw)}" placeholder="https://discord.com/api/webhooks/..." spellcheck="false" />
+        <span class="hint">Or the repo secret <span class="mono">DISCORD_WEBHOOK_URL_MOTW</span> — this file is public.</span>
+      </label>
+      <label class="field">
+        <span class="eyebrow" style="margin-bottom:4px">HMOTW webhook</span>
+        <input class="tpl-input" data-notify="webhooks.hmotw" value="${esc(notify.webhooks.hmotw)}" placeholder="https://discord.com/api/webhooks/..." spellcheck="false" />
+        <span class="hint">Or the repo secret <span class="mono">DISCORD_WEBHOOK_URL_HMOTW</span>.</span>
       </label>
       <label class="field tpl-narrow">
         <span class="eyebrow" style="margin-bottom:4px">Max per cycle</span>
@@ -1285,6 +1303,7 @@ function notifyPanel() {
         ${state.notifyDraft ? "unsaved draft" : "matches config/notify.json"}
       </span>
       <span class="spacer"></span>
+      <button class="btn primary" data-admin="notify-save">Save</button>
       <button class="btn" data-admin="notify-copy">Copy notify config</button>
       <button class="btn" data-admin="notify-download">Download notify.json</button>
       <button class="btn ghost" data-admin="notify-reset" ${state.notifyDraft ? "" : "disabled"}>Reset</button>
@@ -1392,6 +1411,7 @@ function viewAdmin() {
       ${dirty ? `<span class="dirty">unsaved draft</span>` : `<span class="mono faint" style="font-size:10px">matches config</span>`}
       ${state.flash ? `<span class="admin-flash">${esc(state.flash)}</span>` : ""}
       <span class="spacer"></span>
+      <button class="btn primary" data-admin="save-roster">Save</button>
       <button class="btn" data-admin="copy">Copy config</button>
       <button class="btn" data-admin="download">Download</button>
       <button class="btn ghost" data-admin="reset" ${dirty ? "" : "disabled"}>Reset draft</button>
@@ -1696,6 +1716,28 @@ document.addEventListener("click", async (event) => {
     writeDraft(null);
     render();
   }
+  if (action === "notify-save" || action === "save-roster") {
+    const isNotify = action === "notify-save";
+    const payload = isNotify
+      ? activeNotify()
+      : { countries: activeRoster().countries, players: activeRoster().players };
+    const file = isNotify ? "config/notify.json" : "config/event.json";
+    const copied = await navigator.clipboard?.writeText(`${JSON.stringify(payload, null, 2)}\n`).then(
+      () => true,
+      () => false
+    );
+    window.open(`https://github.com/polarna0/Narrow-arrow-country-wars/edit/main/${file}`, "_blank", "noopener");
+    state.flash = copied
+      ? `copied ${file} — paste over the file on GitHub and commit`
+      : `select all in the ${file} tab and paste the downloaded config`;
+    render();
+    setTimeout(() => {
+      state.flash = "";
+      render();
+    }, 8000);
+    return;
+  }
+
   if (action === "notify-copy") {
     const notify = activeNotify();
     await navigator.clipboard?.writeText(`${JSON.stringify(notify, null, 2)}\n`).catch(() => {});
