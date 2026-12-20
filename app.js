@@ -3,6 +3,7 @@ import { aggregate, flagEmoji, formatResults, normaliseCountries } from "./lib/e
 const DRAFT_KEY = "na-ladder-roster-draft";
 const PIN_HASH = "ff9d27a58b7bc55adad6a33b619ac4817bc83a819e71d2c5215a545aa842171b";
 const UNLOCK_KEY = "na-ladder-admin-unlocked";
+const NOTIFY_DRAFT_KEY = "nacw-notify-draft";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const esc = (value) =>
@@ -110,6 +111,132 @@ function activeRoster() {
 function rosterEvent() {
   const roster = activeRoster();
   return { ...state.site.event, countries: roster.countries, players: roster.players };
+}
+
+const NOTIFY_DEFAULTS = {
+  webhook: "",
+  maxPerCycle: 8,
+  maxPosition: 100,
+  arrows: { "narrow arrow": "🏹", "energy arrow": "⚡", "speedy arrow": "💨" },
+  templates: {
+    motw: {
+      record: "{arrow} {player} beat the World Record on {map} with {time} [WR {delta}]",
+      1: "{arrow} {player} took position 1 on {map} with {time} [WR {delta}]",
+      2: "{arrow} {player} took position 2 on {map} with {time} [WR {delta}]",
+      3: "{arrow} {player} took position 3 on {map} with {time} [WR {delta}]",
+      rest: "{arrow} {player} took position {position} on {map} with {time} [WR {delta}]",
+    },
+    hmotw: {
+      record: "{player} Completed this week's HMOTW - {map} at position 1 with {time} [WR {delta}]",
+      1: "{player} Completed this week's HMOTW - {map} at position 1 with {time} [WR {delta}]",
+      2: "{player} Completed this week's HMOTW - {map} at position 2 with {time} [WR {delta}]",
+      3: "{player} Completed this week's HMOTW - {map} at position 3 with {time} [WR {delta}]",
+      rest: "{player} Completed this week's HMOTW - {map} at position {position} with {time} [WR {delta}]",
+    },
+  },
+};
+
+function readNotifyDraft() {
+  try {
+    const raw = localStorage.getItem(NOTIFY_DRAFT_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeNotifyDraft(draft) {
+  state.notifyDraft = draft;
+  try {
+    if (draft) localStorage.setItem(NOTIFY_DRAFT_KEY, JSON.stringify(draft));
+    else localStorage.removeItem(NOTIFY_DRAFT_KEY);
+  } catch {
+    /* keep in memory only */
+  }
+}
+
+function committedNotify() {
+  const stored = state.notify ?? {};
+  const templates = stored.templates ?? {};
+  return {
+    webhook: stored.webhook ?? NOTIFY_DEFAULTS.webhook,
+    maxPerCycle: stored.maxPerCycle ?? NOTIFY_DEFAULTS.maxPerCycle,
+    maxPosition: stored.maxPosition ?? NOTIFY_DEFAULTS.maxPosition,
+    arrows: {
+      ...NOTIFY_DEFAULTS.arrows,
+      ...(state.site.event?.discord?.arrows ?? {}),
+      ...(stored.arrows ?? {}),
+    },
+    templates: {
+      motw: { ...NOTIFY_DEFAULTS.templates.motw, ...(templates.motw ?? {}) },
+      hmotw: { ...NOTIFY_DEFAULTS.templates.hmotw, ...(templates.hmotw ?? {}) },
+    },
+  };
+}
+
+function activeNotify() {
+  return state.notifyDraft ?? committedNotify();
+}
+
+function fillTemplate(template, values) {
+  return String(template ?? "").replace(/\{(\w+)\}/g, (match, key) =>
+    values[key] === undefined || values[key] === null ? match : String(values[key])
+  );
+}
+
+function pickTemplate(templates, kind, position) {
+  if (kind === "record") return templates.record ?? templates.rest;
+  if (position <= 3) return templates[position] ?? templates[String(position)] ?? templates.rest;
+  return templates.rest;
+}
+
+function notifyPreviewLines(notify) {
+  const rows = (map) => (map?.rows ?? []).filter((row) => typeof row.time === "number");
+  const motw = state.site.maps.find((map) => map.type !== "hard" && rows(map).length > 1);
+  const hard = state.site.maps.find((map) => map.type === "hard" && rows(map).length > 1);
+  const lines = [];
+
+  const sample = (map, row, kind, extra = {}) => {
+    const best = rows(map)[0];
+    const resolved = row.rank === 1 ? "record" : kind;
+    const values = {
+      arrow: map.rows.find((entry) => entry.username === row.username)?.arrow
+        ? arrowGlyph(map.rows.find((entry) => entry.username === row.username).arrow)
+        : "🏹",
+      player: row.username,
+      map: map.name,
+      week: map.week,
+      position: row.rank,
+      points: row.points,
+      time: row.time.toFixed(3),
+      wr: best.time.toFixed(3),
+      delta: resolved === "record" ? "-0.062" : `${row.time - best.time >= 0 ? "+" : ""}${(row.time - best.time).toFixed(3)}`,
+      gap: (row.time - best.time).toFixed(3),
+      ...extra,
+    };
+    return fillTemplate(
+      pickTemplate(notify.templates[map.type === "hard" ? "hmotw" : "motw"], resolved, row.rank),
+      values
+    );
+  };
+
+  if (motw) {
+    const ranked = rows(motw);
+    lines.push(sample(motw, ranked[0], "record"));
+    if (ranked[1]) lines.push(sample(motw, ranked[1], "position"));
+    if (ranked[6]) lines.push(sample(motw, ranked[6], "position"));
+  }
+  if (hard) {
+    const ranked = rows(hard);
+    lines.push(sample(hard, ranked[0], "position"));
+    if (ranked[3]) lines.push(sample(hard, ranked[3], "position"));
+  }
+  return lines;
+}
+
+function arrowGlyph(arrow) {
+  const key = String(arrow ?? "").toLowerCase().replace(/\s+/g, " ").trim();
+  return activeNotify().arrows?.[key] ?? NOTIFY_DEFAULTS.arrows[key] ?? "🏹";
 }
 
 const weekMaps = (weekId = null) =>
@@ -1090,6 +1217,77 @@ function viewRules() {
 
 /* ---------- admin ---------- */
 
+function notifyPanel() {
+  const notify = activeNotify();
+  const tpl = notify.templates;
+  const field = (group, key, label) => `
+    <label class="field tpl-field">
+      <span class="eyebrow" style="margin-bottom:4px">${label}</span>
+      <input class="tpl-input" data-notify="templates.${group}.${key}" value="${esc(tpl[group][key] ?? "")}" spellcheck="false" />
+    </label>`;
+  return `
+  <section class="panel panel-notify">
+    <h3>Record alerts<span class="mono faint" style="font-size:9px">Discord messages</span></h3>
+    <p class="hint">The tracker posts these as runs land. Edit here, then copy the config into <span class="mono">config/notify.json</span>.</p>
+    <div class="notify-row">
+      <label class="field">
+        <span class="eyebrow" style="margin-bottom:4px">Webhook URL</span>
+        <input class="tpl-input" data-notify="webhook" value="${esc(notify.webhook)}" placeholder="https://discord.com/api/webhooks/..." spellcheck="false" />
+        <span class="hint">Prefer the repo secret <span class="mono">DISCORD_WEBHOOK_URL</span> — this file is public.</span>
+      </label>
+      <label class="field tpl-narrow">
+        <span class="eyebrow" style="margin-bottom:4px">Max per cycle</span>
+        <input class="tpl-input" type="number" min="1" max="30" data-notify="maxPerCycle" value="${esc(notify.maxPerCycle)}" />
+      </label>
+      <label class="field tpl-narrow">
+        <span class="eyebrow" style="margin-bottom:4px">Deepest position</span>
+        <input class="tpl-input" type="number" min="1" max="100" data-notify="maxPosition" value="${esc(notify.maxPosition)}" />
+      </label>
+    </div>
+    <div class="notify-row">
+      ${Object.keys(notify.arrows)
+        .map(
+          (name) => `
+        <label class="field tpl-narrow">
+          <span class="eyebrow" style="margin-bottom:4px">${esc(name)}</span>
+          <input class="tpl-input" data-notify="arrows.${esc(name)}" value="${esc(notify.arrows[name])}" spellcheck="false" />
+        </label>`
+        )
+        .join("")}
+    </div>
+    <div class="tpl-grid">
+      <div>
+        <h4>Standard maps</h4>
+        ${field("motw", "record", "World record")}
+        ${field("motw", "1", "1st place")}
+        ${field("motw", "2", "2nd place")}
+        ${field("motw", "3", "3rd place")}
+        ${field("motw", "rest", "4th – 100th")}
+      </div>
+      <div>
+        <h4>Hard maps (HMOTW)</h4>
+        ${field("hmotw", "record", "World record")}
+        ${field("hmotw", "1", "1st place")}
+        ${field("hmotw", "2", "2nd place")}
+        ${field("hmotw", "3", "3rd place")}
+        ${field("hmotw", "rest", "4th – 100th")}
+      </div>
+    </div>
+    <p class="hint">Placeholders: <span class="mono">{arrow} {player} {map} {position} {time} {wr} {delta} {gap} {points} {week}</span>. Arrow fields accept a custom server emoji such as <span class="mono">&lt;:narrow:123456789&gt;</span>.</p>
+    <h4>Preview</h4>
+    <pre class="notify-preview" id="notify-preview">${esc(notifyPreviewLines(notify).join("\n"))}</pre>
+    <div class="admin-bar">
+      <span class="mono" id="notify-status" style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-dim)">
+        ${state.notifyDraft ? "unsaved draft" : "matches config/notify.json"}
+      </span>
+      <span class="spacer"></span>
+      <button class="btn" data-admin="notify-copy">Copy notify config</button>
+      <button class="btn" data-admin="notify-download">Download notify.json</button>
+      <button class="btn ghost" data-admin="notify-reset" ${state.notifyDraft ? "" : "disabled"}>Reset</button>
+    </div>
+  </section>`;
+}
+
 function viewAdmin() {
   const head = pageHead({
     eyebrow: "Admin",
@@ -1228,6 +1426,8 @@ function viewAdmin() {
         <textarea class="out" id="config-out" readonly>${esc(json)}</textarea>
         <p class="hint">Replace the <span class="mono">countries</span> and <span class="mono">players</span> keys in <span class="mono">config/event.json</span> with these two, run <span class="mono">npm run data</span>, and commit.</p>
       </section>
+
+      ${notifyPanel()}
     </div>
     ${foot()}`;
 }
@@ -1492,6 +1692,26 @@ document.addEventListener("click", async (event) => {
     writeDraft(null);
     render();
   }
+  if (action === "notify-copy") {
+    const notify = activeNotify();
+    await navigator.clipboard?.writeText(`${JSON.stringify(notify, null, 2)}\n`).catch(() => {});
+    target.textContent = "Copied";
+    setTimeout(() => {
+      target.textContent = "Copy notify config";
+    }, 1600);
+  }
+  if (action === "notify-download") {
+    const blob = new Blob([`${JSON.stringify(activeNotify(), null, 2)}\n`], { type: "application/json" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "notify.json";
+    link.click();
+    URL.revokeObjectURL(link.href);
+  }
+  if (action === "notify-reset") {
+    writeNotifyDraft(null);
+    render();
+  }
   if (action === "lock") {
     sessionStorage.removeItem(UNLOCK_KEY);
     state.unlocked = false;
@@ -1506,6 +1726,29 @@ document.addEventListener("click", async (event) => {
       state.flash = "";
     }, 6000);
   }
+});
+
+function setNotifyValue(path, value) {
+  const draft = state.notifyDraft ? JSON.parse(JSON.stringify(state.notifyDraft)) : committedNotify();
+  const parts = path.split(".");
+  let node = draft;
+  for (const part of parts.slice(0, -1)) {
+    node[part] = node[part] ?? {};
+    node = node[part];
+  }
+  const last = parts.at(-1);
+  node[last] = path === "maxPerCycle" || path === "maxPosition" ? Number(value) || 0 : value;
+  writeNotifyDraft(draft);
+}
+
+document.addEventListener("input", (event) => {
+  const field = event.target?.closest?.("[data-notify]");
+  if (!field) return;
+  setNotifyValue(field.dataset.notify, field.value);
+  const preview = $("#notify-preview");
+  if (preview) preview.textContent = notifyPreviewLines(activeNotify()).join("\n");
+  const status = $("#notify-status");
+  if (status) status.textContent = "unsaved draft";
 });
 
 document.addEventListener("change", (event) => {
@@ -1589,7 +1832,11 @@ async function boot() {
     return;
   }
   state.site = await response.json();
+  state.notify = await fetch("./config/notify.json", { cache: "no-cache" })
+    .then((res) => (res.ok ? res.json() : null))
+    .catch(() => null);
   state.draft = readDraft();
+  state.notifyDraft = readNotifyDraft();
   state.unlocked = sessionStorage.getItem(UNLOCK_KEY) === "1";
   render();
   setInterval(renderLive, 30000);

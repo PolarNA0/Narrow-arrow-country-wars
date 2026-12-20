@@ -2,6 +2,11 @@
   "webhook": "",
   "maxPerCycle": 8,
   "maxPosition": 100,
+  "arrows": {
+    "narrow arrow": "\ud83c\udff9",
+    "energy arrow": "\u26a1",
+    "speedy arrow": "\ud83d\udca8"
+  },
   "templates": {
     "motw": {
       "record": "{arrow} {player} beat the World Record on {map} with {time} [WR {delta}]",

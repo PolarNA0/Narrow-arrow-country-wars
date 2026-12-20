@@ -31,9 +31,9 @@ const DEFAULT_ARROWS = { "narrow arrow": "🏹", "energy arrow": "⚡", "speedy 
 const fixed = (value) => value.toFixed(3);
 const signed = (value) => `${value > 0 ? "+" : ""}${value.toFixed(3)}`;
 
-function arrowEmoji(arrow, event) {
+function arrowEmoji(arrow, arrows) {
   const key = String(arrow ?? "").toLowerCase().replace(/\s+/g, " ").trim();
-  return event?.discord?.arrows?.[key] ?? DEFAULT_ARROWS[key] ?? "🏹";
+  return arrows[key] ?? "🏹";
 }
 
 function fill(template, values) {
@@ -77,6 +77,7 @@ async function main() {
   const maxPerCycle = Number(settings.maxPerCycle ?? 8);
   const maxPosition = Number(settings.maxPosition ?? 100);
   const templates = { motw: settings.templates?.motw ?? FALLBACK.motw, hmotw: settings.templates?.hmotw ?? FALLBACK.hmotw };
+  const arrows = { ...DEFAULT_ARROWS, ...(event.discord?.arrows ?? {}), ...(settings.arrows ?? {}) };
   const isDry = dry || !webhook;
 
   const previous = await readJson(STATE, null);
@@ -102,8 +103,7 @@ async function main() {
       if (old && row.time >= old.time) continue;
 
       const oldRecord = before.worldRecord;
-      const beatRecord =
-        row.rank === 1 && oldRecord !== undefined && (!oldRecord || row.time < oldRecord.time);
+      const beatRecord = row.rank === 1;
 
       events.push({
         kind: beatRecord ? "record" : "position",
@@ -116,6 +116,7 @@ async function main() {
         arrow: row.arrow,
         points: row.points,
         previous: beatRecord ? oldRecord?.time ?? null : null,
+        arrows,
         worldRecord: leader.time,
       });
     }
