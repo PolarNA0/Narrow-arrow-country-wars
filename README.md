@@ -96,27 +96,49 @@ A player with no link prints their in-game name instead of a mention, and a play
 
 `npm run notify` posts to Discord as runs land. The refresh workflow runs it every 10 minutes, so a time appears in the channel within ten minutes of being set.
 
-Two message shapes, both prefixed with the arrow's emoji:
+Every message is a template in `config/notify.json`. Standard maps and hard maps have their own set, split by finishing position:
 
+```json
+{
+  "webhook": "",
+  "maxPerCycle": 8,
+  "maxPosition": 100,
+  "templates": {
+    "motw": {
+      "record": "{arrow} {player} beat the World Record on {map} with {time} [WR {delta}]",
+      "1": "{arrow} {player} took position 1 on {map} with {time} [WR {delta}]",
+      "2": "{arrow} {player} took position 2 on {map} with {time} [WR {delta}]",
+      "3": "{arrow} {player} took position 3 on {map} with {time} [WR {delta}]",
+      "rest": "{arrow} {player} took position {position} on {map} with {time} [WR {delta}]"
+    },
+    "hmotw": {
+      "record": "{player} Completed this week's HMOTW - {map} at position 1 with {time} [WR {delta}]",
+      "1": "{player} Completed this week's HMOTW - {map} at position 1 with {time} [WR {delta}]",
+      "2": "{player} Completed this week's HMOTW - {map} at position 2 with {time} [WR {delta}]",
+      "3": "{player} Completed this week's HMOTW - {map} at position 3 with {time} [WR {delta}]",
+      "rest": "{player} Completed this week's HMOTW - {map} at position {position} with {time} [WR {delta}]"
+    }
+  }
+}
 ```
-⚡ che beat the World Record on Esh we miss you with 9.338 [WR -0.062]
-🏹 Gurtram took position 15 on Esh we miss you with 18.550 [WR +9.212]
-```
 
-The bracket is the gap to the world record: negative when the record itself falls, positive when a player slots in behind it. It tracks `data/notify-state.json` — every player's best time and position per map — so a run only announces once, and a slower repeat stays quiet. Positions below 15 are ignored, since they score nothing.
+`record` fires when the world record falls, `1`, `2` and `3` cover the podium, and `rest` covers every other position up to `maxPosition`. Placeholders: `{arrow}` `{player}` `{map}` `{position}` `{time}` `{wr}` `{delta}` `{gap}` `{points}` `{week}`. `{delta}` is signed — negative when the record falls, positive for a player slotting in behind it. `{gap}` is the unsigned gap to the record.
 
-Arrow emoji live in `config/event.json` and can be swapped for custom ones:
+Arrow emoji are set once in `config/event.json`:
 
 ```json
 "discord": { "arrows": { "narrow arrow": "🏹", "energy arrow": "⚡", "speedy arrow": "💨" } }
 ```
 
-Setup is one secret. Create a webhook in the target channel (Channel settings → Integrations → Webhooks → New Webhook → Copy URL), then add it to the repo:
+Custom server emoji work too — put `<:name:id>` in the arrow map and it renders as the server's own emoji.
 
-- Settings → Secrets and variables → Actions → New repository secret
-- Name: `DISCORD_WEBHOOK_URL`, value: the webhook URL
+### Webhook
 
-Without the secret the step still runs, prints what it *would* have sent, and posts nothing. Messages never ping (`allowed_mentions` is `{"parse": []}`). More than eight runs in one cycle get rolled into a single message instead of a burst.
+Set `DISCORD_WEBHOOK_URL` as a repository secret (Settings → Secrets and variables → Actions → New repository secret). Create the webhook in the target channel first: Channel settings → Integrations → Webhooks → New Webhook → Copy URL.
+
+`config/notify.json` also has a `webhook` field, and the environment variable wins when both are set. Keep it empty and use the secret: this repo is public, so a webhook URL committed here is a URL anyone can post to.
+
+Without either, the step still runs, prints what it *would* have sent, and posts nothing. Messages never ping (`allowed_mentions` is `{"parse": []}`). More than `maxPerCycle` runs in one cycle get rolled into a single message.
 
 Local dry run:
 
@@ -124,7 +146,7 @@ Local dry run:
 npm run notify -- --dry
 ```
 
-The first run only seeds the state file, so turning this on never replays every record that already exists.
+The first run only seeds `data/notify-state.json`, so turning this on never replays every record that already exists. After that, a run announces once — a slower repeat of a player's own time stays quiet.
 
 ## Admin panel
 

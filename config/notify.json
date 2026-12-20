@@ -1,0 +1,21 @@
+{
+  "webhook": "",
+  "maxPerCycle": 8,
+  "maxPosition": 100,
+  "templates": {
+    "motw": {
+      "record": "{arrow} {player} beat the World Record on {map} with {time} [WR {delta}]",
+      "1": "{arrow} {player} took position 1 on {map} with {time} [WR {delta}]",
+      "2": "{arrow} {player} took position 2 on {map} with {time} [WR {delta}]",
+      "3": "{arrow} {player} took position 3 on {map} with {time} [WR {delta}]",
+      "rest": "{arrow} {player} took position {position} on {map} with {time} [WR {delta}]"
+    },
+    "hmotw": {
+      "record": "{player} Completed this week's HMOTW - {map} at position 1 with {time} [WR {delta}]",
+      "1": "{player} Completed this week's HMOTW - {map} at position 1 with {time} [WR {delta}]",
+      "2": "{player} Completed this week's HMOTW - {map} at position 2 with {time} [WR {delta}]",
+      "3": "{player} Completed this week's HMOTW - {map} at position 3 with {time} [WR {delta}]",
+      "rest": "{player} Completed this week's HMOTW - {map} at position {position} with {time} [WR {delta}]"
+    }
+  }
+}
