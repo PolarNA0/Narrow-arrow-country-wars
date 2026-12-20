@@ -171,6 +171,13 @@ async function main() {
     );
   }
 
+  const missing = Object.entries(webhooks)
+    .filter(([, hook]) => !hook)
+    .map(([type]) => type.toUpperCase());
+  if (missing.length > 0) {
+    console.log(`::warning::No webhook set for ${missing.join(" and ")} — those messages were not posted.`);
+  }
+
   for (const type of ["motw", "hmotw"]) {
     const contents = grouped[type];
     if (contents.length === 0) continue;
