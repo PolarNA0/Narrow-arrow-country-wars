@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T00:14:50.547Z",
+  "generatedAt": "2026-12-23T08:00:50.774Z",
   "event": {
     "name": "NACW — Narrow Arrow Country Wars",
     "season": null,
@@ -6450,10 +6450,10 @@
           "counted": true
         },
         {
-          "username": "goatedb14",
-          "time": 14.079,
-          "runId": 1137023,
-          "createdAt": "2026-10-25T14:47:53.997Z",
+          "username": "polyp15",
+          "time": 13.996,
+          "runId": 1796051,
+          "createdAt": "2026-12-23T07:51:11.306Z",
           "arrow": "energy arrow",
           "rank": 6,
           "position": 6,
@@ -6463,10 +6463,10 @@
           "counted": true
         },
         {
-          "username": "polyp15",
-          "time": 14.517,
-          "runId": 1398492,
-          "createdAt": "2026-11-13T08:31:32.848Z",
+          "username": "goatedb14",
+          "time": 14.079,
+          "runId": 1137023,
+          "createdAt": "2026-10-25T14:47:53.997Z",
           "arrow": "energy arrow",
           "rank": 7,
           "position": 7,
@@ -7153,7 +7153,7 @@
       },
       {
         "name": "polyp15",
-        "points": 144,
+        "points": 145,
         "finishes": 13,
         "wins": 2,
         "bestTime": 9.729,
@@ -7231,9 +7231,9 @@
             "counted": true
           },
           "1FB175C0": {
-            "points": 9,
-            "rank": 7,
-            "time": 14.517,
+            "points": 10,
+            "rank": 6,
+            "time": 13.996,
             "counted": true
           }
         },
@@ -7849,7 +7849,7 @@
       },
       {
         "name": "goatedb14",
-        "points": 50,
+        "points": 49,
         "finishes": 12,
         "wins": 0,
         "bestTime": 10.671,
@@ -7921,8 +7921,8 @@
             "counted": true
           },
           "1FB175C0": {
-            "points": 10,
-            "rank": 6,
+            "points": 9,
+            "rank": 7,
             "time": 14.079,
             "counted": true
           }
@@ -12157,6 +12157,96 @@
           "rank": 3
         },
         {
+          "name": "polyp15",
+          "points": 145,
+          "finishes": 13,
+          "wins": 2,
+          "bestTime": 9.729,
+          "maps": {
+            "B9992745": {
+              "points": 12,
+              "rank": 4,
+              "time": 10.088,
+              "counted": true
+            },
+            "AF8E28F4": {
+              "points": 12,
+              "rank": 4,
+              "time": 16.225,
+              "counted": true
+            },
+            "1777237182649": {
+              "points": 4,
+              "rank": 12,
+              "time": 21.013,
+              "counted": true
+            },
+            "8F9E1698": {
+              "points": 10,
+              "rank": 6,
+              "time": 10.983,
+              "counted": true
+            },
+            "89BB4C8C": {
+              "points": 14,
+              "rank": 2,
+              "time": 11.846,
+              "counted": true
+            },
+            "81018BA9": {
+              "points": 15,
+              "rank": 1,
+              "time": 14.35,
+              "counted": true
+            },
+            "8BF8CC42": {
+              "points": 5,
+              "rank": 11,
+              "time": 10.438,
+              "counted": true
+            },
+            "BA2B714C": {
+              "points": 10,
+              "rank": 6,
+              "time": 10.725,
+              "counted": true
+            },
+            "A7E6FAD1": {
+              "points": 14,
+              "rank": 2,
+              "time": 12.85,
+              "counted": true
+            },
+            "050C38CB": {
+              "points": 11,
+              "rank": 5,
+              "time": 9.729,
+              "counted": true
+            },
+            "E18015A4": {
+              "points": 13,
+              "rank": 3,
+              "time": 18.333,
+              "counted": true
+            },
+            "3B4AAD38": {
+              "points": 15,
+              "rank": 1,
+              "time": 12.517,
+              "counted": true
+            },
+            "1FB175C0": {
+              "points": 10,
+              "rank": 6,
+              "time": 13.996,
+              "counted": true
+            }
+          },
+          "country": null,
+          "countryName": "Unassigned",
+          "rank": 4
+        },
+        {
           "name": "Buhaca",
           "points": 144,
           "finishes": 13,
@@ -12245,96 +12335,6 @@
           "country": null,
           "countryName": "Unassigned",
           "rank": 5
-        },
-        {
-          "name": "polyp15",
-          "points": 144,
-          "finishes": 13,
-          "wins": 2,
-          "bestTime": 9.729,
-          "maps": {
-            "B9992745": {
-              "points": 12,
-              "rank": 4,
-              "time": 10.088,
-              "counted": true
-            },
-            "AF8E28F4": {
-              "points": 12,
-              "rank": 4,
-              "time": 16.225,
-              "counted": true
-            },
-            "1777237182649": {
-              "points": 4,
-              "rank": 12,
-              "time": 21.013,
-              "counted": true
-            },
-            "8F9E1698": {
-              "points": 10,
-              "rank": 6,
-              "time": 10.983,
-              "counted": true
-            },
-            "89BB4C8C": {
-              "points": 14,
-              "rank": 2,
-              "time": 11.846,
-              "counted": true
-            },
-            "81018BA9": {
-              "points": 15,
-              "rank": 1,
-              "time": 14.35,
-              "counted": true
-            },
-            "8BF8CC42": {
-              "points": 5,
-              "rank": 11,
-              "time": 10.438,
-              "counted": true
-            },
-            "BA2B714C": {
-              "points": 10,
-              "rank": 6,
-              "time": 10.725,
-              "counted": true
-            },
-            "A7E6FAD1": {
-              "points": 14,
-              "rank": 2,
-              "time": 12.85,
-              "counted": true
-            },
-            "050C38CB": {
-              "points": 11,
-              "rank": 5,
-              "time": 9.729,
-              "counted": true
-            },
-            "E18015A4": {
-              "points": 13,
-              "rank": 3,
-              "time": 18.333,
-              "counted": true
-            },
-            "3B4AAD38": {
-              "points": 15,
-              "rank": 1,
-              "time": 12.517,
-              "counted": true
-            },
-            "1FB175C0": {
-              "points": 9,
-              "rank": 7,
-              "time": 14.517,
-              "counted": true
-            }
-          },
-          "country": null,
-          "countryName": "Unassigned",
-          "rank": 4
         },
         {
           "name": "SK",
@@ -12854,7 +12854,7 @@
         },
         {
           "name": "goatedb14",
-          "points": 50,
+          "points": 49,
           "finishes": 12,
           "wins": 0,
           "bestTime": 10.671,
@@ -12926,8 +12926,8 @@
               "counted": true
             },
             "1FB175C0": {
-              "points": 10,
-              "rank": 6,
+              "points": 9,
+              "rank": 7,
               "time": 14.079,
               "counted": true
             }
