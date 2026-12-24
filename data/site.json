@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T08:00:50.774Z",
+  "generatedAt": "2026-12-24T00:15:44.192Z",
   "event": {
     "name": "NACW — Narrow Arrow Country Wars",
     "season": null,
@@ -68,7 +68,7 @@
       "lockedAt": "2026-12-06T22:16:58.746Z",
       "source": "lock",
       "creator": "Polar",
-      "finishers": 49,
+      "finishers": 52,
       "worldRecord": {
         "runId": 1622925,
         "completion_time": 9.879,
@@ -597,7 +597,7 @@
       "lockedAt": "2026-11-30T16:25:12.858Z",
       "source": "lock",
       "creator": "sqm",
-      "finishers": 76,
+      "finishers": 77,
       "worldRecord": {
         "runId": 1606869,
         "completion_time": 15.938,
@@ -1078,7 +1078,7 @@
       "lockedAt": "2026-11-30T16:25:12.980Z",
       "source": "lock",
       "creator": "Bluetooth107",
-      "finishers": 113,
+      "finishers": 115,
       "worldRecord": {
         "runId": 1554709,
         "completion_time": 20.296,
@@ -3177,7 +3177,7 @@
       "lockedAt": "2026-12-06T22:16:58.863Z",
       "source": "lock",
       "creator": "Sparkymatt",
-      "finishers": 43,
+      "finishers": 44,
       "worldRecord": {
         "runId": 1287892,
         "completion_time": 11.775,
@@ -4055,7 +4055,7 @@
       "lockedAt": "2026-12-13T17:56:49.455Z",
       "source": "lock",
       "creator": "Polar",
-      "finishers": 27,
+      "finishers": 28,
       "worldRecord": {
         "runId": 1714241,
         "completion_time": 9.608,
@@ -4837,7 +4837,7 @@
       "lockedAt": "2026-12-13T17:56:49.734Z",
       "source": "lock",
       "creator": "cosmetic",
-      "finishers": 26,
+      "finishers": 27,
       "worldRecord": {
         "runId": 1708782,
         "completion_time": 12.813,
