@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T16:37:29.776Z",
+  "generatedAt": "2026-12-26T16:44:34.725Z",
   "event": {
     "name": "NACW — Narrow Arrow Country Wars",
     "season": null,
@@ -6411,10 +6411,10 @@
           "counted": true
         },
         {
-          "username": "SK",
-          "time": 13.758,
-          "runId": 1142531,
-          "createdAt": "2026-10-25T21:37:36.724Z",
+          "username": "Paul",
+          "time": 13.746,
+          "runId": 1835977,
+          "createdAt": "2026-12-26T16:32:29.772Z",
           "arrow": "energy arrow",
           "rank": 3,
           "position": 3,
@@ -6424,10 +6424,10 @@
           "counted": true
         },
         {
-          "username": "pepperonijail77",
-          "time": 13.771,
-          "runId": 1782717,
-          "createdAt": "2026-12-21T21:40:52.835Z",
+          "username": "SK",
+          "time": 13.758,
+          "runId": 1142531,
+          "createdAt": "2026-10-25T21:37:36.724Z",
           "arrow": "energy arrow",
           "rank": 4,
           "position": 4,
@@ -6437,10 +6437,10 @@
           "counted": true
         },
         {
-          "username": "Paul",
-          "time": 13.775,
-          "runId": 1835945,
-          "createdAt": "2026-12-26T16:30:03.512Z",
+          "username": "pepperonijail77",
+          "time": 13.771,
+          "runId": 1782717,
+          "createdAt": "2026-12-21T21:40:52.835Z",
           "arrow": "energy arrow",
           "rank": 5,
           "position": 5,
@@ -7083,7 +7083,7 @@
       },
       {
         "name": "Paul",
-        "points": 159,
+        "points": 161,
         "finishes": 15,
         "wins": 3,
         "bestTime": 10.146,
@@ -7173,9 +7173,9 @@
             "counted": true
           },
           "1FB175C0": {
-            "points": 11,
-            "rank": 5,
-            "time": 13.775,
+            "points": 13,
+            "rank": 3,
+            "time": 13.746,
             "counted": true
           }
         },
@@ -7365,7 +7365,7 @@
       },
       {
         "name": "SK",
-        "points": 137,
+        "points": 136,
         "finishes": 14,
         "wins": 0,
         "bestTime": 9.521,
@@ -7449,8 +7449,8 @@
             "counted": true
           },
           "1FB175C0": {
-            "points": 13,
-            "rank": 3,
+            "points": 12,
+            "rank": 4,
             "time": 13.758,
             "counted": true
           }
@@ -7461,7 +7461,7 @@
       },
       {
         "name": "pepperonijail77",
-        "points": 116,
+        "points": 115,
         "finishes": 15,
         "wins": 0,
         "bestTime": 9.863,
@@ -7551,8 +7551,8 @@
             "counted": true
           },
           "1FB175C0": {
-            "points": 12,
-            "rank": 4,
+            "points": 11,
+            "rank": 5,
             "time": 13.771,
             "counted": true
           }
@@ -12100,7 +12100,7 @@
         },
         {
           "name": "Paul",
-          "points": 159,
+          "points": 161,
           "finishes": 15,
           "wins": 3,
           "bestTime": 10.146,
@@ -12190,9 +12190,9 @@
               "counted": true
             },
             "1FB175C0": {
-              "points": 11,
-              "rank": 5,
-              "time": 13.775,
+              "points": 13,
+              "rank": 3,
+              "time": 13.746,
               "counted": true
             }
           },
@@ -12382,7 +12382,7 @@
         },
         {
           "name": "SK",
-          "points": 137,
+          "points": 136,
           "finishes": 14,
           "wins": 0,
           "bestTime": 9.521,
@@ -12466,8 +12466,8 @@
               "counted": true
             },
             "1FB175C0": {
-              "points": 13,
-              "rank": 3,
+              "points": 12,
+              "rank": 4,
               "time": 13.758,
               "counted": true
             }
@@ -12478,7 +12478,7 @@
         },
         {
           "name": "pepperonijail77",
-          "points": 116,
+          "points": 115,
           "finishes": 15,
           "wins": 0,
           "bestTime": 9.863,
@@ -12568,8 +12568,8 @@
               "counted": true
             },
             "1FB175C0": {
-              "points": 12,
-              "rank": 4,
+              "points": 11,
+              "rank": 5,
               "time": 13.771,
               "counted": true
             }
